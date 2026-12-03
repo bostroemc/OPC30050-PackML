@@ -25,11 +25,25 @@ means what it says. Read those parts as what a reviewer will hold you to.
 ```
 dotnet tool restore                    # once, per clone
 
+dotnet Opc.Ua.SpecificationPublisher compose              # bring the source into line with the model
 dotnet Opc.Ua.SpecificationPublisher build                # markdown + NodeSet -> STS XML
 dotnet Opc.Ua.SpecificationPublisher publish              # render it and read it
 
 dotnet Opc.Ua.SpecificationPublisher html                 # just the page, while you write
 ```
+
+`compose` writes: it rewrites your definition tables from the NodeSet, corrects anchors and
+every citation of them, adds namespace entries the document needs, and runs your figure
+generators. Read the diff — that is the review, and it is why this is a verb you run rather than
+something a build does behind you. CI runs `compose --check`, which writes nothing and fails if
+the committed source has drifted from the model, so the drift is yours to resolve rather than
+something a workflow quietly papers over.
+
+Which tables it touches is your decision, written on the caption rather than typed per run: a
+definition table bound with `defines=`, or a field table bound with `datatype=`, is the model's
+and is rewritten every time, and a table with no binding attribute is yours and is never touched.
+Taking the attribute off is how you take a table back; `table=keep` keeps the binding and stops
+only the rewriting. [Node tables](#node-tables) says exactly what is rewritten and what is kept.
 
 While you are writing, `html` is the one to run. It goes from the markdown to the same page
 `publish` produces and writes nothing else — no STS, no `NodeIds.csv`, no Word edition — so
@@ -51,6 +65,7 @@ model — and a clause a working group cannot edit is a clause it cannot get wro
 
 | Clause | Comes from |
 |---|---|
+| Revision highlights, before clause 1 | `manifest.json` → `changeLog` |
 | 1 Scope | **you**, in `spec.md` |
 | Use cases, Information model overview, per-type prose | **you**, in `spec.md` |
 | 2 Normative references | `manifest.json` → `normativeReferences` |
@@ -60,6 +75,18 @@ model — and a clause a working group cannot edit is a clause it cannot get wro
 | Profiles and Conformance Units | `profiles.json`, beside it |
 | Namespaces, Annex A | `manifest.json` identity + the NodeSet |
 | Every node table | the NodeSet |
+
+### Data lives in manifest.json, prose lives in spec.md
+
+That table is the division, and it is deliberate. Identity, the change log, the normative
+references, the terms, the abbreviations and the namespace table are **structured data**: a designation, a title and a
+URL are three fields, not a sentence, and the same names are read by the profile database and
+checked against the NodeSet. They belong in a file meant for data.
+
+So `spec.md` is not self-contained and is not meant to be. It holds the prose — all of it, in one
+file — and the clauses built from `manifest.json` are generated at build time, where the comments
+in your `spec.md` mark the positions they land in. Inlining a JSON object into the middle of your
+prose would move it somewhere worse, not somewhere better.
 
 Clauses 1, 2 and 3 are mandatory: you write Scope, and the tool writes 2 and 3 whether or not
 you ask. A document that is not a companion specification says so in its manifest and gets
@@ -143,6 +170,58 @@ takes it from there, but no such definition exists here to read for one that bel
 document. Write `Profile` when the entry is a Facet or a Profile, otherwise the Conformance
 Group that document lists it under.
 
+## The change log
+
+A revision says what it changed, issue by issue, in a table bound in immediately before clause 1
+under the heading **Revision \<version\> Highlights**. It is generated from `changeLog` in
+`manifest.json`:
+
+```json
+"changeLog": {
+  "tracker": "mantis",
+  "issues": [
+    {
+      "issue": 9833,
+      "scope": "Clarification",
+      "summary": "Add description on error reporting",
+      "resolution": "Updated [](#tbl-somestatemachinetype-start-method-arguments)."
+    }
+  ]
+}
+```
+
+| Field | What it is |
+|---|---|
+| `issue` | the issue number alone — never the address |
+| `scope` | exactly one of `Feature`, `Errata`, `Clarification` |
+| `summary` | what the issue reported, as free text |
+| `resolution` | what was changed, written as a line of `spec.md` would be |
+
+**`resolution` cites the fix the way prose does.** `[](#sec-...)` and `[](#tbl-...)` are filled in
+with the clause or table number, so the entry keeps pointing at the right place however the
+document is renumbered — and a citation with no target is reported, as it is anywhere else.
+
+**`tracker` says what the numbers are**, once, for the whole document:
+
+| `tracker` | An issue links to |
+|---|---|
+| `repository` — the default | `<repo-url>/issues/<issue>` |
+| `mantis` | `https://mantis.opcfoundation.org/view.php?id=<issue>` |
+
+`<repo-url>` is `identity.repositoryUrl` when the manifest sets it, and otherwise the git `origin`
+remote — in CI, the repository the workflow is running in. Set it only where origin would be the
+wrong answer: a fork, or a mirror, whose issues live upstream. With neither, the numbers still
+print and the build reports that it had nothing to link them under.
+
+The heading takes its version from `identity.version`, so a release candidate whose version is
+written `1.05.08 RC1` prints *Revision 1.05.08 RC1 Highlights*. It is front matter: the heading
+has no clause number and the table has no caption and no table number, so the log takes no place
+in the numbering and nothing can cite it.
+
+The list is this revision's. Empty it when a cycle opens, where `baselineTag` and
+`identity.version` are set; an empty or absent list prints nothing, which is right for a first
+release.
+
 ## Headings carry no numbers
 
 Numbering comes from document order. Write the title only.
@@ -175,61 +254,35 @@ clauses, so inserting one re-letters the rest.
 Most companion specifications do not need this — their Annex A is generated, with
 `` ```{clause} kind: annex-a ``. It is for an annex the working group writes.
 
-## Prose can live in its own file
+The generated annex takes its letter the same way, from where its directive is written. Put the
+directive before the first annex heading and it is Annex A, with the authored annexes lettered
+from B; put it after them and it takes the next letter. A directive in the body of the document
+still produces an annex, placed ahead of the authored ones.
 
-The ObjectTypes clause is most of the document, and in a specification with sixty types it
-is the only clause anyone is editing. Give it a file, and read it in where it belongs:
+## The document is one file
 
-````markdown
-```{include objecttypes}
-```
-````
+Your specification is `spec.md`, all of it. Not a skeleton that reads other files in — the
+document itself, in the order it is published, in one file you can open, search, review and diff.
 
-`objecttypes` is a key of the manifest's `markdown` block, and the manifest names the file:
+It was not always. Prose used to be breakable out into part files that an `{include}` directive
+read back at build time, and `upgrade --write` merges any that are left back into `spec.md` and
+deletes them. That migration is a move of text and nothing else: each include is replaced by
+exactly what it named, at the heading levels it was written with, which is the same splice the
+build used to perform — the STS built before and after the merge is byte-identical.
 
-```json
-  "markdown": {
-    "main": "spec.md",
-    "objecttypes": "object-types.md",
-    "figures": "figures"
-  },
-```
+**Why one file.** A document assembled at build time is not a document anyone can read. A
+reviewer following a cross-reference changed files to do it, a diff of the specification was a
+diff of a directory, and the file an author opened was a document with holes in it. One file is
+also what lets your own markdown editor act as the editor for the whole specification, the way
+Word does on the other authoring path — which is the point of all of this.
 
-**The part carries its own headings.** Everything in `object-types.md` — heading and all —
-takes the place of the directive, at the heading levels it was written with. So a part is not
-limited to one clause: several small related clauses can share a file, which is usually what
-you want when no one of them justifies a file of its own.
+**What about a very long one?** A companion specification with sixty ObjectTypes is a long file,
+and that is the trade being made deliberately: searchable and diffable in one place beats tidy
+and scattered. Use your editor's outline view — every clause has a heading and every heading has
+an anchor, so the outline is the table of contents.
 
-Breaking prose out is a move and nothing else: same text, same place in the document, same
-numbering. An include can sit anywhere a heading could, a part can include a part of its own,
-and a part that includes itself is reported rather than read forever.
-
-Where you put the include decides the depth its prose lands at, because the part no longer sits
-under a heading that states it. A file opening at `##` read in at the top of the document is a
-run of clauses; one opening at `###` read in under a `##` heading is that clause's subclauses.
-Skipping a level — `####` where `###` was meant — is reported, because nothing downstream could
-tell it from a deliberate nesting.
-
-It is still one document. An anchor declared in one file is cited from another, `update`
-reads and rewrites every file together, and a citation that resolves is never reported as
-dangling because of which file it happens to be in.
-
-### How big is too big
-
-**Aim for under about 1000 lines per file, and treat 2000 as the outer edge.** Nothing enforces
-it. It is the point past which a diff stops being reviewable, a search returns forty hits per
-type, and anyone — person or agent — has to hold the whole document to change one clause.
-
-When a file is over, take the **largest top-level clause or annex** in it, give that a file of
-its own, and look again. Repeat until everything is under, or until what is left is a single
-clause that cannot be divided without cutting into the middle of somebody's argument — which is
-where you stop, because a file that begins partway through a clause is worse than a long one.
-
-Annexes are usually the easiest wins after the ObjectTypes clause: they are self-contained by
-construction. And because a broken-out file can break out its own clauses in turn, an
-ObjectTypes clause that is still enormous on its own gets one file per group of types. A file
-that names itself, directly or through another, is reported rather than read until the stack
-runs out.
+If `spec.md` still contains an `{include}`, it works, but `upgrade` will merge it away. Author in
+one file.
 
 ## Cross-references
 
@@ -256,9 +309,41 @@ The label must match the entry in `manifest.json` (`OPC006`), and the id must ex
 
 Anchor prefixes: `sec-` clauses, `tbl-` tables, `fig-` figures, `ref-` normative references.
 
+**An anchor is also a link target in the published HTML.** The page's own ids are positional
+(`sec_5-2`, `tbl_14`) and move when a clause is added ahead, so a link from outside the document
+uses the anchor instead: `.../index.html#sec-scope` lands on the same clause in every edition.
+This is HTML only, and needs `publish` to run on the output of a `build` on the same machine,
+which is where the anchors are handed over.
+
+**The generated Profiles clause has anchors too**, so authored text can cite it. They come from
+names, not positions, and do not change when a Profile is added:
+
+| Anchor | What it cites |
+|---|---|
+| `sec-profiles-and-conformance-units` | the clause the `profiles` directive generates |
+| `sec-conformance-units`, `tbl-conformance-units` | the Conformance Units subclause and its table |
+| `sec-profiles` | the Profiles subclause |
+| `sec-profile-list`, `tbl-profile-uris` | the Profile list and its table of URIs |
+| `sec-profile-group-<group>` | the subclause for one group of Profiles |
+| `sec-profile-<name>`, `tbl-profile-<name>` | one Profile or Facet, and its table |
+
+`<name>` and `<group>` are the name in lower case with every run of other characters turned into
+one hyphen: the "Sample Base Server Facet" is `[](#sec-profile-sample-base-server-facet)`.
+
+**A link to anything else is an absolute URL.** `[text](https://...)` is a hyperlink in every
+edition. A relative target such as `[text](examples/asset.json)` is not: the published HTML,
+Word and STS are not read from the source directory, so the path leads nowhere, and `build`
+warns about it. The same holds for the `url` of a normative reference in `manifest.json`.
+
+**Another specification is cited, never linked by path** — including one in the same repository.
+`[text](../Other/spec.md#sec-x)` is a relative link like any other and gets the same warning.
+List the other specification in `normativeReferences` and cite it as
+`[OPC 20021](#ref-other)`, naming the clause in the sentence where one matters: "see
+[OPC 20021](#ref-other), 5.2".
+
 ### You need not type a table's or figure's anchor
 
-`update` renames them to the convention — `tbl-` or `fig-` plus a slug of the caption — and
+`compose` renames them to the convention — `tbl-` or `fig-` plus a slug of the caption — and
 rewrites every citation with them. So write `{#t1}`, cite `[](#t1)`, and let the verb make both
 conventional. It is safe because a markdown anchor never reaches the published document: the
 build replaces it with the numbered id the STS carries, so nothing outside the repository can be
@@ -286,12 +371,35 @@ unanswerable line prints on every run, which is how a report stops being read.
 
 ## Node tables
 
-You write them. Generating a node table from the NodeSet does not work consistently -- these
-tables make editorial choices the model cannot express -- so the table is authored and merely
-**bound** to the type it documents. The validator then reports where the table and the model
-disagree, instead of the tool overwriting your work.
+A table that documents a type is **bound** to it with `defines=` on its caption. What the
+binding does depends on which table it is, and the caption's wording says which:
 
-Bind it with `defines=` on the caption:
+| Table (caption ends) | `compose` | Validator |
+|---|---|---|
+| `... Definition` | **rewrites it from the NodeSet** | compares it with the model |
+| `... Additional References`, `... Additional Subcomponents`, `... Attribute values for child Nodes` | never touches it: you write it | compares it with the model |
+| any table with no binding | never touches it | not checked as documenting a type |
+
+So the definition table is the model's. Its attributes, its supertype, and every reference row
+with its NodeClass, DataType, TypeDefinition and ModellingRule are written from the NodeSet, and
+a cell you change by hand - `IsAbstract` from `False` to `True`, say - is put back on the next
+`compose`. To change it, change the model. Two things in it stay yours: the **order of the
+member rows**, which the model has no opinion about, and the **standard the supertype row
+cites** ("defined in OPC 40001-1"), which the model cannot always name. Write the caption alone,
+with nothing under it, and `compose` fills the table in.
+
+The other three kinds are yours entirely. They make editorial choices the model cannot express -
+which references are worth listing, which subcomponents, which values - so nothing generates
+them, and the validator reports where what you wrote disagrees with the model.
+
+`compose --check` is the same comparison without the write: it changes nothing and fails when a
+definition table is not what `compose` would produce. That is what CI runs.
+
+Taking `defines=` off a table hands it back to you completely: `compose` stops rewriting it,
+nothing ties it to the model any longer, and the type no longer counts as documented (`OPC010`). When what
+you want is only to stop the rewriting, keep the binding and add `table=keep`, described below.
+
+The definition table looks like this:
 
 ```markdown
 *Table - ExampleMachineType Definition* {#tbl-examplemachinetype-definition defines=ExampleMachineType}
@@ -316,6 +424,23 @@ Three things to know about that shape:
 **Column spans are trailing empty cells.** Markdown has none, so a cell spanning the rest of
 its row is written as one cell followed by empties, and the converter turns the run back into
 a span. It reads acceptably on GitHub and needs no syntax other tools do not understand.
+Where the heading row names every column, as the References block does, this applies only to a
+row holding a single cell, such as "Subtype of ...": on any other row an empty cell at the end
+is an empty cell, so a *GeneratesEvent* row keeps its DataType, TypeDefinition and Other columns.
+
+**A span in the middle of a row is `<`.** An empty cell mid-row is just an empty cell, so a cell
+that merges into its left-hand neighbour says so with a cell holding only `<`. `compose` writes
+one in every Method row, where "Defined in" covers both DataType and TypeDefinition and Other
+still follows:
+
+```markdown
+| 0:HasComponent | Method | 1:ExampleReset | Defined in [](#sec-examplemachinetype-examplereset). | < | O |
+```
+
+The citation is to the clause that binds the Method with `type=` and `method=` on its heading,
+under whatever anchor that heading has. With no such clause it is
+`sec-<type>-<method>`, and the build reports it as a citation with no target until a clause
+declares it. A literal `<` in a cell of its own is written `\<`.
 
 **A cell can hold a list.** A markdown row is one line, so there is nowhere to put the line
 breaks a list needs — but a cell already separates things with `<br>`, and a run of `<br>`-
@@ -360,10 +485,28 @@ reading aid in a long file.
 **Every table that documents a type gets `defines=`**, not just the definition table -- the
 additional references, additional subcomponents and attribute-values tables too. The kind is
 read from the caption, so keep the wording (`... Definition`, `... Additional References`,
-`... Additional Subcomponents`, `... Attribute values for child Nodes`).
+`... Additional Subcomponents`, `... Attribute values for child Nodes`). Only the first of
+those is rewritten by `compose`; on the others the binding is what lets the validator check them.
 
 `OPC009` reports a `defines=` naming a type the model does not declare; `OPC010` reports a
 type in the model that nothing defines.
+
+**`table=keep` keeps a bound table as you wrote it.** A definition table — or a DataType field
+table, or a Method Arguments table — sometimes has to say something the generator cannot
+reproduce: rows grouped differently, a member described in prose, a layout the model has no word
+for. `compose` would rewrite it on every run. Taking `defines=` off stops that, but it also says
+nothing documents the type, so `OPC010` reports it and the validator stops comparing the table
+with the model. Keep the binding and add `table=keep` instead:
+
+```markdown
+*Table - ExampleMachineType Definition* {#tbl-examplemachinetype-definition defines=ExampleMachineType table=keep}
+```
+
+The table is still bound, so the validator still checks it against the model and the type still
+counts as documented. `compose` leaves the table alone. It still says whether the table is what
+the model would generate, but as information: a kept table never fails `compose --check`. A kept
+caption with nothing under it stays empty. `table=keep` is the only value the attribute takes, so
+`table=kept` is reported rather than quietly obeyed.
 
 ## Column widths
 
@@ -408,14 +551,23 @@ Bind it with `datatype=`:
 The shape follows the DataType's form and you do not choose it: Structure and Union get
 Name / Type / Description, an Enumeration gets Name / **Value** / Description, an OptionSet gets
 Name / **Bit** / Description. `AllowSubtypes` appears when the table already has it or a field
-needs it, so a Union that never allows one keeps three columns. Write the caption alone and
-`update` fills the table in; after that it keeps it in step.
+needs it, so a Union that never allows one keeps three columns. `Optional` follows the same rule
+and sits before `AllowSubtypes`: it appears when a field carries `IsOptional="true"` in the
+NodeSet, and says `Yes` on that field's row. Write the caption alone and
+`compose` fills the table in; after that it keeps it in step.
 
 Two things differ from `defines=`. Fields are written in the order the `DataTypeDefinition`
 declares them, not the order you had — for a Structure that order is the wire format, so the
 document disagreeing with the model is a finding rather than noise. And a field's **Description
 is yours when the model has none**: every other column is a fact the model owns, but a NodeSet
 with no `<Description>` should not silently erase the sentence an editor wrote.
+
+When the model does have a Description, its words win, but **the emphasis is yours**. A cell that
+says exactly what the model says and differs only in `*italic*` or `**bold**` is kept as written,
+so you can mark terms and BrowseNames without putting asterisks in the NodeSet:
+`Read the *SampleValue* *Property*.` against a model that says `Read the SampleValue Property.`
+Change a word, or add a link or a code span, and the cell is the model's again. The same holds for
+the Description column of a Method's argument table.
 
 Unlike `defines=`, the caption wording is not read, so `... Structure` and `... Values` are
 conventions rather than requirements.
@@ -491,7 +643,7 @@ exactly as you wrote it. Arguments appear in the order they are passed, which is
 order and not a presentation choice, and a description falls back to the one already in the
 table when the NodeSet carries none — the same rule as a DataType's fields.
 
-Write the `**Signature**` fence empty and the caption bare, and `update` fills both in.
+Write the `**Signature**` fence empty and the caption bare, and `compose` fills both in.
 
 ## Figures
 
@@ -507,11 +659,20 @@ Not every figure is the same kind of thing, so not every figure is checked the s
 
 The third row is a **supported steady state**, not a stage of a migration. A working group that
 came from Word keeps its Visio and PowerPoint drawings as the source of truth, maps their
-extension to a generator, and edits them in the application that drew them; `update --write`
+extension to a generator, and edits them in the application that drew them; `compose`
 re-renders the SVG and both are committed together. Publishing that way is complete and correct.
 What it costs is the checking in column three — an exported SVG carries no diagram to read, so
 nothing compares its shapes against the model. Moving to a checkable figure later is one line in
 `figureGenerators`, and a `.drawio` is one destination for it rather than the only one.
+
+**The Word edition can carry the original.** Publish with `--embed-originals` and a figure whose
+`.vsdx` or `.pptx` sits beside its `.svg`, named after it, is embedded in the `.docx` as that
+file — so a reader double-clicks the figure and it opens in the program that drew it. It is off
+by default because it is a trade: Word draws an embedded object through the old VML preview,
+which cannot carry the SVG a picture carries, so the figure on the page becomes a raster
+(oversampled to stay sharp in print) and the document grows by the original's own bytes. A
+`.vsd` or a `.ppt` is not embedded at all — it is a legacy binary, and the run says so and names
+what to save it as.
 
 ````markdown
 ```{figure}
@@ -565,14 +726,14 @@ address-space diagram, where being checkable is the point.
 
 **A figure may be generated from a text source instead.** The requirement is only that the
 figure is an SVG; draw.io is one way to get one and a renderer you run is another. Map the
-source's extension to a script in the specification's `manifest.json`, and `update --write` runs it:
+source's extension to a script in the specification's `manifest.json`, and `compose` runs it:
 
 ```json
 "figureGenerators": { ".puml": "tools/puml-to-svg.ps1" }
 ```
 
 The script is called as `<script> <source> <svg>` from the repository root and must write the
-SVG; `.ps1` and `.sh` are both run, so the choice of language is yours. Only `update` runs
+SVG; `.ps1` and `.sh` are both run, so the choice of language is yours. Only `compose` runs
 them — a build reads the committed `.svg` and executes nothing, so it does not matter what is
 installed on the machine that builds. Commit the source and the `.svg` together.
 
@@ -581,7 +742,7 @@ exists. The rule is about a build not depending on what a particular machine has
 draw.io renderer is inside the tool, so a build that draws one is not shelling out to anything
 and cannot come out differently on somebody else's machine. Naming a generator for `.drawio`
 anyway overrides it — a working group with the draw.io CLI installed and a reason to prefer its
-output is not argued with — and then the usual rule applies and only `update --write` runs it.
+output is not argued with — and then the usual rule applies and only `compose` runs it.
 
 Where the renderer is not the same program on every platform — a Visio drawing is rendered by
 Visio on Windows and by LibreOffice elsewhere — name one per platform instead:
@@ -774,7 +935,12 @@ fail the build.
 | Event | What happens |
 |---|---|
 | Pull request | markdownlint + the rule checker. Findings appear inline on the changed lines, via code scanning. Errors fail the check. |
-| Push to `main` | the STS XML is built and committed to `artifacts/`. |
+| Push to `main` | `compose --check`, then the STS XML is built and committed to `artifacts/`. |
+
+`compose --check` fails the push when the committed source has drifted from the model — a
+definition table the NodeSet no longer agrees with, an anchor off the convention, a figure whose
+source is newer than its `.svg`. Nothing is rewritten for you: run `compose` locally, read the
+diff, and commit it. The workflow never writes source.
 
 A finding on a line you did not touch still appears in the checks tab and in the job
 summary — code scanning only annotates lines within the diff, which is a GitHub constraint,
@@ -834,6 +1000,13 @@ The redline compares document to document instead: a clause is matched to a clau
 says, and its number is simply not part of the comparison. Insert a clause and you see one
 inserted clause.
 
+The Word half gets there differently, because it really is Word comparing two renderings — but
+it lands in the same place. Every number in the `.docx` is a field, put there so the document
+renumbers itself when somebody edits it, and Word is told to pass over the fields. So adding one
+table marks the table, and not the hundred citations whose printed number moved with it. If the
+renumbering is what you are reviewing — what a reordering did to the cross-references — ask for
+it with `publish --diff --diff-numbering`, or run the script by hand with `-IncludeNumbering`.
+
 The numbers on the page are this draft's, not the published edition's. That is the only sane
 choice — they are the numbers the document will have — but it is why the page says so at the
 top, and why it is a page of its own rather than marks on the specification.
@@ -861,6 +1034,7 @@ surprise:
 
 | Clause | Opens |
 |---|---|
+| Revision highlights | `manifest.json`, at `changeLog` |
 | 2 Normative references | `manifest.json`, at `normativeReferences` |
 | 3.1 Overview | `manifest.json`, at `identity` |
 | 3.2 Terms and definitions | `manifest.json`, at `terms` |
