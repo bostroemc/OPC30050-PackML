@@ -9,7 +9,7 @@
     working group redraws the diagram in draw.io, so it is committed and this script produces
     the .svg beside it.
 
-    Wired into manifest.json as a figureGenerator, so it runs from `update --write` and never
+    Wired into manifest.json as a figureGenerator, so it runs from `compose` and never
     from a build. Where every author is on Windows, that is one script named once:
 
         "figureGenerators": {
@@ -52,7 +52,7 @@ $Source = (Resolve-Path -LiteralPath $Source).Path
 
 # Both paths are made absolute before anything else: Export is COM, so it resolves a relative
 # path against the Office application's own working directory rather than this script's, and
-# the file lands somewhere nobody looks. `update` passes absolute paths already, and a person
+# the file lands somewhere nobody looks. `compose` passes absolute paths already, and a person
 # running this by hand passes whatever they typed.
 if (-not [System.IO.Path]::IsPathRooted($Svg)) {
     $Svg = Join-Path (Get-Location).Path $Svg

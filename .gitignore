@@ -28,6 +28,13 @@ _work/
 *.diff.docx
 *.baseline.docx
 
+# The annotated edition `publish --issues` writes beside the STS: the document with the open
+# review comments in its margins and a table of them at the front. The same kind of file as a
+# redline - a reading of the draft made for a review, not an edition of anything - and it is
+# rebuilt from the issues as they stand every time, so a committed copy would describe a review
+# that has moved on. artifacts/<doc>.docx, the submission, stays clean and stays committed.
+*.review.docx
+
 # Visual Studio's local state. Its FileContentIndex holds files open, so git cannot
 # even read them to decide they should be ignored.
 .vs/

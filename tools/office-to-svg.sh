@@ -56,7 +56,7 @@ fi
 
 # Both paths are made absolute before anything else. LibreOffice is run with --outdir into a
 # temporary directory rather than in place, so a relative source would be resolved against a
-# working directory that is about to stop being the interesting one; `update` passes absolute
+# working directory that is about to stop being the interesting one; `compose` passes absolute
 # paths already, and a person running this by hand passes whatever they typed.
 source_path=$(cd "$(dirname "$source_path")" && pwd)/$(basename "$source_path")
 

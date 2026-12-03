@@ -23,6 +23,29 @@
     .docx built by some earlier version: otherwise a change to the template or the writer shows
     up as a change to the document, which is the one thing a redline must not do.
 
+    The numbering is left out of the comparison by default - see -IncludeNumbering.
+
+.PARAMETER IncludeNumbering
+    Compare the numbering too: the table and figure numbers, and the numbers every citation of
+    one prints.
+
+    Off by default, because of what those numbers are. They are derived from position, so one
+    table inserted at the front renumbers every table after it and every sentence that cites
+    one - hundreds of marks, all of them saying the same thing, through clauses nobody touched.
+    A reviewer reading that cannot find the one change they were sent the redline for, which
+    makes the redline worse than no redline.
+
+    Nothing is lost by leaving them out. Every number in a generated specification is a field,
+    put there so the document renumbers itself when it is edited, and a field's number is
+    computed from where the thing it names ended up - not authored. A table that moved, was
+    added or was taken out is still reported in full, as the table; what goes quiet is only the
+    arithmetic that followed.
+
+    Pass it when the renumbering is the thing being reviewed - checking what a reordering did
+    to the citations, say. Word's own name for this is "Fields", which is what the switch
+    drives, and in a document from this tool every field is a derived number or a citation of
+    one.
+
 .NOTES
     The Contents, Figures and Tables lists in the result are empty until Word paginates, the
     same as any generated edition: open it and press Ctrl+A then F9, or print-preview it.
@@ -35,7 +58,8 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)][string] $Baseline,
     [Parameter(Mandatory = $true, Position = 1)][string] $Revised,
-    [Parameter(Mandatory = $true, Position = 2)][string] $Out
+    [Parameter(Mandatory = $true, Position = 2)][string] $Out,
+    [switch] $IncludeNumbering
 )
 
 $ErrorActionPreference = 'Stop'
@@ -93,6 +117,13 @@ try {
             # Formatting is compared, whitespace is not. A heading that became a note is a
             # change a reviewer has to see; a paragraph that gained a line break because the
             # markdown was rewrapped is not a change at all.
+            #
+            # Fields are not, unless asked for: every number in a generated specification is a
+            # field, and those numbers are derived from position, so one table added at the
+            # front renumbers the rest of the document and every citation of it. See
+            # -IncludeNumbering above. The clause numbering needs nothing here - Word's own
+            # multilevel lists number the headings, so a renumbered clause carries no changed
+            # text to be compared in the first place.
             $compared = $word.CompareDocuments(
                 $original,
                 $current,
@@ -103,7 +134,7 @@ try {
                 $false,     # CompareWhitespace
                 $true,      # CompareTables
                 $true,      # CompareHeaders
-                $true,      # CompareFields
+                [bool] $IncludeNumbering,   # CompareFields
                 $true,      # CompareFootnotes
                 $true,      # CompareTextboxes
                 'Draft',    # RevisedAuthor - what the marks are attributed to
@@ -133,4 +164,8 @@ if (-not (Test-Path -LiteralPath $Out)) {
     throw "The comparison reported success but wrote no $Out."
 }
 
-Write-Output ("wrote {0} ({1:N0} bytes)" -f $Out, (Get-Item -LiteralPath $Out).Length)
+# What was compared as well as what was written, because the two redlines a working group might
+# be handed look alike and are not: one of them marks the renumbering and the other does not.
+Write-Output ("wrote {0} ({1:N0} bytes, numbering {2})" -f
+    $Out, (Get-Item -LiteralPath $Out).Length,
+    $(if ($IncludeNumbering) { 'compared' } else { 'not compared' }))

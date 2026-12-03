@@ -9,6 +9,12 @@
 #         -> Opc.Ua.SpecificationPublisher build     -> artifacts/   STS XML + NodeIds.csv, for machines
 #         -> Opc.Ua.SpecificationPublisher publish   -> docs/        browsable HTML, for people
 #                                                    -> artifacts/   the Word edition, beside the STS
+#                                                                    and the review copy, annotated
+#                                                                    with the open comments
+#
+# The review copy is gitignored and is not committed: it is the submission with the open issues
+# in its margins, rebuilt on every run from the issues as they stand, and it is downloaded from
+# the run's artifacts rather than read out of the repository.
 #
 # Every specification in the repository, in one run. A specification is a directory under
 # source/ with a manifest beside its spec.md; adding one is adding a directory, and there is
@@ -80,6 +86,7 @@ permissions:
   contents: write
   pull-requests: write   # the fallback below opens and merges its own pull request
   pages: read            # to read the site URL for docs/README.md
+  issues: read           # to collect the review comments for the annotated edition
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -156,6 +163,18 @@ jobs:
       - name: Clear what the build regenerates
         run: rm -rf artifacts docs
 
+      # Is the committed source in step with the model it describes? `compose` is what brings it
+      # into line, and it is a verb an author runs: it rewrites spec.md, manifest.json and the
+      # figures, and it runs the figure generators, which need whatever the author installed.
+      # None of that belongs in a workflow. --check is the half that does - it writes nothing,
+      # and fails when the two have drifted.
+      #
+      # Before the build, because a document whose definition tables no longer match the NodeSet
+      # builds perfectly well and publishes something that is quietly wrong. This is the step that
+      # says so, and the fix is for the author to run `compose` and commit the diff.
+      - name: Check the source is in step with the model
+        run: dotnet Opc.Ua.SpecificationPublisher compose --check
+
       - name: Build STS XML
         run: dotnet Opc.Ua.SpecificationPublisher build --out artifacts/
 
@@ -178,6 +197,28 @@ jobs:
       #     dotnet Opc.Ua.SpecificationValidator validate \
       #       artifacts/<doc>.xml model/<primary>.NodeSet2.xml --dependency-dir model/dependencies
 
+      # The open review comments, for the annotated edition the next step writes beside the
+      # submission. An issue carrying the label below, whose body links to a line of source/, is
+      # a comment on the clause that line is in - which is how a person says *where* on GitHub.
+      #
+      # The label is the whole filter. Without it this collects every open bug report and
+      # dependency bump in the repository, and they would all arrive in the margins of the
+      # document; `publish` checks the label again for exactly that reason, so changing it here
+      # means changing --issue-label there too.
+      #
+      # Never fails the build. A repository with no such label, or with the issues feature turned
+      # off, gets an empty list and a document with no comments in it - which is the same document
+      # it got before this step existed.
+      - name: Collect the review comments
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _work
+          gh issue list --state open --label spec-comment --limit 200 \
+            --json number,title,body,url,author,createdAt,labels \
+            > _work/issues.json || echo '[]' > _work/issues.json
+          echo "Review comments: $(jq length _work/issues.json)"
+
       - name: Render the browsable specification
         # Numbered clauses, materialised node tables, generated boilerplate, resolved
         # cross-references, and figures the reader can actually see. Nothing renders a
@@ -196,7 +237,8 @@ jobs:
           # explains the directory without linking to the page.
           url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || true)
           echo "Pages URL: ${url:-<unavailable>}"
-          dotnet Opc.Ua.SpecificationPublisher publish --in artifacts/ --out docs/ ${url:+--site-url "$url"}
+          dotnet Opc.Ua.SpecificationPublisher publish --in artifacts/ --out docs/ \
+            ${url:+--site-url "$url"} --issues _work/issues.json
 
       - name: Commit what changed
         # Never on a pull request. Everything above this point is a check and writes only to the
