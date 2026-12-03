@@ -43,11 +43,11 @@ eyeball the two documents.
 
 | | |
 |---|---|
-| **Tool** | `.docx` → reference STS; markdown → STS; STS → HTML and `.docx` renderings; anchor renaming and namespace-index assignment (`update --write`); clauses 2 and 3, Profiles, Namespaces, Annex A and every `NodeIds.csv` — **generated, never migrated** |
+| **Tool** | `.docx` → reference STS; markdown → STS; STS → HTML and `.docx` renderings; anchor renaming and namespace-index assignment (`compose`); clauses 2 and 3, Profiles, Namespaces, Annex A and every `NodeIds.csv` — **generated, never migrated** |
 | **You** | deciding what is authored vs generated; unnumbering headings and inventing anchors; node tables into the table shape with `defines=`; cross-references into their two forms; conformance units out of prose into `profiles.json`; identity and normative references into `manifest.json`; exporting each figure's Office source and wiring its generator; repairing broken emphasis |
 
 Figures sit across the line: exporting the drawing and wiring `figureGenerators` is yours, and
-producing the `.svg` from it is then deterministic — `update --write` runs the generator. See
+producing the `.svg` from it is then deterministic — `compose` runs the generator. See
 step 6.
 
 If a step feels mechanical enough to script, it is still cheaper to do it a clause at a time and
@@ -113,7 +113,7 @@ Fill it from the Word document's front matter and the reference STS, not from me
 
 The namespace indices are the *document's*. The NodeSet's own ordering is different, and using it
 silently mislabels every BrowseName in every generated node table. Add each URI with
-`"index": null` and let `update --write` number them, then read the diff.
+`"index": null` and let `compose` number them, then read the diff.
 
 ### Check the repository is named correctly, and say so if it is not
 
@@ -170,6 +170,8 @@ here they are generated, and a migrated copy of one is a second copy that nothin
 
 Delete from the prose entirely:
 
+- the "Revision ... Highlights" table in front of clause 1 → `changeLog` in `manifest.json`, one
+  entry per row: the Mantis number alone as `issue`, with `"tracker": "mantis"`
 - clause 2, Normative references → `manifest.json`
 - clause 3.2 Terms, 3.3 Abbreviations → `manifest.json`
 - clause 3.1 Overview → the OPC 20020 template, built in
@@ -198,73 +200,21 @@ Do **not** convert the whole document and then try to build. Get clause 1 and a 
 through `build` cleanly first; the errors you hit on the first type are the errors you would have
 hit sixty times.
 
-### Plan the file layout before you convert
+### Everything goes into one spec.md
 
-A companion specification is routinely a few hundred pages, and pouring all of it into one
-`spec.md` produces a file nobody can work in — a reviewer's diff is unreadable, an editor's search
-returns forty hits per type, and an agent asked to change one clause has to hold the whole
-document to do it.
+Convert the whole specification into a single `spec.md`, in published order. Do not plan a file
+layout and do not split prose across files.
 
-**Aim for under ~1000 lines per markdown file, and treat ~2000 as the outer edge.** It is a
-guideline, not a limit the tool enforces: do not split a clause that belongs together to get
-under a number, and do not leave a 4000-line file alone because splitting it is awkward.
+A companion specification is routinely a few hundred pages, so this is a long file — that is the
+intended trade. The document a reviewer diffs, an editor searches and an agent changes is one
+file, and it is also what lets a markdown editor act as the editor for the whole specification,
+the way Word does on the authoring path you are converting away from. A document assembled at
+build time out of several files is not a document anyone can open.
 
-Decide the split **before** converting prose. Doing it afterwards means moving the same text
-twice.
-
-The mechanism is an `{include}` directive naming a key in the manifest's `markdown` block:
-
-````markdown
-```{include objecttypes}
-```
-````
-
-```json
-  "markdown": {
-    "main": "spec.md",
-    "objecttypes": "object-types.md",
-    "statemachines": "state-machines.md",
-    "annex-b": "annex-b-profiles.md",
-    "figures": "figures"
-  }
-```
-
-Everything in the named file — **headings and all** — takes the place of the directive, at the
-heading levels it was written with. Breaking prose out is a move and nothing else: same text,
-same place in the document, same numbering. It is still one document. Anchors declared in one
-file are cited from another, `update` reads and rewrites them together, and a citation is never
-reported as dangling because of which file it happens to be in.
-
-Because the part carries its own headings, a file can hold **several clauses**, which is the
-answer for a run of small related clauses none of which justifies a file alone. Where you put
-the include decides the depth: a file opening at `##` read in at the top of the document is a run
-of clauses; one opening at `###` read in under a `##` heading is that clause's subclauses.
-Skipping a level is reported.
-
-**The procedure is: measure, break out the largest, repeat.**
-
-1. Count the lines in each file.
-2. Take the **largest top-level clause or annex** in the file that is over target and give it a
-   file of its own.
-3. Re-measure and repeat until everything is under target, or until what is left is one clause
-   that cannot be divided further without cutting into the middle of it.
-
-Break on a **top-level clause or an annex**, not mid-clause. A file that starts partway through
-somebody's argument is worse than a long one.
-
-Almost always the first break is the ObjectTypes clause, which is most of the document and the
-only clause anyone will edit again. Annexes are the next candidates — they are self-contained by
-construction, which is what makes them cheap to move.
-
-**A broken-out file can break out its own prose in turn.** That is the answer for an ObjectTypes
-clause that is still 5000 lines after the first split: give each group of types its own file and
-put an `{include}` for each inside `object-types.md`. Nesting is read recursively, and a file that
-includes itself — directly or through another — is reported rather than read until the stack runs
-out.
-
-Name the key after the clause and the file after the key, so the manifest reads as a table of
-contents. Two failures are reported plainly if you get it wrong: an include the manifest names no
-file for, and one naming a file that does not exist.
+Prose used to be breakable out with an `{include}` directive naming a key in the manifest's
+`markdown` block. That is gone: `upgrade --write` merges any remaining part files back into
+`spec.md` and deletes them, so a layout you plan now is a layout the next upgrade undoes. The
+manifest's `markdown` block carries `main` and `figures`, and nothing else.
 
 Working from the reference STS rather than the `.docx` is easier — it is structured XML, the
 tables are already `table-wrap` elements, and the cross-references are already `xref`s.
@@ -341,11 +291,11 @@ has no `figureGenerators` at all.
 ### Render, and commit both
 
 ```
-Opc.Ua.SpecificationPublisher update           # lists what it would run
-Opc.Ua.SpecificationPublisher update --write   # runs each generator
+Opc.Ua.SpecificationPublisher compose --check   # lists what it would run
+Opc.Ua.SpecificationPublisher compose           # runs each generator
 ```
 
-`update` calls the script as `<script> <source> <svg>` from the repository root and writes the
+`compose` calls the script as `<script> <source> <svg>` from the repository root and writes the
 `.svg` beside the source. It compares the bytes, so a figure that regenerates identically says so
 rather than showing up as a change. Commit the source and the `.svg` **together**.
 
@@ -384,7 +334,7 @@ Once wired, the Office file **is** the figure's source of truth and stays that w
 loop is:
 
 ```
-edit fig-....vsdx in Visio  ->  update --write  ->  commit the .vsdx and the .svg together
+edit fig-....vsdx in Visio  ->  compose  ->  commit the .vsdx and the .svg together
 ```
 
 Nothing about that is provisional. A working group can publish from Office sources indefinitely,
@@ -420,7 +370,7 @@ Two kinds of figure never need to move at all:
 ## Step 7 — prove it
 
 ```
-Opc.Ua.SpecificationPublisher update --write     # anchors, namespace indices; read the diff
+Opc.Ua.SpecificationPublisher compose     # anchors, namespace indices; read the diff
 Opc.Ua.SpecificationPublisher build              # markdown + NodeSet -> STS
 Opc.Ua.SpecificationPublisher publish            # render it and actually read it
 ```

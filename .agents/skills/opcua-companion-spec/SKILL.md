@@ -27,6 +27,9 @@ reference, the search index, the Word rendering — is made from that.
 Read `AUTHORING.md` first. It is the authoring contract; this skill is how to work
 inside it.
 
+Before creating or editing any diagram, read and follow `source/figures/README.md` if the
+repository has one.
+
 ## The one rule that explains the others
 
 **Anything that can be derived is derived.** Clause numbers come from document order, table
@@ -47,7 +50,7 @@ Ask for an optional one with a ```{clause}``` directive naming its `kind`.
 | A type's members, DataTypes, references | the NodeSet **and** the table that documents it; the validator reports if they disagree |
 | Which types exist | the NodeSet, then add a clause with a table bound by `defines=` |
 | Conformance units and Profiles | `source/<spec>/profiles.json` |
-| Normative references, abbreviations, namespace indices, identity | `manifest.json` |
+| Normative references, abbreviations, namespace indices, identity, the change log | `manifest.json` |
 | A figure | `source/<spec>/figures/*.drawio` — draw it by hand; the validator checks the notation |
 | Anything in `artifacts/` or `docs/` | nothing — the next build discards it |
 
@@ -72,6 +75,7 @@ Build and render before you claim to be done:
 
 ```
 dotnet tool restore
+dotnet Opc.Ua.SpecificationPublisher compose           # brings the source into line with the model; read the diff
 dotnet Opc.Ua.SpecificationPublisher build             # fails on anything the STS cannot carry
 dotnet Opc.Ua.SpecificationPublisher publish           # render it and read it before saying it is done
 ```
@@ -90,6 +94,11 @@ model. That is a separate tool, run on what `build` produced:
 ```
 Opc.Ua.SpecificationValidator validate artifacts/<doc>.xml model/<primary>.NodeSet2.xml --dependency-dir model/dependencies
 ```
+
+A released tool carries a released Core NodeSet, which `--dependency-dir` cannot override. Once a
+Core release candidate is published, your specification is expected to be valid against it — add
+`--core <path>/Opc.Ua.NodeSet2.xml` to check that. Every run prints the Core version and source it
+used.
 
 Between them they leave two things unchecked: the drawing inside a figure, and whether the prose
 means what it says. Both are in `AUTHORING.md` and are on you to hold to.
@@ -122,8 +131,13 @@ generated from there. So
 - **A number in a heading.** The renderer supplies it; writing it yourself prints it twice
   and it goes stale the moment a clause moves. This is `OPC001` and it is the single most
   common mistake coming from a Word-authored document.
-- **A label on a derived cross-reference.** `[Table 15](#tbl-x)` freezes a number that the
-  renderer owns. Write `[](#tbl-x)`.
+- **A label on a derived cross-reference.** A numbered label freezes a number that the
+  renderer owns. Leave the label empty:
+
+  ```markdown
+  [Table 15](#tbl-x)  <!-- wrong: freezes the table number -->
+  [](#tbl-x)
+  ```
 - **Emphasis with the space on the wrong side.** `*Nodes *and` and `the* optional Nodes *up`
   both render a literal asterisk and drop the term out of the index. Neither is visible in a
   parity check — the asterisk count is even in both. `--fix` handles them.
