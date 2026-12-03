@@ -52,9 +52,9 @@
               </list-item>
               <list-item>
                 <p>The intellectual property and copyright are solely owned by the OPC Foundation.</p>
+                <p>OPC Foundation members and non-members are prohibited from copying and redistributing this specification. All copies must be obtained on an individual basis, directly from the OPC Foundation website https://opcfoundation.org/ or from the OMAC website  http://omac.org.</p>
               </list-item>
             </list>
-            <p>OPC Foundation members and non-members are prohibited from copying and redistributing this specification. All copies must be obtained on an individual basis, directly from the OPC Foundation website https://opcfoundation.org/ or from the OMAC website  http://omac.org.</p>
           </sec>
           <sec>
             <title>PATENTS</title>
@@ -98,9 +98,7 @@
       <title>Scope</title>
       <p>This standard is an extension of the overall OPC Unified Architecture standards and defines an information model that conforms to the PackML object model defined in <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> Machine and Unit States: An Implementation Example of ISA-88, and in the OMAC (Organization for Machine and Automation Control) PackML Unit/Machine Implementation Guide, referred to collectively as PackML. The PackML object model describes a standard way to monitor and control a wide variety of production equipment, following the models defined in the ANSI/ISA 88 standard. <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> has been implemented by manufacturers and machine builders worldwide on various control platforms to increase speed to production, ease line integration and improve reliability. PackML defines standard state models for external control of a piece of equipment, a standard mode model for determining which state model to follow, standard tag names and tag values to command the equipment, determine the status of the equipment, and perform administration of the equipment. The PackML goal is to provide an easy to use and easy to test method of integration of equipment control, into a production line.</p>
       <p>The modelling targets of this standard shall exist in an OPC UA <italic>AddressSpace</italic>. This standard does not consider the modelling targets that are identified in other standards or vendor specifications.</p>
-      <p>
-        <bold>OPC Foundation</bold>
-      </p>
+      <p><bold>OPC Foundation</bold></p>
       <p>OPC is the interoperability standard for the secure and reliable exchange of data and information in the industrial automation space and in other industries. It is platform independent and ensures the seamless flow of information among devices from multiple vendors. The OPC Foundation is responsible for the development and maintenance of this standard.</p>
       <p>OPC UA is a platform independent service-oriented architecture that integrates all the functionality of the individual OPC Classic specifications into one extensible framework. This multi-layered approach accomplishes the original design specification goals of:</p>
       <list list-type="bullet">
@@ -117,10 +115,8 @@
           <p>Comprehensive information modelling capabilities: for defining any model from simple to complex</p>
         </list-item>
       </list>
-      <p>
-        <bold>Other Organization</bold>
-      </p>
-      <p>[INFORMATION ABOUT OTHER ORGANIZATION CONTRIBUTING TO THE SPECIFICATION]</p>
+      <p><bold>Other Organization</bold></p>
+      <p>[INFORMATION ABOUT OTHER ORGANIZATIONS CONTRIBUTING TO THE SPECIFICATION]</p>
     </sec>
     <sec id="sec_2" sec-type="norm-refs">
       <label>2</label>
@@ -480,15 +476,9 @@
               <table>
                 <thead>
                   <tr>
-                    <th>
-                      <bold>Machine</bold>
-                    </th>
-                    <th>
-                      <bold>Actual Pack Counts</bold>
-                    </th>
-                    <th>
-                      <bold>Primary Packages (UOM)</bold>
-                    </th>
+                    <th><bold>Machine</bold></th>
+                    <th><bold>Actual Pack Counts</bold></th>
+                    <th><bold>Primary Packages (UOM)</bold></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -525,15 +515,9 @@
               <table>
                 <thead>
                   <tr>
-                    <th>
-                      <bold>Machine/Unit</bold>
-                    </th>
-                    <th>
-                      <bold>Material Interlock, bit #</bold>
-                    </th>
-                    <th>
-                      <bold>Material Description</bold>
-                    </th>
+                    <th><bold>Machine/Unit</bold></th>
+                    <th><bold>Material Interlock, bit #</bold></th>
+                    <th><bold>Material Description</bold></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -623,8 +607,7 @@
               </caption>
               <graphic xlink:href="fig_4_a-basic-object-in-an-opc-ua-address-space.png" alt="A Basic Object in an OPC UA Address Space" mimetype="image/png" />
             </fig>
-            <p>
-              <italic>Object</italic> and <italic>Variable</italic> <italic>Nodes</italic> are called <italic>Instance</italic> <italic>Nodes</italic> and they always reference a <italic>TypeDefinition</italic> (<italic>ObjectType</italic> or <italic>VariableType</italic>) Node which describes their semantics and structure. <xref ref-type="fig" rid="fig_5">Figure 5</xref> illustrates the relationship between an Instance and its Type Definition.</p>
+            <p><italic>Object</italic> and <italic>Variable</italic> <italic>Nodes</italic> are called <italic>Instance</italic> <italic>Nodes</italic> and they always reference a <italic>TypeDefinition</italic> (<italic>ObjectType</italic> or <italic>VariableType</italic>) Node which describes their semantics and structure. <xref ref-type="fig" rid="fig_5">Figure 5</xref> illustrates the relationship between an Instance and its Type Definition.</p>
             <p>The <italic>Type</italic> <italic>Nodes</italic> are templates that define all of the children that can be present in an <italic>Instance</italic> of the <italic>Type</italic>. In the example in <xref ref-type="fig" rid="fig_5">Figure 5</xref> the PersonType <italic>ObjectType</italic> defines two children: First Name and Last Name. All instances of PersonType are expected to have the same children with the same <italic>BrowseNames</italic>. Within a Type the <italic>BrowseNames</italic> uniquely identify the child. This means <italic>Client</italic> applications can be designed to search for children based on the BrowseNames from the Type instead of <italic>NodeIds</italic>. This eliminates the need for manual reconfiguration of systems if a <italic>Client</italic> uses <italic>Types</italic> that multiple devices implement.</p>
             <p>OPC UA also supports the concept of sub typing. This allows a modeller to take an existing <italic>Type</italic> and extend it. There are rules regarding sub typing defined in <xref ref-type="bibr" rid="ref-uapart3">OPC 10000-3</xref>, but in general they allow the extension of a given type or the restriction of a <italic>DataType</italic>. For example, the modeller may decide that the existing <italic>&lt;underline&gt;ObjectType&lt;/underline&gt;</italic> in some cases needs an additional variable. The modeller can create a Subtype of the object and add the variable. A <italic>Client</italic> that is expecting the parent type can treat the new <italic>Type</italic> as if it was of the parent Type. With regard to DataTypes, if a <italic>Variable</italic> is defined to have a numeric value, a sub type could restrict the value to a float.</p>
             <fig id="fig_5">
@@ -634,8 +617,7 @@
               </caption>
               <graphic xlink:href="fig_5_the-relationship-between-type-definitions-and-instances.png" alt="The Relationship between Type Definitions and Instances" mimetype="image/png" />
             </fig>
-            <p>
-              <italic>References</italic> allow Nodes to be connected together in ways that describe their relationships. All <italic>References</italic> have a <italic>ReferenceType</italic> that specifies the semantics of the relationship. <italic>References</italic> can be hierarchical or non-hierarchical. <italic>Hierarchical</italic> <italic>References</italic> are used to create the structure of <italic>Objects</italic> and <italic>Variables</italic>. <italic>Non</italic>-<italic>Hierarchical</italic> are used to create arbitrary associations. Applications can define their own <italic>ReferenceType</italic> by creating Subtypes of the existing <italic>ReferenceType</italic>. Subtypes inherit the semantics of the parent but may add additional restrictions. <xref ref-type="fig" rid="fig_6">Figure 6</xref> depicts several references connecting different <italic>Objects</italic>.</p>
+            <p><italic>References</italic> allow Nodes to be connected together in ways that describe their relationships. All <italic>References</italic> have a <italic>ReferenceType</italic> that specifies the semantics of the relationship. <italic>References</italic> can be hierarchical or non-hierarchical. <italic>Hierarchical</italic> <italic>References</italic> are used to create the structure of <italic>Objects</italic> and <italic>Variables</italic>. <italic>Non</italic>-<italic>Hierarchical</italic> are used to create arbitrary associations. Applications can define their own <italic>ReferenceType</italic> by creating Subtypes of the existing <italic>ReferenceType</italic>. Subtypes inherit the semantics of the parent but may add additional restrictions. <xref ref-type="fig" rid="fig_6">Figure 6</xref> depicts several references connecting different <italic>Objects</italic>.</p>
             <fig id="fig_6">
               <label>Figure 6</label>
               <caption>
@@ -660,8 +642,7 @@
             <title>Namespaces</title>
             <p>OPC UA allows information from many different sources to be combined into a single coherent address space. Namespaces are used to make this possible by eliminating naming and id conflicts between information from different sources. Namespaces in OPC UA have a globally unique string called a <italic>NamespaceUri</italic> and a locally unique integer called a <italic>NamespaceIndex</italic>. The <italic>NamespaceIndex</italic> is only unique within the context of a <italic>Session</italic> between an OPC UA <italic>Client</italic> and an OPC UA <italic>Server</italic>. All of the web services defined for OPC UA use the <italic>NamespaceIndex</italic> to specify the <italic>Namespace</italic> for qualified values.</p>
             <p>There are two types of values in OPC UA that are qualified with <italic>Namespaces</italic>: <italic>NodeIds</italic> and <italic>QualifiedNames</italic>. <italic>NodeIds</italic> are globally unique identifiers for <italic>Nodes</italic>. This means the same <italic>Node</italic> with the same <italic>NodeId</italic> can appear in many <italic>Servers</italic>. This, in turn, means <italic>Clients</italic> can have built in knowledge of some Nodes. OPC UA information models generally define globally unique <italic>NodeIds</italic> for the <italic>TypeDefinitions</italic> defined by the information model.</p>
-            <p>
-              <italic>QualifiedNames</italic> are non-localized names qualified with a <italic>Namespace</italic>. They are used for the <italic>BrowseNames</italic> of Nodes and allow the same names to be used by different information models without conflict. The <italic>BrowseName</italic> is used to identify the children within a <italic>TypeDefinitions</italic>. Instances of a <italic>TypeDefinition</italic> are expected to have children with the same <italic>BrowseNames</italic>. <italic>TypeDefinitions</italic> are not allowed to have children with duplicate <italic>BrowseNames</italic>; however, instances do not have that restriction.</p>
+            <p><italic>QualifiedNames</italic> are non-localized names qualified with a <italic>Namespace</italic>. They are used for the <italic>BrowseNames</italic> of Nodes and allow the same names to be used by different information models without conflict. The <italic>BrowseName</italic> is used to identify the children within a <italic>TypeDefinitions</italic>. Instances of a <italic>TypeDefinition</italic> are expected to have children with the same <italic>BrowseNames</italic>. <italic>TypeDefinitions</italic> are not allowed to have children with duplicate <italic>BrowseNames</italic>; however, instances do not have that restriction.</p>
           </sec>
           <sec id="sec_4-3-4-3">
             <label>4.3.4.3</label>
@@ -675,12 +656,8 @@
               <table>
                 <thead>
                   <tr>
-                    <th>
-                      <bold>Attribute</bold>
-                    </th>
-                    <th colspan="5">
-                      <bold>Value</bold>
-                    </th>
+                    <th><bold>Attribute</bold></th>
+                    <th colspan="5"><bold>Value</bold></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -697,24 +674,12 @@
               <table>
                 <thead>
                   <tr>
-                    <th>
-                      <bold>References</bold>
-                    </th>
-                    <th>
-                      <bold>NodeClass</bold>
-                    </th>
-                    <th>
-                      <bold>BrowseName</bold>
-                    </th>
-                    <th>
-                      <bold>DataType</bold>
-                    </th>
-                    <th>
-                      <bold>TypeDefinition</bold>
-                    </th>
-                    <th>
-                      <bold>ModellingRule</bold>
-                    </th>
+                    <th><bold>References</bold></th>
+                    <th><bold>NodeClass</bold></th>
+                    <th><bold>BrowseName</bold></th>
+                    <th><bold>DataType</bold></th>
+                    <th><bold>TypeDefinition</bold></th>
+                    <th><bold>ModellingRule</bold></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -749,8 +714,7 @@
               </table>
             </table-wrap>
             <p>The <italic>BrowseName</italic> is a non-localized name for an <italic>ObjectType</italic>.</p>
-            <p>
-              <italic>IsAbstract</italic> is a flag indicating whether instances of the <italic>ObjectType</italic> can be created.</p>
+            <p><italic>IsAbstract</italic> is a flag indicating whether instances of the <italic>ObjectType</italic> can be created.</p>
             <p>The bottom of the table lists the child nodes for the type. The <italic>Reference</italic> is the type of reference between the <italic>Object</italic> instance and the child Node. The <italic>NodeClass</italic> is the class of Node. The <italic>BrowseName</italic> is the non-localized name for the child. The <italic>DataType</italic> is the structure of the Value accessible via the <italic>Node</italic> (only used for <italic>Variable</italic> <italic>NodeClass</italic> <italic>Nodes</italic>) and the <italic>TypeDefinition</italic> is the <italic>ObjectType</italic> or <italic>VariableType</italic> for the child.</p>
             <p>The <italic>ModellingRule</italic> indicates whether a child is <italic>Mandatory</italic> or <italic>Optional</italic>. It can also indicate cardinality. Note that the <italic>BrowseName</italic> is not defined if the cardinality is greater than 1. <xref ref-type="fig" rid="fig_8">Figure 8</xref> visually depicts the <italic>ObjectType</italic> defined in <xref ref-type="table" rid="tbl_1">Table 1</xref> along with two instances of the <italic>ObjectType</italic>.</p>
             <fig id="fig_8">
@@ -772,17 +736,13 @@
       <p>When possible OPC UA constructs will be used to represent parallel PackML concepts including:</p>
       <list list-type="bullet">
         <list-item>
-          <p>
-            <italic>StateMachines</italic> to reflect the state of the system</p>
+          <p><italic>StateMachines</italic> to reflect the state of the system</p>
         </list-item>
         <list-item>
-          <p>
-            <italic>Methods</italic> to issue commands to the <italic>Server</italic></p>
+          <p><italic>Methods</italic> to issue commands to the <italic>Server</italic></p>
         </list-item>
         <list-item>
-          <p>
-            <italic>DataTypes</italic>
-          </p>
+          <p><italic>DataTypes</italic></p>
         </list-item>
       </list>
       <sec id="sec_5-1">
@@ -814,7 +774,7 @@
             <p>All enumerations will end in "Enum", to clearly identify that it is an enumeration.</p>
           </list-item>
           <list-item>
-            <p>All base <italic>DataTypes</italic> (int32, float, …) used in the OPC UA server will be those defined in OPC UA, see <xref ref-type="bibr" rid="ref-uapart6">OPC 10000-6</xref> for more detail on the representation of the datatypes. This specification is typically implemented in a PLC, <xref ref-type="sec" rid="sec_B">Annex B</xref> provides a non-normative copy of the DataType mapping described in PLC Open</p>
+            <p>All base <italic>DataTypes</italic> (int32, float, …) used in the OPC UA server will be those defined in OPC UA, see <xref ref-type="bibr" rid="ref-uapart6">OPC 10000-6</xref> for more detail on the representation of the datatypes. This specification is typically implemented in a PLC, <xref ref-type="sec" rid="sec_C">Annex C</xref> provides a non-normative copy of the DataType mapping described in PLC Open</p>
           </list-item>
         </list>
         <fig id="fig_9">
@@ -830,8 +790,7 @@
       <sec id="sec_6-2">
         <label>6.2</label>
         <title>Instance AddressSpace</title>
-        <p>
-          <xref ref-type="fig" rid="fig_10">Figure 10</xref> provides an overview of the instance object model for PackML</p>
+        <p><xref ref-type="fig" rid="fig_10">Figure 10</xref> provides an overview of the instance object model for PackML</p>
         <fig id="fig_10">
           <label>Figure 10</label>
           <caption>
@@ -849,12 +808,8 @@
           <table>
             <thead>
               <tr>
-                <th>
-                  <bold>Attribute</bold>
-                </th>
-                <th colspan="5">
-                  <bold>Value</bold>
-                </th>
+                <th><bold>Attribute</bold></th>
+                <th colspan="5"><bold>Value</bold></th>
               </tr>
             </thead>
             <tbody>
@@ -871,24 +826,12 @@
           <table>
             <thead>
               <tr>
-                <th>
-                  <bold>References</bold>
-                </th>
-                <th>
-                  <bold>Node Class</bold>
-                </th>
-                <th>
-                  <bold>BrowseName</bold>
-                </th>
-                <th>
-                  <bold>DataType</bold>
-                </th>
-                <th>
-                  <bold>TypeDefinition</bold>
-                </th>
-                <th>
-                  <bold>Other</bold>
-                </th>
+                <th><bold>References</bold></th>
+                <th><bold>Node Class</bold></th>
+                <th><bold>BrowseName</bold></th>
+                <th><bold>DataType</bold></th>
+                <th><bold>TypeDefinition</bold></th>
+                <th><bold>Other</bold></th>
               </tr>
             </thead>
             <tbody />
@@ -914,8 +857,7 @@
             </caption>
             <graphic xlink:href="fig_11_packmlbaseobjecttype-overview.png" alt="PackMLBaseObjectType Overview" mimetype="image/png" />
           </fig>
-          <p>
-            <xref ref-type="table" rid="tbl_3">Table 3</xref> formally defines the <italic>PackMLBaseObjectType</italic>.</p>
+          <p><xref ref-type="table" rid="tbl_3">Table 3</xref> formally defines the <italic>PackMLBaseObjectType</italic>.</p>
           <table-wrap id="tbl_3">
             <label>Table 3</label>
             <caption>
@@ -924,12 +866,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>Attribute</bold>
-                  </th>
-                  <th colspan="5">
-                    <bold>Value</bold>
-                  </th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -946,24 +884,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -990,40 +916,35 @@
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:SetInterlock</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-16">6.7.16</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:SetMachSpeed</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-3">6.7.3</xref>.</td>
                   <td>M</td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:SetParameter</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-17">6.7.17</xref>.</td>
                   <td>M</td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:SetProduct</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-4">6.7.4</xref>.</td>
                   <td>M</td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:SetUnitMode</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-2">6.7.2</xref>.</td>
                   <td>M</td>
                 </tr>
                 <tr>
@@ -1054,21 +975,14 @@
             </table>
           </table-wrap>
           <p>TagID - provide an additional field in which an associated name (third party cross reference or other string) can be stored.  It can also be an additional name used to identify this PackML System.</p>
-          <p>
-            <italic>PackMLVersion</italic> - provides the version of the supported OMAC PackML</p>
-          <p>
-            <italic>Admin</italic> provides administrative functionality required for the PackML OPC UA server. It is defined in section <xref ref-type="sec" rid="sec_6-3-4">6.3.4</xref>. The administrative functionality exposed by this <italic>Object</italic> should be restricted to only users with administrative rights.</p>
-          <p>
-            <italic>Status</italic> provides the status information required for a PackML OPC UA <italic>Server</italic>. It is defined in section <xref ref-type="sec" rid="sec_6-3-3">6.3.3</xref>.</p>
-          <p>
-            <italic>SetUnitMode</italic> method allows an OPC UA <italic>Client</italic> to change the mode of the machine. The available modes are part of the supported Modes and a <italic>Client</italic> can pass any of the values listed. The <italic>Method</italic> may return an error if the requested mode is not allowed based on either the current mode of the machine or the state of the machine. For additional details see the definition of the <italic>SetUnitMode</italic> <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-2">6.7.2</xref></p>
-          <p>
-            <italic>SetMachSpeed</italic> <italic>Method</italic> allows a <italic>Client</italic> to change the machine speed.</p>
-          <p>
-            <italic>SetProduct</italic> <italic>Method</italic> allows a <italic>Client</italic> to change the product(s) and the <italic>ProcessVariables</italic> and Ingredients. For additional details see the definition of <italic>SetProduct</italic> <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-4">6.7.4</xref>.</p>
-          <p>
-            <italic>SetParameter</italic> <italic>Method</italic> allows a <italic>Client</italic> to set the parameters for the machine. For additional details see the definition of SetParameter <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-16">6.7.16</xref>.</p>
-          <p>SetInterlock method allows a <italic>Client</italic> to set one of the interlocks associated with the system.  For additional details see the definition of the SetInterlock <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-15">6.7.15</xref></p>
+          <p><italic>PackMLVersion</italic> - provides the version of the supported OMAC PackML</p>
+          <p><italic>Admin</italic> provides administrative functionality required for the PackML OPC UA server. It is defined in section <xref ref-type="sec" rid="sec_6-3-4">6.3.4</xref>. The administrative functionality exposed by this <italic>Object</italic> should be restricted to only users with administrative rights.</p>
+          <p><italic>Status</italic> provides the status information required for a PackML OPC UA <italic>Server</italic>. It is defined in section <xref ref-type="sec" rid="sec_6-3-3">6.3.3</xref>.</p>
+          <p><italic>SetUnitMode</italic> method allows an OPC UA <italic>Client</italic> to change the mode of the machine. The available modes are part of the supported Modes and a <italic>Client</italic> can pass any of the values listed. The <italic>Method</italic> may return an error if the requested mode is not allowed based on either the current mode of the machine or the state of the machine. For additional details see the definition of the <italic>SetUnitMode</italic> <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-2">6.7.2</xref></p>
+          <p><italic>SetMachSpeed</italic> <italic>Method</italic> allows a <italic>Client</italic> to change the machine speed.</p>
+          <p><italic>SetProduct</italic> <italic>Method</italic> allows a <italic>Client</italic> to change the product(s) and the <italic>ProcessVariables</italic> and Ingredients. For additional details see the definition of <italic>SetProduct</italic> <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-4">6.7.4</xref>.</p>
+          <p><italic>SetParameter</italic> <italic>Method</italic> allows a <italic>Client</italic> to set the parameters for the machine. For additional details see the definition of SetParameter <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-17">6.7.17</xref>.</p>
+          <p>SetInterlock method allows a <italic>Client</italic> to set one of the interlocks associated with the system.  For additional details see the definition of the SetInterlock <italic>Method</italic> in <xref ref-type="sec" rid="sec_6-7-16">6.7.16</xref></p>
         </sec>
         <sec id="sec_6-3-3">
           <label>6.3.3</label>
@@ -1081,8 +995,7 @@
             </caption>
             <graphic xlink:href="fig_12_packmlstatusobjecttype-overview.png" alt="PackMLStatusObjectType Overview" mimetype="image/png" />
           </fig>
-          <p>
-            <xref ref-type="table" rid="tbl_4">Table 4</xref> formally defines the <italic>PackMLStatusObjectType</italic>.</p>
+          <p><xref ref-type="table" rid="tbl_4">Table 4</xref> formally defines the <italic>PackMLStatusObjectType</italic>.</p>
           <table-wrap id="tbl_4">
             <label>Table 4</label>
             <caption>
@@ -1091,14 +1004,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>Attribute</th>
-                  <th colspan="5">Value</th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>BrowseName</td>
-                  <td colspan="5">PackMLStatusObjectType</td>
+                  <td colspan="5">4:PackMLStatusObjectType</td>
                 </tr>
                 <tr>
                   <td>IsAbstract</td>
@@ -1109,29 +1022,17 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td colspan="6">Subtype of the BaseObjectType from <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref>.</td>
+                  <td colspan="6">Subtype of the 0:BaseObjectType defined in <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
@@ -1209,7 +1110,7 @@
                   <td>0:HasComponent</td>
                   <td>Variable</td>
                   <td>4:EquipmentInterlock</td>
-                  <td>PackMLEquipmentInterlockDataType</td>
+                  <td>4:PackMLEquipmentInterlockDataType</td>
                   <td>0:BaseDataVariableType</td>
                   <td>O</td>
                 </tr>
@@ -1264,6 +1165,30 @@
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Variable</td>
+                  <td>4:RecipeChangeInProcess</td>
+                  <td>0:Boolean</td>
+                  <td>0:BaseDataVariableType</td>
+                  <td>O</td>
+                </tr>
+                <tr>
+                  <td>0:HasComponent</td>
+                  <td>Variable</td>
+                  <td>4:RecipeCurrent</td>
+                  <td>0:Int32</td>
+                  <td>0:BaseDataVariableType</td>
+                  <td>O</td>
+                </tr>
+                <tr>
+                  <td>0:HasComponent</td>
+                  <td>Variable</td>
+                  <td>4:RecipeRequested</td>
+                  <td>0:Int32</td>
+                  <td>0:BaseDataVariableType</td>
+                  <td>O</td>
+                </tr>
+                <tr>
+                  <td>0:HasComponent</td>
+                  <td>Variable</td>
                   <td>4:Stacklight</td>
                   <td>0:UInt32[]</td>
                   <td>0:BaseDataVariableType</td>
@@ -1273,42 +1198,27 @@
             </table>
           </table-wrap>
           <p>In OPC UA defined <italic>StateMachines</italic>, a mandatory <italic>Variable</italic> <italic>CurrentState</italic> provides the current state of the <italic>StateMachine</italic>, which is the current state of the PackML device. <italic>CurrentState</italic> is defined in <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref>.</p>
-          <p>
-            <italic>UnitModeRequested</italic> - if TRUE, indicates that a unit mode change was requested, reflects the status of the Command UnitModeRequested.</p>
-          <p>
-            <italic>UnitSupportedModes</italic> - provides the <italic>NodeId</italic> of the enumeration <italic>DataType</italic> that describes the available modes for this PackML instance. A <italic>Server</italic> might have more than one of these instances; each instance might expose a different set of available modes and thus have a different enumeration.</p>
-          <p>
-            <italic>UnitModeCurrent</italic> - is used to display the current mode of the instance of this type. The <italic>DataType</italic> is <italic>Enumeration</italic> which is abstract, but an instance shall be assigned a concrete enumeration, which corresponds to the enumeration listed in <italic>UnitSupportedModes</italic>.</p>
-          <p>
-            <italic>UnitModeChangeInProcess</italic> - a flag that indicates a unit change has been requested and is in progress</p>
-          <p>
-            <italic>StateCurrent</italic> - the current state of the PackML device.  This value is included here for completeness only and must always agree with the state as defined in the <italic>StateMachine</italic>.</p>
-          <p>
-            <italic>StateRequested</italic> - this value is used for state transition checking, to ensure that transitions to a target state can be achieved. The target state, <italic>StateRequested</italic>, is a numerical value corresponding to a state in the base state model (shown above).</p>
-          <p>
-            <italic>StateChangeInProcess</italic> - a flag that indicates that a state change has been requested and is in progress. The StateMachine will report the current state.</p>
-          <p>
-            <italic>MachSpeed</italic> - setpoint speed of the unit.</p>
-          <p>
-            <italic>CurMachSpeed</italic> - current speed of the unit.</p>
-          <p>
-            <italic>EquipmentInterlock.Blocked</italic> - if TRUE, then processing is suspended because downstream equipment is unable to receive material (e.g. downstream buffer is full)</p>
-          <p>
-            <italic>EquipmentInterlock.Starved</italic> - if TRUE, then processing is suspended because upstream equipment is unable to send material.</p>
-          <p>
-            <italic>MaterialInterlock</italic> - this is an array and describes the status of the materials that are ready for processing. It is comprised of a series of Boolean with 1 equaling readyor not low, 0 equaling not ready or low. Each bit represents a different user material.</p>
-          <p>
-            <italic>Parameter_REAL</italic> - current parameters of type float used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_REAL</italic> <italic>Method</italic>.</p>
-          <p>
-            <italic>Parameter_STRING</italic> - current parameters of type string used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_STRING</italic> <italic>Method</italic>.</p>
-          <p>
-            <italic>Parameter_LREAL</italic> - current parameters of type double used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_LREAL</italic> <italic>Method</italic>.</p>
-          <p>
-            <italic>Parameter_DINT</italic> - current parameters of type int32 used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_DINT</italic> <italic>Method</italic>.</p>
-          <p>
-            <italic>Recipe</italic> - provides a list of the recipes supported by this machine. The array is typically needed for machines that run multiple recipes. It defines the IDs of the products and process &amp;amp; process variables associated with the recipe. The recipe data can come from either a local HMI or remote systems and are used to process the recipe on the unit machine.</p>
-          <p>
-            <italic>Stacklight</italic> - can be used simultaneously for reporting stacklight conditions and as control bits for physical outputs. The status of a light in the stack is associated to a particular bit location within the register and the user has the ability to define more than one stacklight. Certain bits are reserved as follows in accordance with IEC 60073 and the companion OMAC guideline for HMI and stacklight design.</p>
+          <p><italic>UnitModeRequested</italic> - if TRUE, indicates that a unit mode change was requested, reflects the status of the Command UnitModeRequested.</p>
+          <p><italic>UnitSupportedModes</italic> - provides the <italic>NodeId</italic> of the enumeration <italic>DataType</italic> that describes the available modes for this PackML instance. A <italic>Server</italic> might have more than one of these instances; each instance might expose a different set of available modes and thus have a different enumeration.</p>
+          <p><italic>UnitModeCurrent</italic> - is used to display the current mode of the instance of this type. The <italic>DataType</italic> is <italic>Enumeration</italic> which is abstract, but an instance shall be assigned a concrete enumeration, which corresponds to the enumeration listed in <italic>UnitSupportedModes</italic>.</p>
+          <p><italic>UnitModeChangeInProcess</italic> - a flag that indicates a unit change has been requested and is in progress</p>
+          <p><italic>StateCurrent</italic> - the current state of the PackML device.  This value is included here for completeness only and must always agree with the state as defined in the <italic>StateMachine</italic>.</p>
+          <p><italic>StateRequested</italic> - this value is used for state transition checking, to ensure that transitions to a target state can be achieved. The target state, <italic>StateRequested</italic>, is a numerical value corresponding to a state in the base state model (shown above).</p>
+          <p><italic>StateChangeInProcess</italic> - a flag that indicates that a state change has been requested and is in progress. The StateMachine will report the current state.</p>
+          <p><italic>MachSpeed</italic> - setpoint speed of the unit.</p>
+          <p><italic>CurMachSpeed</italic> - current speed of the unit.</p>
+          <p><italic>EquipmentInterlock.Blocked</italic> - if TRUE, then processing is suspended because downstream equipment is unable to receive material (e.g. downstream buffer is full)</p>
+          <p><italic>EquipmentInterlock.Starved</italic> - if TRUE, then processing is suspended because upstream equipment is unable to send material.</p>
+          <p><italic>MaterialInterlock</italic> - this is an array and describes the status of the materials that are ready for processing. It is comprised of a series of Boolean with 1 equaling readyor not low, 0 equaling not ready or low. Each bit represents a different user material.</p>
+          <p><italic>Parameter_REAL</italic> - current parameters of type float used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_REAL</italic> <italic>Method</italic>.</p>
+          <p><italic>Parameter_STRING</italic> - current parameters of type string used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_STRING</italic> <italic>Method</italic>.</p>
+          <p><italic>Parameter_LREAL</italic> - current parameters of type double used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_LREAL</italic> <italic>Method</italic>.</p>
+          <p><italic>Parameter_DINT</italic> - current parameters of type int32 used in the production job. This reflects the last parameter of this type sent via the <italic>SetParameter_DINT</italic> <italic>Method</italic>.</p>
+          <p><italic>Recipe</italic> - provides a list of the recipes supported by this machine. The array is typically needed for machines that run multiple recipes. It defines the IDs of the products and process &amp;amp; process variables associated with the recipe. The recipe data can come from either a local HMI or remote systems and are used to process the recipe on the unit machine.</p>
+          <p><italic>RecipeChangeInProcess</italic> -  an indicator for the user-defined recipe changeover process</p>
+          <p><italic>RecipeCurrent</italic> -  numeric value or index of the recipe currently running in production</p>
+          <p><italic>RecipeRequested</italic> - numeric value or index of the recipe currently selected for production</p>
+          <p><italic>Stacklight</italic> - can be used simultaneously for reporting stacklight conditions and as control bits for physical outputs. The status of a light in the stack is associated to a particular bit location within the register and the user has the ability to define more than one stacklight. Certain bits are reserved as follows in accordance with IEC 60073 and the companion OMAC guideline for HMI and stacklight design.</p>
         </sec>
         <sec id="sec_6-3-4">
           <label>6.3.4</label>
@@ -1321,8 +1231,7 @@
             </caption>
             <graphic xlink:href="fig_13_packmladminobjecttype-overview.png" alt="PackMLAdminObjectType Overview" mimetype="image/png" />
           </fig>
-          <p>
-            <xref ref-type="table" rid="tbl_5">Table 5</xref> formally defines the PackMLAdminObjectType.</p>
+          <p><xref ref-type="table" rid="tbl_5">Table 5</xref> formally defines the PackMLAdminObjectType.</p>
           <table-wrap id="tbl_5">
             <label>Table 5</label>
             <caption>
@@ -1331,12 +1240,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>Attribute</bold>
-                  </th>
-                  <th colspan="5">
-                    <bold>Value</bold>
-                  </th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1353,24 +1258,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1501,7 +1394,7 @@
                   <td>0:HasComponent</td>
                   <td>Variable</td>
                   <td>4:ProductData</td>
-                  <td>4:PackMLProductDataType</td>
+                  <td>4:PackMLProductDataType[]</td>
                   <td>0:BaseDataVariableType</td>
                   <td>O</td>
                 </tr>
@@ -1548,54 +1441,32 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <italic>Parameter_DINT</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_DINT</italic> is typically limited to Int32-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
-          <p>
-            <italic>Parameter_LREAL</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_LREAL</italic> is typically limited to Double-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
-          <p>
-            <italic>Parameter_REAL</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_REAL</italic> is typically limited to Float-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
-          <p>
-            <italic>Parameter_STRING</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_STRING</italic> is typically limited to String-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
-          <p>
-            <italic>Alarm</italic> - The alarm tags associated to the local interface are typically used as parameters that are displayed or used on the unit locally, for example from an HMI. These alarm parameters can be used to display any alarm, or machine downtime cause, that is currently occurring in the system. The alarms are typically limited to the machine unit. The extent of the array is the maximum number of alarms needed to be enunciated.</p>
-          <p>
-            <italic>AlarmExtent</italic> - The alarm extent is associated with the maximum number of alarms needed for the machine annunciation or reporting. This tag can be used by a remote machine to understand the extent of the alarm array, or locally to manage the use of the array.</p>
-          <p>
-            <italic>AlarmHistory</italic> - The AlarmHistory array is reserved for alarms that have occurred on the unit/machine and can be sorted in chronological order with the most recently occurring alarmed indexed as Admin.AlarmHistory[0]. The extent of the array is the maximum number of historical alarms needed to be retained for later viewing.</p>
-          <p>
-            <italic>AlarmHistoryExtent</italic> - The alarm history extent is associated with the maximum number of alarms needed to be archived or tagged as alarm history for the machine. This tag can be used by a remote machine to understand the extent of the alarm array, or locally to manage the array.</p>
-          <p>
-            <italic>Warning</italic> - Machine warnings are for general events that do not cause the machine to stop, but may require operator action as a stoppage may be imminent. Warnings are not typically stored in history.</p>
-          <p>
-            <italic>WarningExtent</italic> - The warning extent is associated with the maximum number of warnings needed to be archived or tagged as warnings for the machine. This tag can be used by a remote machine to understand the extent of the warning array, or locally to manage the array.</p>
-          <p>
-            <italic>StopReason</italic> - <italic>StopReason</italic> is typically used for "First Out Fault" reporting and other stoppage events. The stop reason is the first event captured during an abort, held, suspended, or stop event.</p>
-          <p>
-            <italic>ModeTimeCurrent</italic> - <italic>ModeTimeCurrent</italic> represents the current amount of time in seconds spent in the current Mode as indicated by Status.UnitModeCurrent. The value will start from 0 every time the Mode is changed. The values roll over to 0 after 2,147,483,647.</p>
-          <p>
-            <italic>StateTimeCurrent</italic> - <italic>StateTimeCurrent</italic> represents the current amount of time in seconds spent in the current State as indicated by Status.StateCurrent. The value will start from 0 every time the State is changed. The values roll over to 0 after 2,147,483,647.</p>
-          <p>
-            <italic>CumulativeTimes</italic> - <italic>CumulativeTimes</italic> represents a collection of accumulated time in seconds spent in any defined state of any defined mode. The user may define a variable number of time-tracking collections indicated by the array index and may also define when the time values in each collection are reset. The minimum array extent is 1.</p>
-          <p>
-            <italic>ProductData</italic> - <italic>ProductData</italic> represents a collection of information about each unique input or output product stream of the machine unit. The extent of the array is typically limited to the maximum number of input and output product streams. The array index of # = 0 can typically be reserved for data regarding the primary product stream (i.e., cans, bottles) flowing through the machine unit. In such a case, Admin.RecipeData[0].PrimaryQty would equal 1.0.</p>
-          <p>
-            <italic>MachDesignSpeed</italic> - <italic>MachDesignSpeed</italic> represents the maximum design speed of the machine in primary packages per minute for the package configuration being run. This speed is NOT the maximum speed as specified by the manufacturer, but rather the speed of the machine is designed to run in its installed environment. Note that in practice the maximum speed of the machine as used for efficiency calculations will be a function of how it is set up and what products it is producing.</p>
-          <p>
-            <italic>DisabledStatesCfg</italic> -  An array reflecting the Disabled States Configuration for all defined Modes. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDED, SUSPENDING and UNSUSPENDING states were to be disabled for Mode 2, a 1 would be placed in bit locations 13, 5 and 14 of array element 2. Admin.DisabledStatesCfg[2] = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). See section 4.3 for Minimum Required States that should not be disabled. Note that some state transition rules may over-ride the disable bits. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
-          <p>
-            <italic>CurDisabledStates</italic> - Reflects the disabled states for the current Mode (Status.UnitModeCurrent). State numbers are represented by bit location. A value of 1 in a certain bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDING, SUSPENDED and UNSUSPENDING states were disabled for the current mode, a 1 would be placed in bit locations 13, 5 and 14. Admin.CurDisabledStates = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). Note that some state transition rules may over-ride the disable bits set in Admin.DisabledStatesCfg[#]. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
-          <p>
-            <italic>EnabledModesCfg</italic> - An element reflecting the Enabled Modes Configuration for the unit/machine. Bit locations within the DWORD represent Mode numbers. A value of 1 in a bit location [0-31] indicates that the corresponding Mode number is enabled. Mode 0 is an Invalid Mode, therefore bit 0 is unused. Ex: If Modes 1, 2 and 3 are used in the Unit/machine, a 1 would be placed in bit locations 1, 2 and 3. Admin.EnabledModesCfg = 0000_0000_0000_1110 (binary), = 000E (hex), = 14 (decimal).</p>
-          <p>
-            <italic>ModeTransitionCfg</italic> - An array reflecting the Mode Transition Configuration for all modes of the unit/machine. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that a mode transition from the corresponding state number is allowed. Ex: For Mode 2, if transitions are to be allowed while in the Stopped, Aborted or Idle states, a 1 would be placed in bit locations 2, 9 and 4. Admin.ModeTransitionCfg[2] = 2# 0000 0010 0001 0100, = 16#214, = DINT#532. Both modes involved in a mode transition attempt from a particular state must be configured to allow a transition to/from that state.</p>
-          <p>
-            <italic>PLCDateTime</italic> - Current date and time of the programmable logic controller.</p>
+          <p><italic>Parameter_DINT</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_DINT</italic> is typically limited to Int32-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
+          <p><italic>Parameter_LREAL</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_LREAL</italic> is typically limited to Double-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
+          <p><italic>Parameter_REAL</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_REAL</italic> is typically limited to Float-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
+          <p><italic>Parameter_STRING</italic> - The parameter tags associated to the local interface are typically used for parameters that are displayed by the end user's supervisory HMI. These parameters can be used to display any quality, alarm, or machine downtime parameter. <italic>Parameters_STRING</italic> is typically limited to String-valued parameters related the unit/machine. The extent of the array is the maximum number of parameters needed.</p>
+          <p><italic>Alarm</italic> - The alarm tags associated to the local interface are typically used as parameters that are displayed or used on the unit locally, for example from an HMI. These alarm parameters can be used to display any alarm, or machine downtime cause, that is currently occurring in the system. The alarms are typically limited to the machine unit. The extent of the array is the maximum number of alarms needed to be enunciated.</p>
+          <p><italic>AlarmExtent</italic> - The alarm extent is associated with the maximum number of alarms needed for the machine annunciation or reporting. This tag can be used by a remote machine to understand the extent of the alarm array, or locally to manage the use of the array.</p>
+          <p><italic>AlarmHistory</italic> - The AlarmHistory array is reserved for alarms that have occurred on the unit/machine and can be sorted in chronological order with the most recently occurring alarmed indexed as Admin.AlarmHistory[0]. The extent of the array is the maximum number of historical alarms needed to be retained for later viewing.</p>
+          <p><italic>AlarmHistoryExtent</italic> - The alarm history extent is associated with the maximum number of alarms needed to be archived or tagged as alarm history for the machine. This tag can be used by a remote machine to understand the extent of the alarm array, or locally to manage the array.</p>
+          <p><italic>Warning</italic> - Machine warnings are for general events that do not cause the machine to stop, but may require operator action as a stoppage may be imminent. Warnings are not typically stored in history.</p>
+          <p><italic>WarningExtent</italic> - The warning extent is associated with the maximum number of warnings needed to be archived or tagged as warnings for the machine. This tag can be used by a remote machine to understand the extent of the warning array, or locally to manage the array.</p>
+          <p><italic>StopReason</italic> - <italic>StopReason</italic> is typically used for "First Out Fault" reporting and other stoppage events. The stop reason is the first event captured during an abort, held, suspended, or stop event.</p>
+          <p><italic>ModeTimeCurrent</italic> - <italic>ModeTimeCurrent</italic> represents the current amount of time in seconds spent in the current Mode as indicated by Status.UnitModeCurrent. The value will start from 0 every time the Mode is changed. The values roll over to 0 after 2,147,483,647.</p>
+          <p><italic>StateTimeCurrent</italic> - <italic>StateTimeCurrent</italic> represents the current amount of time in seconds spent in the current State as indicated by Status.StateCurrent. The value will start from 0 every time the State is changed. The values roll over to 0 after 2,147,483,647.</p>
+          <p><italic>CumulativeTimes</italic> - <italic>CumulativeTimes</italic> represents a collection of accumulated time in seconds spent in any defined state of any defined mode. The user may define a variable number of time-tracking collections indicated by the array index and may also define when the time values in each collection are reset. The minimum array extent is 1.</p>
+          <p><italic>ProductData</italic> - <italic>ProductData</italic> represents a collection of information about each unique input or output product stream of the machine unit. The extent of the array is typically limited to the maximum number of input and output product streams. The array index of # = 0 can typically be reserved for data regarding the primary product stream (i.e., cans, bottles) flowing through the machine unit. In such a case, Admin.RecipeData[0].PrimaryQty would equal 1.0.</p>
+          <p><italic>MachDesignSpeed</italic> - <italic>MachDesignSpeed</italic> represents the maximum design speed of the machine in primary packages per minute for the package configuration being run. This speed is NOT the maximum speed as specified by the manufacturer, but rather the speed of the machine is designed to run in its installed environment. Note that in practice the maximum speed of the machine as used for efficiency calculations will be a function of how it is set up and what products it is producing.</p>
+          <p><italic>DisabledStatesCfg</italic> -  An array reflecting the Disabled States Configuration for all defined Modes. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDED, SUSPENDING and UNSUSPENDING states were to be disabled for Mode 2, a 1 would be placed in bit locations 13, 5 and 14 of array element 2. Admin.DisabledStatesCfg[2] = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). See section 4.3 for Minimum Required States that should not be disabled. Note that some state transition rules may over-ride the disable bits. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
+          <p><italic>CurDisabledStates</italic> - Reflects the disabled states for the current Mode (Status.UnitModeCurrent). State numbers are represented by bit location. A value of 1 in a certain bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDING, SUSPENDED and UNSUSPENDING states were disabled for the current mode, a 1 would be placed in bit locations 13, 5 and 14. Admin.CurDisabledStates = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). Note that some state transition rules may over-ride the disable bits set in Admin.DisabledStatesCfg[#]. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
+          <p><italic>EnabledModesCfg</italic> - An element reflecting the Enabled Modes Configuration for the unit/machine. Bit locations within the DWORD represent Mode numbers. A value of 1 in a bit location [0-31] indicates that the corresponding Mode number is enabled. Mode 0 is an Invalid Mode, therefore bit 0 is unused. Ex: If Modes 1, 2 and 3 are used in the Unit/machine, a 1 would be placed in bit locations 1, 2 and 3. Admin.EnabledModesCfg = 0000_0000_0000_1110 (binary), = 000E (hex), = 14 (decimal).</p>
+          <p><italic>ModeTransitionCfg</italic> - An array reflecting the Mode Transition Configuration for all modes of the unit/machine. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that a mode transition from the corresponding state number is allowed. Ex: For Mode 2, if transitions are to be allowed while in the Stopped, Aborted or Idle states, a 1 would be placed in bit locations 2, 9 and 4. Admin.ModeTransitionCfg[2] = 2# 0000 0010 0001 0100, = 16#214, = DINT#532. Both modes involved in a mode transition attempt from a particular state must be configured to allow a transition to/from that state.</p>
+          <p><italic>PLCDateTime</italic> - Current date and time of the programmable logic controller.</p>
         </sec>
         <sec id="sec_6-3-5">
           <label>6.3.5</label>
           <title>StateMachines Overview</title>
-          <p>
-            <xref ref-type="fig" rid="fig_14">Figure 14</xref> provides an overview of the <italic>StateMachines</italic> that are part of the model.</p>
+          <p><xref ref-type="fig" rid="fig_14">Figure 14</xref> provides an overview of the <italic>StateMachines</italic> that are part of the model.</p>
           <fig id="fig_14">
             <label>Figure 14</label>
             <caption>
@@ -1615,7 +1486,7 @@
         <sec id="sec_6-3-6">
           <label>6.3.6</label>
           <title>PackMLBaseStateMachineType</title>
-          <p>The <italic>PackMLBaseStateMachineType</italic> is the top level <italic>StateMachine</italic> for PackML. It is illustrated in <xref ref-type="fig" rid="fig_16">Figure 16</xref>. The TR-88 specification does not define an initial <italic>State</italic> for this <italic>StateMachine</italic>, but typically the state machine uses either the <italic>Aborted</italic> or Stopped <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_A">Annex A</xref> provide recommended display names for the various states.</p>
+          <p>The <italic>PackMLBaseStateMachineType</italic> is the top level <italic>StateMachine</italic> for PackML. It is illustrated in <xref ref-type="fig" rid="fig_16">Figure 16</xref>. The TR-88 specification does not define an initial <italic>State</italic> for this <italic>StateMachine</italic>, but typically the state machine uses either the <italic>Aborted</italic> or Stopped <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_B">Annex B</xref> provide recommended display names for the various states.</p>
           <fig id="fig_16">
             <label>Figure 16</label>
             <caption>
@@ -1632,12 +1503,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>Attribute</bold>
-                  </th>
-                  <th colspan="5">
-                    <bold>Value</bold>
-                  </th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1654,24 +1521,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1682,8 +1537,7 @@
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Abort</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-5">6.7.5</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -1691,35 +1545,38 @@
                   <td>Object</td>
                   <td>4:Aborted</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:AbortedToCleared</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Aborting</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:AbortingToAborted</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Clear</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-6">6.7.6</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -1727,7 +1584,8 @@
                   <td>Object</td>
                   <td>4:ClearedToAborting</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
@@ -1765,20 +1623,13 @@
             </table>
           </table-wrap>
           <p>The <italic>AvailableTransitions</italic> and <italic>AvailableStates</italic> are optional variables in the <italic>FiniteStateMachine</italic>, but they are overridden in the <italic>PackMLBaseStateMachine</italic> and are made <italic>Mandatory</italic>. The <italic>PackMLBaseStateMachine</italic> does include a sub-state machine that provides sub-states for the <italic>Cleared</italic> <italic>State</italic>.</p>
-          <p>
-            <italic>Aborting</italic> - The ABORTING state can be entered at any time in response to the <italic>Abort</italic> command or on the occurrence of a machine fault. The aborting logic will bring the machine to a rapid safe stop. Operation of the emergency stop will cause the machine to be tripped by its safety system. It will also provide a signal to initiate the ABORT State. The value of this <italic>StateType</italic> is 8.</p>
-          <p>
-            <italic>Aborted</italic> - This state maintains machine status information relevant to the Abort condition. The machine can only exit the ABORTED state after an explicit Clear command, subsequently to manual intervention to correct and reset the detected machine faults. The value of this <italic>StateType</italic> is 9.</p>
-          <p>
-            <italic>Cleared</italic> - this state exposes the MachineState sub StateMachine and state associated with this substate machine. The value of this <italic>StateType</italic> is 19.</p>
-          <p>
-            <italic>MachineState</italic> - A PackMLMachineStateMachineType defined in section <xref ref-type="sec" rid="sec_6-3-7">6.3.7</xref>.</p>
-          <p>
-            <italic>Abort</italic> - a <italic>Method</italic> to trigger a change of state to <italic>Aborting</italic>. This will affect all sub-states in cleared state. Defined in <xref ref-type="sec" rid="sec_6-7-5">6.7.5</xref>.</p>
-          <p>
-            <italic>Clear</italic> - a <italic>Method</italic> to trigger a change of state to the <italic>Cleared. Defined in </italic><xref ref-type="sec" rid="sec_6-7-6">6.7.6</xref>.</p>
-          <p>
-            <xref ref-type="table" rid="tbl_7">Table 7</xref> defines the available <italic>Transitions</italic> in the PackMLBaseStateMachineType.</p>
+          <p><italic>Aborting</italic> - The ABORTING state can be entered at any time in response to the <italic>Abort</italic> command or on the occurrence of a machine fault. The aborting logic will bring the machine to a rapid safe stop. Operation of the emergency stop will cause the machine to be tripped by its safety system. It will also provide a signal to initiate the ABORT State. The value of this <italic>StateType</italic> is 8.</p>
+          <p><italic>Aborted</italic> - This state maintains machine status information relevant to the Abort condition. The machine can only exit the ABORTED state after an explicit Clear command, subsequently to manual intervention to correct and reset the detected machine faults. The value of this <italic>StateType</italic> is 9.</p>
+          <p><italic>Cleared</italic> - this state exposes the MachineState sub StateMachine and state associated with this substate machine. The value of this <italic>StateType</italic> is 19.</p>
+          <p><italic>MachineState</italic> - A PackMLMachineStateMachineType defined in section <xref ref-type="sec" rid="sec_6-3-7">6.3.7</xref>.</p>
+          <p><italic>Abort</italic> - a <italic>Method</italic> to trigger a change of state to <italic>Aborting</italic>. This will affect all sub-states in cleared state. Defined in <xref ref-type="sec" rid="sec_6-7-5">6.7.5</xref>.</p>
+          <p><italic>Clear</italic> - a <italic>Method</italic> to trigger a change of state to the <italic>Cleared. Defined in </italic><xref ref-type="sec" rid="sec_6-7-6">6.7.6</xref>.</p>
+          <p><xref ref-type="table" rid="tbl_7">Table 7</xref> defines the available <italic>Transitions</italic> in the PackMLBaseStateMachineType.</p>
           <table-wrap id="tbl_7">
             <label>Table 7</label>
             <caption>
@@ -1850,7 +1701,7 @@
           <label>6.3.7</label>
           <title>PackMLMachineStateMachineType</title>
           <p>The <italic>PackMLMachineStateMachineType</italic> defines the machine level state machine. It is illustrated in <xref ref-type="fig" rid="fig_17">Figure 17</xref>.</p>
-          <p>The TR-88 specification does not define an initial <italic>State</italic> for this <italic>StateMachine</italic>, but typically the state machine uses <italic>Stopped</italic> <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_A">Annex A</xref> provides recommended display names for the various states.</p>
+          <p>The TR-88 specification does not define an initial <italic>State</italic> for this <italic>StateMachine</italic>, but typically the state machine uses <italic>Stopped</italic> <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_B">Annex B</xref> provides recommended display names for the various states.</p>
           <fig id="fig_17">
             <label>Figure 17</label>
             <caption>
@@ -1858,8 +1709,7 @@
             </caption>
             <graphic xlink:href="fig_17_packmlmachinestatemachinetype-illustration.png" alt="PackMLMachineStateMachineType illustration" mimetype="image/png" />
           </fig>
-          <p>
-            <xref ref-type="table" rid="tbl_8">Table 8</xref> defines the <italic>PackMLMachineStateMachineType</italic>. <italic>StateTypes</italic> and <italic>TransitionTypes</italic> only exist in the type system, thus they do not have a modelling rule.</p>
+          <p><xref ref-type="table" rid="tbl_8">Table 8</xref> defines the <italic>PackMLMachineStateMachineType</italic>. <italic>StateTypes</italic> and <italic>TransitionTypes</italic> only exist in the type system, thus they do not have a modelling rule.</p>
           <table-wrap id="tbl_8">
             <label>Table 8</label>
             <caption>
@@ -1868,12 +1718,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>Attribute</bold>
-                  </th>
-                  <th colspan="5">
-                    <bold>Value</bold>
-                  </th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1890,24 +1736,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -1919,14 +1753,16 @@
                   <td>Object</td>
                   <td>4:Clearing</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:ClearingToStopped</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
@@ -1940,8 +1776,7 @@
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Reset</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-8">6.7.8</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -1949,21 +1784,22 @@
                   <td>Object</td>
                   <td>4:Running</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:RunningToStopping</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Stop</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-7">6.7.7</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -1971,28 +1807,32 @@
                   <td>Object</td>
                   <td>4:Stopped</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:StoppedToRunning</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Stopping</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:StoppingToStopped</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
@@ -2014,20 +1854,13 @@
             </table>
           </table-wrap>
           <p>The <italic>AvailableTransitions</italic> and <italic>AvailableStates</italic> are optional variables in the <italic>FiniteStateMachine</italic>, but they are overridden in the <italic>PackMLMachineStateMachineType</italic> and are made <italic>Mandatory</italic>. The <italic>PackMLMachineStateMachineType</italic> does include a sub-state machine that provides sub-states for the Run State.</p>
-          <p>
-            <italic>Stopped</italic> - The machine is powered and stationary after completing the STOPPING state. All communications with other systems are functioning (if applicable). The value of this StateType is 2</p>
-          <p>
-            <italic>Stopping</italic> - This state executes the logic which brings the machine to a controlled stop as reflected by the STOPPED state. The value of this StateType is 7.</p>
-          <p>
-            <italic>Clearing</italic> - Initiated by a state command to clear faults that may have occurred when ABORTING, and are present in the ABORTED state. The value of this StateType is 1.</p>
-          <p>
-            <italic>Running</italic> - the <italic>State</italic> that allows the <italic>ExecuteState</italic> machine to become active, enabling sub-states provided by this <italic>StateMachine.</italic> The value of this StateType is 18.</p>
-          <p>
-            <italic>ExecuteState</italic> - <italic>StateMachine</italic> that provides additional sub states.</p>
-          <p>
-            <italic>Stop</italic> - A <italic>Method</italic> to trigger a change of state to <italic>Stopping</italic>. This will affect all sub-states in <italic>Run</italic> state. Defined in <xref ref-type="sec" rid="sec_6-7-7">6.7.7</xref></p>
-          <p>
-            <italic>Reset</italic> - A <italic>Method</italic> to trigger a change of state to <italic>Running, *enabling all of the sub-states of *Running</italic> and the respective <italic>Methods</italic> that they expose. Defined in <xref ref-type="sec" rid="sec_6-7-8">6.7.8</xref></p>
+          <p><italic>Stopped</italic> - The machine is powered and stationary after completing the STOPPING state. All communications with other systems are functioning (if applicable). The value of this StateType is 2</p>
+          <p><italic>Stopping</italic> - This state executes the logic which brings the machine to a controlled stop as reflected by the STOPPED state. The value of this StateType is 7.</p>
+          <p><italic>Clearing</italic> - Initiated by a state command to clear faults that may have occurred when ABORTING, and are present in the ABORTED state. The value of this StateType is 1.</p>
+          <p><italic>Running</italic> - the <italic>State</italic> that allows the <italic>ExecuteState</italic> machine to become active, enabling sub-states provided by this <italic>StateMachine.</italic> The value of this StateType is 18.</p>
+          <p><italic>ExecuteState</italic> - <italic>StateMachine</italic> that provides additional sub states.</p>
+          <p><italic>Stop</italic> - A <italic>Method</italic> to trigger a change of state to <italic>Stopping</italic>. This will affect all sub-states in <italic>Run</italic> state. Defined in <xref ref-type="sec" rid="sec_6-7-7">6.7.7</xref></p>
+          <p><italic>Reset</italic> - A <italic>Method</italic> to trigger a change of state to <italic>Running, *enabling all of the sub-states of *Running</italic> and the respective <italic>Methods</italic> that they expose. Defined in <xref ref-type="sec" rid="sec_6-7-8">6.7.8</xref></p>
           <p>The transitions are defined in <xref ref-type="table" rid="tbl_9">Table 9</xref>.</p>
           <table-wrap id="tbl_9">
             <label>Table 9</label>
@@ -2111,7 +1944,7 @@
         <sec id="sec_6-3-8">
           <label>6.3.8</label>
           <title>PackMLExecuteStateMachineType</title>
-          <p>The <italic>PackMLExecuteStateMachineType</italic> provides all of the base states defined in PackML. It is illustrated in <xref ref-type="fig" rid="fig_18">Figure 18</xref>. The TR-88 specification does not define an initial State for this StateMachine, but typically the state machine use either the <italic>Idle</italic> or <italic>Resetting</italic> <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_A">Annex A</xref> provide recommended display names for the various states.</p>
+          <p>The <italic>PackMLExecuteStateMachineType</italic> provides all of the base states defined in PackML. It is illustrated in <xref ref-type="fig" rid="fig_18">Figure 18</xref>. The TR-88 specification does not define an initial State for this StateMachine, but typically the state machine use either the <italic>Idle</italic> or <italic>Resetting</italic> <italic>State</italic> as an initial <italic>State</italic>. <xref ref-type="sec" rid="sec_B">Annex B</xref> provide recommended display names for the various states.</p>
           <fig id="fig_18">
             <label>Figure 18</label>
             <caption>
@@ -2128,12 +1961,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>Attribute</bold>
-                  </th>
-                  <th colspan="5">
-                    <bold>Value</bold>
-                  </th>
+                  <th><bold>Attribute</bold></th>
+                  <th colspan="5"><bold>Value</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -2150,24 +1979,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>
-                    <bold>References</bold>
-                  </th>
-                  <th>
-                    <bold>Node Class</bold>
-                  </th>
-                  <th>
-                    <bold>BrowseName</bold>
-                  </th>
-                  <th>
-                    <bold>DataType</bold>
-                  </th>
-                  <th>
-                    <bold>TypeDefinition</bold>
-                  </th>
-                  <th>
-                    <bold>Other</bold>
-                  </th>
+                  <th><bold>References</bold></th>
+                  <th><bold>Node Class</bold></th>
+                  <th><bold>BrowseName</bold></th>
+                  <th><bold>DataType</bold></th>
+                  <th><bold>TypeDefinition</bold></th>
+                  <th><bold>Other</bold></th>
                 </tr>
               </thead>
               <tbody>
@@ -2179,77 +1996,86 @@
                   <td>Object</td>
                   <td>4:Completed</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:CompletedToResetting</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Completing</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:CompletingToCompleted</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Execute</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:ExecuteToCompleting</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:ExecuteToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:ExecuteToSuspending</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Held</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:HeldToUnholding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Hold</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-15">6.7.15</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2257,35 +2083,38 @@
                   <td>Object</td>
                   <td>4:Holding</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:HoldingToHeld</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Idle</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:IdleToStarting</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Reset</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-9">6.7.9</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2293,21 +2122,22 @@
                   <td>Object</td>
                   <td>4:Resetting</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:ResettingToIdle</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Start</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-11">6.7.11</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2315,28 +2145,30 @@
                   <td>Object</td>
                   <td>4:Starting</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:StartingToExecute</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:StartingToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Suspend</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-13">6.7.13</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2344,57 +2176,61 @@
                   <td>Object</td>
                   <td>4:Suspended</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:SuspendedToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:SuspendedToUnsuspending</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:Suspending</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:SuspendingToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:SuspendingToSuspended</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Complete</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-10">6.7.10</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Unhold</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-12">6.7.12</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2402,28 +2238,30 @@
                   <td>Object</td>
                   <td>4:Unholding</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:UnholdingToExecute</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:UnholdingToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Unsuspend</td>
-                  <td></td>
-                  <td></td>
+                  <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-14">6.7.14</xref>.</td>
                   <td>O</td>
                 </tr>
                 <tr>
@@ -2431,21 +2269,24 @@
                   <td>Object</td>
                   <td>4:Unsuspending</td>
                   <td></td>
-                  <td colspan="2">0:StateType</td>
+                  <td>0:StateType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:UnsuspendingToExecute</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
                   <td>Object</td>
                   <td>4:UnsuspendingToHolding</td>
                   <td></td>
-                  <td colspan="2">0:TransitionType</td>
+                  <td>0:TransitionType</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
@@ -2467,30 +2308,18 @@
             </table>
           </table-wrap>
           <p>This <italic>FiniteStateMachine</italic> supports multiple <italic>Active</italic> states. It also supports 19 <italic>Transitions</italic> and a <italic>Method</italic> for transition between states.</p>
-          <p>
-            <italic>Resetting</italic>: In response to a <italic>Reset</italic> command, the unit/machine will transition to <italic>Resetting</italic> from either <italic>Stopped</italic> or <italic>Completed</italic>. In this state the unit/machine attempts to clear any standing errors or stop causes. If successful, the unit/machine transitions to <italic>Idle</italic>. No hazardous motion should happen in this state. The value of this <italic>StateType</italic> is 15</p>
-          <p>
-            <italic>Idle</italic>: The unit/machine is in an error-free state, waiting to start. The unit/machine transitions automatically to <italic>Idle</italic> after all steps necessary for <italic>Resetting</italic> have been completed. All conditions achieved during <italic>Resetting</italic> are maintained. A <italic>Start</italic> command will transition the unit/machine from <italic>Idle</italic> to <italic>Starting. *The value of this *StateType</italic> is 4.</p>
-          <p>
-            <italic>Starting</italic>: The unit/machine completes all steps necessary to begin execution of the active machine mode. A <italic>Start</italic> command will cause the unit/machine to transition from Idle to <italic>Starting</italic>. The unit/machine will transition automatically from <italic>Starting</italic> to <italic>Execute</italic> once all required steps have been completed. The value of this <italic>StateType</italic> is 3.</p>
-          <p>
-            <italic>Suspending</italic>: The unit/machine will transition from <italic>Execute</italic> to <italic>Suspending</italic> if conditions external to the unit/machine require a pause in production. Such conditions include faults to upstream or downstream equipment. The decision to <italic>Suspend</italic> may be made be a supervisory system monitoring the production line conditions or by unit/machine sensors detecting downstream blockages or upstream product scarcity. (In the former case, the unit/machine is 'blocked"; in the latter case, the unit/machine is "starved") After all steps required to suspend the machine have been completed, the unit/machine will automatically transition to <italic>Suspended</italic> state. The value of this <italic>StateType</italic> is 13.</p>
-          <p>
-            <italic>Suspended</italic>: The unit/machine is paused, waiting for external process conditions to clear. In this state, the unit/machine shall not produce product, but may, if required, dry-cycle. Once external conditions have returned to normal, the unit/machine will transition to <italic>Unsuspending</italic>, typically without operator intervention. The value of this <italic>StateType</italic> is 5.</p>
-          <p>
-            <italic>Unsuspending</italic>: After all external process conditions that caused the unit/machine to suspend have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unsuspend the unit/machine have been completed, the unit/machine will automatically transition to <italic>Execute</italic> state. The value of this <italic>StateType</italic> is 14.</p>
-          <p>
-            <italic>Holding</italic>: The unit/machine will transition from <italic>Execute</italic> to <italic>Holding</italic> if conditions internal to the unit/machine require a pause in production. Such conditions would include low levels on materials required for production or other minor issues requiring operator service, for example. The decision to hold may be made automatically by the unit/machine itself or by an operator. After all steps required to hold the machine have been completed, the unit/machine will transition automatically to <italic>Held</italic> state. The value of this <italic>StateType</italic> is 10.</p>
-          <p>
-            <italic>Held</italic>: The unit/machine is paused, waiting for internal process conditions to clear. In this state, the unit/machine shall not produce product, though it may, if required, dry-cycle. A transition to <italic>Unholding</italic> will occur once internal machine conditions have cleared or if the <italic>Unhold</italic> command is initiated by an operator. The value of this <italic>StateType</italic> is 11.</p>
-          <p>
-            <italic>Unholding</italic>: After all internal process conditions that caused the unit/machine to hold have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unhold the machine have been completed, the unit/machine will transition automatically to <italic>Execute</italic> state. The value of this <italic>StateType</italic> is 12.</p>
-          <p>
-            <italic>Execute</italic>: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in <italic>Execute</italic> state. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this <italic>StateType</italic> is 6.</p>
-          <p>
-            <italic>Completing</italic>: Once the process associated with the current mode has reached a defined threshold (e.g. the required number of products for the current job have been produced), the unit/machine transitions from <italic>Execute</italic> to <italic>Completing</italic>. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to <italic>Completed</italic> state. The value of this <italic>StateType</italic> is 16.</p>
-          <p>
-            <italic>Completed</italic>: <italic>Completed</italic> indicates the process associated with the active mode has come to its defined end. The unit/machine will wait in this state until a <italic>Reset</italic> command is issued (in which case it will transition to <italic>Resetting</italic>), or until the unit/machine is <italic>Stopped</italic> or <italic>Aborted</italic>. The value of this <italic>StateType</italic> is 17.</p>
+          <p><italic>Resetting</italic>: In response to a <italic>Reset</italic> command, the unit/machine will transition to <italic>Resetting</italic> from either <italic>Stopped</italic> or <italic>Completed</italic>. In this state the unit/machine attempts to clear any standing errors or stop causes. If successful, the unit/machine transitions to <italic>Idle</italic>. No hazardous motion should happen in this state. The value of this <italic>StateType</italic> is 15</p>
+          <p><italic>Idle</italic>: The unit/machine is in an error-free state, waiting to start. The unit/machine transitions automatically to <italic>Idle</italic> after all steps necessary for <italic>Resetting</italic> have been completed. All conditions achieved during <italic>Resetting</italic> are maintained. A <italic>Start</italic> command will transition the unit/machine from <italic>Idle</italic> to <italic>Starting. *The value of this *StateType</italic> is 4.</p>
+          <p><italic>Starting</italic>: The unit/machine completes all steps necessary to begin execution of the active machine mode. A <italic>Start</italic> command will cause the unit/machine to transition from Idle to <italic>Starting</italic>. The unit/machine will transition automatically from <italic>Starting</italic> to <italic>Execute</italic> once all required steps have been completed. The value of this <italic>StateType</italic> is 3.</p>
+          <p><italic>Suspending</italic>: The unit/machine will transition from <italic>Execute</italic> to <italic>Suspending</italic> if conditions external to the unit/machine require a pause in production. Such conditions include faults to upstream or downstream equipment. The decision to <italic>Suspend</italic> may be made be a supervisory system monitoring the production line conditions or by unit/machine sensors detecting downstream blockages or upstream product scarcity. (In the former case, the unit/machine is 'blocked"; in the latter case, the unit/machine is "starved") After all steps required to suspend the machine have been completed, the unit/machine will automatically transition to <italic>Suspended</italic> state. The value of this <italic>StateType</italic> is 13.</p>
+          <p><italic>Suspended</italic>: The unit/machine is paused, waiting for external process conditions to clear. In this state, the unit/machine shall not produce product, but may, if required, dry-cycle. Once external conditions have returned to normal, the unit/machine will transition to <italic>Unsuspending</italic>, typically without operator intervention. The value of this <italic>StateType</italic> is 5.</p>
+          <p><italic>Unsuspending</italic>: After all external process conditions that caused the unit/machine to suspend have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unsuspend the unit/machine have been completed, the unit/machine will automatically transition to <italic>Execute</italic> state. The value of this <italic>StateType</italic> is 14.</p>
+          <p><italic>Holding</italic>: The unit/machine will transition from <italic>Execute</italic> to <italic>Holding</italic> if conditions internal to the unit/machine require a pause in production. Such conditions would include low levels on materials required for production or other minor issues requiring operator service, for example. The decision to hold may be made automatically by the unit/machine itself or by an operator. After all steps required to hold the machine have been completed, the unit/machine will transition automatically to <italic>Held</italic> state. The value of this <italic>StateType</italic> is 10.</p>
+          <p><italic>Held</italic>: The unit/machine is paused, waiting for internal process conditions to clear. In this state, the unit/machine shall not produce product, though it may, if required, dry-cycle. A transition to <italic>Unholding</italic> will occur once internal machine conditions have cleared or if the <italic>Unhold</italic> command is initiated by an operator. The value of this <italic>StateType</italic> is 11.</p>
+          <p><italic>Unholding</italic>: After all internal process conditions that caused the unit/machine to hold have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unhold the machine have been completed, the unit/machine will transition automatically to <italic>Execute</italic> state. The value of this <italic>StateType</italic> is 12.</p>
+          <p><italic>Execute</italic>: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in <italic>Execute</italic> state. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this <italic>StateType</italic> is 6.</p>
+          <p><italic>Completing</italic>: Once the process associated with the current mode has reached a defined threshold (e.g. the required number of products for the current job have been produced), the unit/machine transitions from <italic>Execute</italic> to <italic>Completing</italic>. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to <italic>Completed</italic> state. The value of this <italic>StateType</italic> is 16.</p>
+          <p><italic>Completed</italic>: <italic>Completed</italic> indicates the process associated with the active mode has come to its defined end. The unit/machine will wait in this state until a <italic>Reset</italic> command is issued (in which case it will transition to <italic>Resetting</italic>), or until the unit/machine is <italic>Stopped</italic> or <italic>Aborted</italic>. The value of this <italic>StateType</italic> is 17.</p>
           <p>The <italic>Transitions</italic> are described in <xref ref-type="table" rid="tbl_11">Table 11</xref>. This <italic>FiniteStateMachine</italic> also supports six <italic>Method</italic>s, for transitioning between states. This <italic>StateMachine</italic> includes transition to Holding from Unholding, <italic>Starting</italic>, <italic>Unsuspending</italic>, <italic>Suspended</italic>, <italic>Suspending</italic>, all of which are extension to the <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> specification.</p>
           <table-wrap id="tbl_11">
             <label>Table 11</label>
@@ -2828,8 +2657,7 @@
         <sec id="sec_6-5-2">
           <label>6.5.2</label>
           <title>ProductionMaintenanceModeEnum</title>
-          <p>
-            <italic>ProductionMaintenanceModeEnum</italic> describes the predefined modes. This is a default mode enumeration. A <italic>Server</italic> may define additional enumerations that describe the modes it supports, but any such enumeration must include "Production" as enumeration 1 and if Maintenance or Manual are included, they must be 2 and 3 respectively. Any additional modes must start at 4 or greater. If vendor specific or end user specific mode enumerations are included, they shall be defined as a subtype of this enumeration. ProductionMaintenanceModeEnum is the default enumeration that shall be used if no vendor or end user mode enumeration is defined. <italic>ProductionMaintenanceModeEnum</italic> is defined in <xref ref-type="table" rid="tbl_12">Table 12</xref>.</p>
+          <p><italic>ProductionMaintenanceModeEnum</italic> describes the predefined modes. This is a default mode enumeration. A <italic>Server</italic> may define additional enumerations that describe the modes it supports, but any such enumeration must include "Production" as enumeration 1 and if Maintenance or Manual are included, they must be 2 and 3 respectively. Any additional modes must start at 4 or greater. If vendor specific or end user specific mode enumerations are included, they shall be defined as a subtype of this enumeration. ProductionMaintenanceModeEnum is the default enumeration that shall be used if no vendor or end user mode enumeration is defined. <italic>ProductionMaintenanceModeEnum</italic> is defined in <xref ref-type="table" rid="tbl_12">Table 12</xref>.</p>
           <table-wrap id="tbl_12">
             <label>Table 12</label>
             <caption>
@@ -2892,7 +2720,8 @@
               <tbody>
                 <tr>
                   <td>PackMLCountDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -2943,7 +2772,8 @@
               <tbody>
                 <tr>
                   <td>PackMLDescriptorDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -2989,7 +2819,8 @@
               <tbody>
                 <tr>
                   <td>PackMLIngredientsDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>IngredientID</td>
@@ -3080,8 +2911,7 @@
         <sec id="sec_6-5-7">
           <label>6.5.7</label>
           <title>PackMLParameterRealDataType</title>
-          <p>
-            <italic>PackMLParameterRealDataType</italic> provides the PackML PARAMETER_REAL structure where member Value has IEC data type REAL. <italic>PackMLParameterRealDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_17">Table 17</xref>.</p>
+          <p><italic>PackMLParameterRealDataType</italic> provides the PackML PARAMETER_REAL structure where member Value has IEC data type REAL. <italic>PackMLParameterRealDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_17">Table 17</xref>.</p>
           <table-wrap id="tbl_17">
             <label>Table 17</label>
             <caption>
@@ -3098,7 +2928,8 @@
               <tbody>
                 <tr>
                   <td>PackMLParameterRealDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -3127,8 +2958,7 @@
         <sec id="sec_6-5-8">
           <label>6.5.8</label>
           <title>PackMLParameterStringDataType</title>
-          <p>
-            <italic>PackMLParameterStringDataType</italic> provides the PackML PARAMETER_STRING structure where member Value has IEC data type STRING. <italic>PackMLParameterStringDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_18">Table 18</xref>.</p>
+          <p><italic>PackMLParameterStringDataType</italic> provides the PackML PARAMETER_STRING structure where member Value has IEC data type STRING. <italic>PackMLParameterStringDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_18">Table 18</xref>.</p>
           <table-wrap id="tbl_18">
             <label>Table 18</label>
             <caption>
@@ -3145,7 +2975,8 @@
               <tbody>
                 <tr>
                   <td>PackMLParameterStringDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -3174,8 +3005,7 @@
         <sec id="sec_6-5-9">
           <label>6.5.9</label>
           <title>PackMLParameterLRealDataType</title>
-          <p>
-            <italic>PackMLParameterLRealDataType</italic> provides the PackML PARAMETER_LREAL structure where member Value has IEC data type LREAL. <italic>PackMLParameterLRealDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_19">Table 19</xref>.</p>
+          <p><italic>PackMLParameterLRealDataType</italic> provides the PackML PARAMETER_LREAL structure where member Value has IEC data type LREAL. <italic>PackMLParameterLRealDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_19">Table 19</xref>.</p>
           <table-wrap id="tbl_19">
             <label>Table 19</label>
             <caption>
@@ -3192,7 +3022,8 @@
               <tbody>
                 <tr>
                   <td>PackMLParameterLRealDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -3221,8 +3052,7 @@
         <sec id="sec_6-5-10">
           <label>6.5.10</label>
           <title>PackMLParameterDIntDataType</title>
-          <p>
-            <italic>PackMLParameterDIntDataType</italic> provides the PackML PARAMETER_DINT structure where member Value has IEC data type DINT. <italic>PackMLParameterDIntDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_20">Table 20</xref>.</p>
+          <p><italic>PackMLParameterDIntDataType</italic> provides the PackML PARAMETER_DINT structure where member Value has IEC data type DINT. <italic>PackMLParameterDIntDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_20">Table 20</xref>.</p>
           <table-wrap id="tbl_20">
             <label>Table 20</label>
             <caption>
@@ -3239,7 +3069,8 @@
               <tbody>
                 <tr>
                   <td>PackMLParameterDintDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -3268,8 +3099,7 @@
         <sec id="sec_6-5-11">
           <label>6.5.11</label>
           <title>PackMLRecipeDataType</title>
-          <p>
-            <italic>PackMLRecipeDataType</italic> provides the PackML RECIPE structure used to describe the product that the machine is making or can make. <italic>PackMLRecipeDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_21">Table 21</xref>.</p>
+          <p><italic>PackMLRecipeDataType</italic> provides the PackML RECIPE structure used to describe the product that the machine is making or can make. <italic>PackMLRecipeDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_21">Table 21</xref>.</p>
           <table-wrap id="tbl_21">
             <label>Table 21</label>
             <caption>
@@ -3286,7 +3116,8 @@
               <tbody>
                 <tr>
                   <td>PackMLRecipeDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>ID</td>
@@ -3325,8 +3156,7 @@
         <sec id="sec_6-5-12">
           <label>6.5.12</label>
           <title>PackMLCumulativeTimesDataType</title>
-          <p>
-            <italic>PackMLCumulativeTimesDataType</italic> provides the PackML CUMULATIVE_TIMES structure used to track the total amount of cumulative time a machine unit has spent in each Mode and State.This data type is used inside the PMLa structure as an array. The user is able to decide the extent of the array depending on the strategy for resetting times. <italic>PackMLCumulativeTimesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_22">Table 22</xref>.</p>
+          <p><italic>PackMLCumulativeTimesDataType</italic> provides the PackML CUMULATIVE_TIMES structure used to track the total amount of cumulative time a machine unit has spent in each Mode and State.This data type is used inside the PMLa structure as an array. The user is able to decide the extent of the array depending on the strategy for resetting times. <italic>PackMLCumulativeTimesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_22">Table 22</xref>.</p>
           <table-wrap id="tbl_22">
             <label>Table 22</label>
             <caption>
@@ -3343,7 +3173,8 @@
               <tbody>
                 <tr>
                   <td>PackMLCumulativeTimesDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>AccTimeSinceRecet</td>
@@ -3362,8 +3193,7 @@
         <sec id="sec_6-5-13">
           <label>6.5.13</label>
           <title>PackMLModeStateTimesDataType</title>
-          <p>
-            <italic>PackMLModeStateTimesDataType</italic> provides the PackML MODESTATE_TIMES structure used to track the total amount of cumulative time a machine unit has spent in each mode and state. <italic>PackMLModeStateTimesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_23">Table 23</xref>.</p>
+          <p><italic>PackMLModeStateTimesDataType</italic> provides the PackML MODESTATE_TIMES structure used to track the total amount of cumulative time a machine unit has spent in each mode and state. <italic>PackMLModeStateTimesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_23">Table 23</xref>.</p>
           <table-wrap id="tbl_23">
             <label>Table 23</label>
             <caption>
@@ -3380,7 +3210,8 @@
               <tbody>
                 <tr>
                   <td>PackMLModeStateTimesDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>Mode</td>
@@ -3399,8 +3230,7 @@
         <sec id="sec_6-5-14">
           <label>6.5.14</label>
           <title>PackMLProcessVariablesDataType</title>
-          <p>
-            <italic>PackMLProcessVariablesDataType</italic> provides the PackML PROCESS_VARIABLES structure used to describe the key process variables for a given recipe, such as speed or time setpoints. <italic>PackMLProcessVariablesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_24">Table 24</xref>.</p>
+          <p><italic>PackMLProcessVariablesDataType</italic> provides the PackML PROCESS_VARIABLES structure used to describe the key process variables for a given recipe, such as speed or time setpoints. <italic>PackMLProcessVariablesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_24">Table 24</xref>.</p>
           <table-wrap id="tbl_24">
             <label>Table 24</label>
             <caption>
@@ -3417,7 +3247,8 @@
               <tbody>
                 <tr>
                   <td>PackMLProcessVariablesDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>Parameter_REAL</td>
@@ -3446,8 +3277,7 @@
         <sec id="sec_6-5-15">
           <label>6.5.15</label>
           <title>PackMLIngredientsDataType</title>
-          <p>
-            <italic>PackMLIngredientsDataType</italic> provides the PackML INGREDENTS structure used to describe the raw materials that are needed for a given recipe. <italic>PackMLProcessVariablesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_25">Table 25</xref>.</p>
+          <p><italic>PackMLIngredientsDataType</italic> provides the PackML INGREDENTS structure used to describe the raw materials that are needed for a given recipe. <italic>PackMLProcessVariablesDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_25">Table 25</xref>.</p>
           <table-wrap id="tbl_25">
             <label>Table 25</label>
             <caption>
@@ -3464,7 +3294,8 @@
               <tbody>
                 <tr>
                   <td>PackMLIngredientsDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>Parameter_REAL</td>
@@ -3493,8 +3324,7 @@
         <sec id="sec_6-5-16">
           <label>6.5.16</label>
           <title>PackMLEquipmentInterlockDataType</title>
-          <p>
-            <italic>PackMLEquipmentInterlockDataType</italic> provides the PackML EQUIPMENT_INTERLOCK structure used to provide an indicator of Blocked or Starved conditions at the machine unit when integrated into a complete production line.  <italic>PackMLEquipmentInterlockDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_26">Table 26</xref>.</p>
+          <p><italic>PackMLEquipmentInterlockDataType</italic> provides the PackML EQUIPMENT_INTERLOCK structure used to provide an indicator of Blocked or Starved conditions at the machine unit when integrated into a complete production line.  <italic>PackMLEquipmentInterlockDataType</italic> is formally defined in <xref ref-type="table" rid="tbl_26">Table 26</xref>.</p>
           <table-wrap id="tbl_26">
             <label>Table 26</label>
             <caption>
@@ -3511,7 +3341,8 @@
               <tbody>
                 <tr>
                   <td>PackMLEquipmentInterlockDataType</td>
-                  <td colspan="2">Structure</td>
+                  <td>Structure</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>Blocked</td>
@@ -3789,9 +3620,7 @@
           <label>6.7.2</label>
           <title>SetUnitMode Method</title>
           <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to change the mode of the unit. <italic>Parameters</italic> are defined in <xref ref-type="table" rid="tbl_32">Table 32</xref></p>
-          <p>
-            <bold>Signature</bold>
-          </p>
+          <p><bold>Signature</bold></p>
           <code preserve-space="preserve">SetUnitMode (
   [in]  0:Int32 RequestedMode);</code>
           <table-wrap id="tbl_32">
@@ -3863,8 +3692,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_34">Table 34</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetUnitMode Method</italic>. <italic>SetUnitMode</italic> includes an <italic>InputArgument</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_32">Table 32</xref>.</p>
+          <p><xref ref-type="table" rid="tbl_34">Table 34</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetUnitMode Method</italic>. <italic>SetUnitMode</italic> includes an <italic>InputArgument</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_32">Table 32</xref>.</p>
           <table-wrap id="tbl_34">
             <label>Table 34</label>
             <caption>
@@ -3906,11 +3734,9 @@
           <label>6.7.3</label>
           <title>SetMachSpeed Method</title>
           <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to change the speed of the machine or unit. <italic>Parameters</italic> are defined in <xref ref-type="table" rid="tbl_35">Table 35</xref></p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">SetUnitMode (
-  [in]  0:Int32 RequestedMode);</code>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">SetMachSpeed (
+  [in]  0:Float RequestedMachineSpeed);</code>
           <table-wrap id="tbl_35">
             <label>Table 35</label>
             <caption>
@@ -3983,8 +3809,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_37">Table 37</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetMachSpeed Method</italic>. <italic>SetMachSpeed</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_35">Table 35</xref>.</p>
+          <p><xref ref-type="table" rid="tbl_37">Table 37</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetMachSpeed Method</italic>. <italic>SetMachSpeed</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_35">Table 35</xref>.</p>
           <table-wrap id="tbl_37">
             <label>Table 37</label>
             <caption>
@@ -4026,12 +3851,9 @@
           <label>6.7.4</label>
           <title>SetProduct Method</title>
           <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to change product associated with this PackML system. <italic>Parameters</italic> are defined in <xref ref-type="table" rid="tbl_38">Table 38</xref>.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">SetProduct(
-		[in] PackMLProductDataType[] Product
-	);</code>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">SetProduct (
+  [in]  4:PackMLProductDataType[] Product);</code>
           <table-wrap id="tbl_38">
             <label>Table 38</label>
             <caption>
@@ -4104,8 +3926,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_40">Table 40</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetProduct Method</italic>. <italic>SetProduct</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_38">Table 38</xref>.</p>
+          <p><xref ref-type="table" rid="tbl_40">Table 40</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetProduct Method</italic>. <italic>SetProduct</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_38">Table 38</xref>.</p>
           <table-wrap id="tbl_40">
             <label>Table 40</label>
             <caption>
@@ -4147,11 +3968,8 @@
           <label>6.7.5</label>
           <title>Abort Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLBaseStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Aborting</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Abort(
-		);</code>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Abort ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_41">Table 41</xref>.</p>
           <table-wrap id="tbl_41">
             <label>Table 41</label>
@@ -4188,8 +4006,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_42">Table 42</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Abort Method</italic>. <italic>Abort</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <p><xref ref-type="table" rid="tbl_42">Table 42</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Abort Method</italic>. <italic>Abort</italic> has no input or output parameters and has no referenced objects or variables.</p>
           <table-wrap id="tbl_42">
             <label>Table 42</label>
             <caption>
@@ -4226,11 +4043,8 @@
           <label>6.7.6</label>
           <title>Clear Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLBaseStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Cleared</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Clear(
-		);</code>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Clear ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_43">Table 43</xref>.</p>
           <table-wrap id="tbl_43">
             <label>Table 43</label>
@@ -4267,8 +4081,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_44">Table 44</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Clear Method</italic>. <italic>Clear</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <p><xref ref-type="table" rid="tbl_44">Table 44</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Clear Method</italic>. <italic>Clear</italic> has no input or output parameters and has no referenced objects or variables.</p>
           <table-wrap id="tbl_44">
             <label>Table 44</label>
             <caption>
@@ -4305,11 +4118,8 @@
           <label>6.7.7</label>
           <title>Stop Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLMachineStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Stopping</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Stop(
-		);</code>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Stop ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_45">Table 45</xref></p>
           <table-wrap id="tbl_45">
             <label>Table 45</label>
@@ -4346,8 +4156,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_46">Table 46</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Stop Method</italic>. <italic>Stop</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <p><xref ref-type="table" rid="tbl_46">Table 46</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Stop Method</italic>. <italic>Stop</italic> has no input or output parameters and has no referenced objects or variables.</p>
           <table-wrap id="tbl_46">
             <label>Table 46</label>
             <caption>
@@ -4383,12 +4192,9 @@
         <sec id="sec_6-7-8">
           <label>6.7.8</label>
           <title>Reset Method</title>
-          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Resetting</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Reset(
-		);</code>
+          <p>This <italic>Method</italic> is used as part of the <italic>PackMLMachineStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Resetting</italic> state.</p>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Reset ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_47">Table 47</xref>.</p>
           <table-wrap id="tbl_47">
             <label>Table 47</label>
@@ -4425,8 +4231,7 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_48">Table 48</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Reset Method</italic>. <italic>Reset</italic> has no input or output parameters and has no referenced <italic>Objects</italic> or <italic>Variables</italic>.</p>
+          <p><xref ref-type="table" rid="tbl_48">Table 48</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Reset Method</italic>. <italic>Reset</italic> has no input or output parameters and has no referenced <italic>Objects</italic> or <italic>Variables</italic>.</p>
           <table-wrap id="tbl_48">
             <label>Table 48</label>
             <caption>
@@ -4461,16 +4266,88 @@
         </sec>
         <sec id="sec_6-7-9">
           <label>6.7.9</label>
-          <title>Complete Method</title>
-          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Completed</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Complete(
-		);</code>
+          <title>Reset Method</title>
+          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Resetting</italic> state.</p>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Reset ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_49">Table 49</xref>.</p>
           <table-wrap id="tbl_49">
             <label>Table 49</label>
+            <caption>
+              <p>Reset Method Result Codes</p>
+            </caption>
+            <table>
+              <thead>
+                <tr>
+                  <th>Result Code</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bad_MethodInvalid</td>
+                  <td>See <xref ref-type="bibr" rid="ref-uapart4">OPC 10000-4</xref> - Services for the description of this result code. (The Method id does not refer to a Method for the specified Object.)</td>
+                </tr>
+                <tr>
+                  <td>Bad_NotImplemented</td>
+                  <td>See <xref ref-type="bibr" rid="ref-uapart4">OPC 10000-4</xref> - Services for the description of this result code. (Requested operation is not implemented.)</td>
+                </tr>
+                <tr>
+                  <td>Bad_NodeIdUnknown</td>
+                  <td>See <xref ref-type="bibr" rid="ref-uapart4">OPC 10000-4</xref> - Services for the description of this result code. (Used to indicate that the specified Object is not valid)</td>
+                </tr>
+                <tr>
+                  <td>Bad_InvalidState</td>
+                  <td>See <xref ref-type="bibr" rid="ref-uapart4">OPC 10000-4</xref> - Services for the description of this result code. (The operation cannot be completed because the Object is closed, uninitialized or in some other invalid state.)</td>
+                </tr>
+                <tr>
+                  <td colspan="2"></td>
+                </tr>
+              </tbody>
+            </table>
+          </table-wrap>
+          <p><xref ref-type="table" rid="tbl_50">Table 50</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Reset Method</italic>. <italic>Reset</italic> has no input or output parameters and has no referenced <italic>Objects</italic> or <italic>Variables</italic>.</p>
+          <table-wrap id="tbl_50">
+            <label>Table 50</label>
+            <caption>
+              <p>Reset Method AddressSpace Definition</p>
+            </caption>
+            <table>
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th colspan="5">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BrowseName</td>
+                  <td colspan="5">Reset</td>
+                </tr>
+                <tr>
+                  <td>References</td>
+                  <td>NodeClass</td>
+                  <td>BrowseName</td>
+                  <td>DataType</td>
+                  <td>TypeDefinition</td>
+                  <td>ModellingRule</td>
+                </tr>
+                <tr>
+                  <td colspan="6"></td>
+                </tr>
+              </tbody>
+            </table>
+          </table-wrap>
+        </sec>
+        <sec id="sec_6-7-10">
+          <label>6.7.10</label>
+          <title>Complete Method</title>
+          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Completed</italic> state.</p>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Complete ();</code>
+          <p>Method result codes are defined in <xref ref-type="table" rid="tbl_51">Table 51</xref>.</p>
+          <table-wrap id="tbl_51">
+            <label>Table 51</label>
             <caption>
               <p>Complete Method Result Codes</p>
             </caption>
@@ -4504,10 +4381,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_50">Table 50</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Complete Method</italic>. <italic>Complete</italic> has no input or output parameters and has no referenced objects or variables.</p>
-          <table-wrap id="tbl_50">
-            <label>Table 50</label>
+          <p><xref ref-type="table" rid="tbl_52">Table 52</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Complete Method</italic>. <italic>Complete</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <table-wrap id="tbl_52">
+            <label>Table 52</label>
             <caption>
               <p>Complete Method AddressSpace Definition</p>
             </caption>
@@ -4538,18 +4414,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-10">
-          <label>6.7.10</label>
+        <sec id="sec_6-7-11">
+          <label>6.7.11</label>
           <title>Start Method</title>
-          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Starting</italic> State and send parameters at the same time. Which is an extension to the <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> specification. The parameter is defined in <xref ref-type="table" rid="tbl_51">Table 51</xref></p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Start(
-		[in] PackMLDescriptorDataType[] Parameter
-	); </code>
-          <table-wrap id="tbl_51">
-            <label>Table 51</label>
+          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Starting</italic> State and send parameters at the same time. Which is an extension to the <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> specification. The parameter is defined in <xref ref-type="table" rid="tbl_53">Table 53</xref></p>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Start (
+  [in]  4:PackMLDescriptorDataType[] Parameter);</code>
+          <table-wrap id="tbl_53">
+            <label>Table 53</label>
             <caption>
               <p>Start Method Parameters</p>
             </caption>
@@ -4568,10 +4441,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_52">Table 52</xref>.</p>
-          <table-wrap id="tbl_52">
-            <label>Table 52</label>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_54">Table 54</xref>.</p>
+          <table-wrap id="tbl_54">
+            <label>Table 54</label>
             <caption>
               <p>Start Method Result Codes</p>
             </caption>
@@ -4618,10 +4490,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_53">Table 53</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Start Method</italic>. <italic>Start</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_51">Table 51</xref>.</p>
-          <table-wrap id="tbl_53">
-            <label>Table 53</label>
+          <p><xref ref-type="table" rid="tbl_55">Table 55</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Start Method</italic>. <italic>Start</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_53">Table 53</xref>.</p>
+          <table-wrap id="tbl_55">
+            <label>Table 55</label>
             <caption>
               <p>Start Method AddressSpace Definition</p>
             </caption>
@@ -4657,19 +4528,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-11">
-          <label>6.7.11</label>
+        <sec id="sec_6-7-12">
+          <label>6.7.12</label>
           <title>Unhold Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Unholding</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Unhold(
-	);</code>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_54">Table 54</xref></p>
-          <table-wrap id="tbl_54">
-            <label>Table 54</label>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Unhold ();</code>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_56">Table 56</xref></p>
+          <table-wrap id="tbl_56">
+            <label>Table 56</label>
             <caption>
               <p>Unhold Method Result Codes</p>
             </caption>
@@ -4703,10 +4570,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_55">Table 55</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Unhold Method</italic>. <italic>Unhold</italic> has no input or output parameters and has no referenced objects or variables.</p>
-          <table-wrap id="tbl_55">
-            <label>Table 55</label>
+          <p><xref ref-type="table" rid="tbl_57">Table 57</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Unhold Method</italic>. <italic>Unhold</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <table-wrap id="tbl_57">
+            <label>Table 57</label>
             <caption>
               <p>Unhold Method AddressSpace Definition</p>
             </caption>
@@ -4737,19 +4603,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-12">
-          <label>6.7.12</label>
+        <sec id="sec_6-7-13">
+          <label>6.7.13</label>
           <title>Suspend Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Suspending *state.</italic></p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Suspend(
-	);</code>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_56">Table 56</xref></p>
-          <table-wrap id="tbl_56">
-            <label>Table 56</label>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Suspend ();</code>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_58">Table 58</xref></p>
+          <table-wrap id="tbl_58">
+            <label>Table 58</label>
             <caption>
               <p>Suspend Method Result Codes</p>
             </caption>
@@ -4783,10 +4645,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_57">Table 57</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Suspend Method</italic>. <italic>Suspend</italic> has no input or output parameters and has no referenced objects or variables.</p>
-          <table-wrap id="tbl_57">
-            <label>Table 57</label>
+          <p><xref ref-type="table" rid="tbl_59">Table 59</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Suspend Method</italic>. <italic>Suspend</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <table-wrap id="tbl_59">
+            <label>Table 59</label>
             <caption>
               <p>Suspend Method AddressSpace Definition</p>
             </caption>
@@ -4817,19 +4678,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-13">
-          <label>6.7.13</label>
+        <sec id="sec_6-7-14">
+          <label>6.7.14</label>
           <title>Unsuspend Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Unsuspending</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Unsuspend(
-	);</code>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_58">Table 58</xref></p>
-          <table-wrap id="tbl_58">
-            <label>Table 58</label>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Unsuspend ();</code>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_60">Table 60</xref></p>
+          <table-wrap id="tbl_60">
+            <label>Table 60</label>
             <caption>
               <p>Unsuspend Method Result Codes</p>
             </caption>
@@ -4863,10 +4720,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_59">Table 59</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Unsuspend Method</italic>. <italic>Unsuspend</italic> has no input or output parameters and has no referenced <italic>Objects</italic> or <italic>Variables</italic>.</p>
-          <table-wrap id="tbl_59">
-            <label>Table 59</label>
+          <p><xref ref-type="table" rid="tbl_61">Table 61</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Unsuspend Method</italic>. <italic>Unsuspend</italic> has no input or output parameters and has no referenced <italic>Objects</italic> or <italic>Variables</italic>.</p>
+          <table-wrap id="tbl_61">
+            <label>Table 61</label>
             <caption>
               <p>Unsuspend Method AddressSpace Definition</p>
             </caption>
@@ -4897,19 +4753,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-14">
-          <label>6.7.14</label>
+        <sec id="sec_6-7-15">
+          <label>6.7.15</label>
           <title>Hold Method</title>
           <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Holding</italic> state.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	Hold(
-	);</code>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_60">Table 60</xref></p>
-          <table-wrap id="tbl_60">
-            <label>Table 60</label>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">Hold ();</code>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_62">Table 62</xref></p>
+          <table-wrap id="tbl_62">
+            <label>Table 62</label>
             <caption>
               <p>Hold Method Result Codes</p>
             </caption>
@@ -4943,10 +4795,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_61">Table 61</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Hold Method</italic>. <italic>Hold</italic> has no input or output parameters and has no referenced objects or variables.</p>
-          <table-wrap id="tbl_61">
-            <label>Table 61</label>
+          <p><xref ref-type="table" rid="tbl_63">Table 63</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>Hold Method</italic>. <italic>Hold</italic> has no input or output parameters and has no referenced objects or variables.</p>
+          <table-wrap id="tbl_63">
+            <label>Table 63</label>
             <caption>
               <p>Hold Method AddressSpace Definition</p>
             </caption>
@@ -4977,19 +4828,16 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-15">
-          <label>6.7.15</label>
+        <sec id="sec_6-7-16">
+          <label>6.7.16</label>
           <title>SetInterlock Method</title>
-          <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to set an interlock associated with this PackML system parameter. The parameters for the <italic>SetInterlock</italic> <italic>Method</italic> are defined in <xref ref-type="table" rid="tbl_62">Table 62</xref>.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	SetInterlock(
-	 	 [in] Int32 InterlockId,
-	 	 [in] Boolean State
-	);</code>
-          <table-wrap id="tbl_62">
-            <label>Table 62</label>
+          <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to set an interlock associated with this PackML system parameter. The parameters for the <italic>SetInterlock</italic> <italic>Method</italic> are defined in <xref ref-type="table" rid="tbl_64">Table 64</xref>.</p>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">SetInterlock (
+  [in]  0:Int32   InterlockId,
+  [in]  0:Boolean State);</code>
+          <table-wrap id="tbl_64">
+            <label>Table 64</label>
             <caption>
               <p>SetInterlock Method Parameters</p>
             </caption>
@@ -5012,10 +4860,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_63">Table 63</xref></p>
-          <table-wrap id="tbl_63">
-            <label>Table 63</label>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_65">Table 65</xref></p>
+          <table-wrap id="tbl_65">
+            <label>Table 65</label>
             <caption>
               <p>SetInterlock Method Result Codes</p>
             </caption>
@@ -5066,10 +4913,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_64">Table 64</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetInterlock Method</italic>. <italic>SetInterlock</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_62">Table 62</xref>.</p>
-          <table-wrap id="tbl_64">
-            <label>Table 64</label>
+          <p><xref ref-type="table" rid="tbl_66">Table 66</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetInterlock Method</italic>. <italic>SetInterlock</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_64">Table 64</xref>.</p>
+          <table-wrap id="tbl_66">
+            <label>Table 66</label>
             <caption>
               <p>SetInterlock Method AddressSpace Definition</p>
             </caption>
@@ -5105,18 +4951,15 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_6-7-16">
-          <label>6.7.16</label>
+        <sec id="sec_6-7-17">
+          <label>6.7.17</label>
           <title>SetParameter Method</title>
           <p>This <italic>Method</italic> allows an OPC UA <italic>Client</italic> to set the parameters that are by the machine.</p>
-          <p>
-            <bold>Signature</bold>
-          </p>
-          <code preserve-space="preserve">	SetParameter(
-		 [in] PackMLDescriptorDataType[] Parameter
-	);</code>
-          <table-wrap id="tbl_65">
-            <label>Table 65</label>
+          <p><bold>Signature</bold></p>
+          <code preserve-space="preserve">SetParameter (
+  [in]  4:PackMLDescriptorDataType[] Parameter);</code>
+          <table-wrap id="tbl_67">
+            <label>Table 67</label>
             <caption>
               <p>SetParameter Method Parameters</p>
             </caption>
@@ -5135,10 +4978,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_66">Table 66</xref></p>
-          <table-wrap id="tbl_66">
-            <label>Table 66</label>
+          <p><italic>Method</italic> result codes are defined in <xref ref-type="table" rid="tbl_68">Table 68</xref></p>
+          <table-wrap id="tbl_68">
+            <label>Table 68</label>
             <caption>
               <p>SetParameter Method Result Codes</p>
             </caption>
@@ -5173,10 +5015,9 @@
               </tbody>
             </table>
           </table-wrap>
-          <p>
-            <xref ref-type="table" rid="tbl_67">Table 67</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetParameter Method</italic>. <italic>SetParameter</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_65">Table 65</xref>.</p>
-          <table-wrap id="tbl_67">
-            <label>Table 67</label>
+          <p><xref ref-type="table" rid="tbl_69">Table 69</xref> specifies the <italic>AddressSpace</italic> representation for the <italic>SetParameter Method</italic>. <italic>SetParameter</italic> includes an array of <italic>InputArguments</italic>, where the input argument details are provided in <xref ref-type="table" rid="tbl_67">Table 67</xref>.</p>
+          <table-wrap id="tbl_69">
+            <label>Table 69</label>
             <caption>
               <p>SetParameter Method AddressSpace Definition</p>
             </caption>
@@ -5232,9 +5073,9 @@
           <sec id="sec_6-8-2-2">
             <label>6.8.2.2</label>
             <title>PackMLEventDataType</title>
-            <p>The PackMLEventDataType provides the PackML tag alarm structure. It is formally defined in <xref ref-type="table" rid="tbl_68">Table 68</xref>.</p>
-            <table-wrap id="tbl_68">
-              <label>Table 68</label>
+            <p>The PackMLEventDataType provides the PackML tag alarm structure. It is formally defined in <xref ref-type="table" rid="tbl_70">Table 70</xref>.</p>
+            <table-wrap id="tbl_70">
+              <label>Table 70</label>
               <caption>
                 <p>PackMLEventDataType Structure</p>
               </caption>
@@ -5249,7 +5090,8 @@
                 <tbody>
                   <tr>
                     <td>PackMLEventDataType</td>
-                    <td colspan="2">Structure</td>
+                    <td>Structure</td>
+                    <td></td>
                   </tr>
                   <tr>
                     <td>ID</td>
@@ -5304,10 +5146,9 @@
       <sec id="sec_7-1">
         <label>7.1</label>
         <title>Conformance Units</title>
-        <p>
-          <xref ref-type="table" rid="tbl_69">Table 69</xref> defines the Conformance Units for the OPC UA Information Model for PackML.</p>
-        <table-wrap id="tbl_69">
-          <label>Table 69</label>
+        <p><xref ref-type="table" rid="tbl_71">Table 71</xref> defines the Conformance Units for the OPC UA Information Model for PackML.</p>
+        <table-wrap id="tbl_71">
+          <label>Table 71</label>
           <caption>
             <p>Conformance Units for PackML</p>
           </caption>
@@ -5715,10 +5556,9 @@
         <sec id="sec_7-2-1">
           <label>7.2.1</label>
           <title>Profile list</title>
-          <p>
-            <xref ref-type="table" rid="tbl_70">Table 70</xref> lists all Profiles defined in this document and defines their URIs.</p>
-          <table-wrap id="tbl_70">
-            <label>Table 70</label>
+          <p><xref ref-type="table" rid="tbl_72">Table 72</xref> lists all Profiles defined in this document and defines their URIs.</p>
+          <table-wrap id="tbl_72">
+            <label>Table 72</label>
             <caption>
               <p>Profile URIs for PackML</p>
             </caption>
@@ -5732,15 +5572,11 @@
               <tbody>
                 <tr>
                   <td>PackML Base Functionality Server Facet</td>
-                  <td>
-                    <ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA-Profile/PackML/Server/PackMLBaseServerFacet">http://opcfoundation.org/UA-Profile/PackML/Server/PackMLBaseServerFacet</ext-link>
-                  </td>
+                  <td><ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA-Profile/PackML/Server/PackMLBaseServerFacet">http://opcfoundation.org/UA-Profile/PackML/Server/PackMLBaseServerFacet</ext-link></td>
                 </tr>
                 <tr>
                   <td>PackML Base Functionality Client Facet</td>
-                  <td>
-                    <ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA-Profile/PackML/Client/PackMLBaseClientFacet">http://opcfoundation.org/UA-Profile/PackML/Client/PackMLBaseClientFacet</ext-link>
-                  </td>
+                  <td><ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA-Profile/PackML/Client/PackMLBaseClientFacet">http://opcfoundation.org/UA-Profile/PackML/Client/PackMLBaseClientFacet</ext-link></td>
                 </tr>
               </tbody>
             </table>
@@ -5758,8 +5594,9 @@
             <label>7.2.2.2</label>
             <title>PackML Base Functionality Server Facet</title>
             <p>This Facet defines support for base Sample server functionality.</p>
-            <table-wrap id="tbl_71">
-              <label>Table 71</label>
+            <p><xref ref-type="table" rid="tbl_73">Table 73</xref> lists the Conformance Units and Profiles that the PackML Base Functionality Server Facet requires.</p>
+            <table-wrap id="tbl_73">
+              <label>Table 73</label>
               <caption>
                 <p>PackML Base Functionality Server Facet</p>
               </caption>
@@ -5984,8 +5821,9 @@
             <label>7.2.3.2</label>
             <title>PackML Base Functionality Client Facet</title>
             <p>This Facet defines support for base Sample server functionality.</p>
-            <table-wrap id="tbl_72">
-              <label>Table 72</label>
+            <p><xref ref-type="table" rid="tbl_74">Table 74</xref> lists the Conformance Units and Profiles that the PackML Base Functionality Client Facet requires.</p>
+            <table-wrap id="tbl_74">
+              <label>Table 74</label>
               <caption>
                 <p>PackML Base Functionality Client Facet</p>
               </caption>
@@ -6206,12 +6044,11 @@
       <sec id="sec_8-1">
         <label>8.1</label>
         <title>Namespace Metadata</title>
-        <p>
-          <xref ref-type="table" rid="tbl_73">Table 73</xref> defines the namespace metadata for this document. The Object is used to provide version information for the namespace and an indication about static Nodes. Static Nodes are identical for all Attributes in all Servers, including the Value Attribute.</p>
-        <p>The information is provided as Object of type <italic>NamespaceMetadataType</italic>. This Object is a component of the <italic>Namespaces</italic> Object that is part of the <italic>Server</italic> Object. The NamespaceMetadataType ObjectType and its Properties are defined in <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref>.</p>
+        <p><xref ref-type="table" rid="tbl_75">Table 75</xref> defines the namespace metadata for this document. The <italic>Object</italic> is used to provide version information for the namespace and an indication about static <italic>Nodes</italic>. Static <italic>Nodes</italic> are identical for all <italic>Attributes</italic> in all <italic>Servers</italic>, including the <italic>Value</italic> <italic>Attribute</italic>.</p>
+        <p>The information is provided as <italic>Object</italic> of type <italic>NamespaceMetadataType</italic>. This <italic>Object</italic> is a component of the <italic>Namespaces</italic> <italic>Object</italic> that is part of the <italic>Server</italic> <italic>Object</italic>. The <italic>NamespaceMetadataType</italic> <italic>ObjectType</italic> and its <italic>Properties</italic> are defined in <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref>.</p>
         <p>The version information is also provided as part of the <italic>ModelTableEntry</italic> in the UANodeSet XML file. The UANodeSet XML schema is defined in <xref ref-type="bibr" rid="ref-uapart6">OPC 10000-6</xref>.</p>
-        <table-wrap id="tbl_73">
-          <label>Table 73</label>
+        <table-wrap id="tbl_75">
+          <label>Table 75</label>
           <caption>
             <p>NamespaceMetadata Object for this Document</p>
           </caption>
@@ -6276,18 +6113,17 @@
             </tbody>
           </table>
         </table-wrap>
-        <p>The <italic>IsNamespaceSubset</italic> Property is set to False as the UANodeSet XML file contains the complete Namespace. Servers only exposing a subset of the Namespace shall set this Property to True.</p>
+        <p>The <italic>IsNamespaceSubset</italic> <italic>Property</italic> is set to False as the UANodeSet XML file contains the complete Namespace. <italic>Servers</italic> only exposing a subset of the Namespace shall set this <italic>Property</italic> to True.</p>
       </sec>
       <sec id="sec_8-2">
         <label>8.2</label>
         <title>Handling of OPC UA Namespaces</title>
         <p>Namespaces are used by OPC UA to create unique identifiers across different naming authorities. The Attributes <italic>NodeId</italic> and <italic>BrowseName</italic> are identifiers. A namespace is identified with a string, typically a URI, and is represented in the <italic>NodeId</italic> and <italic>BrowseName</italic> by an index into the Server's namespace table.</p>
-        <p>
-          <xref ref-type="table" rid="tbl_74">Table 74</xref> provides a list of mandatory and optional namespaces used in an PackML Server.</p>
-        <table-wrap id="tbl_74">
-          <label>Table 74</label>
+        <p><xref ref-type="table" rid="tbl_76">Table 76</xref> provides a list of mandatory and optional namespaces used in a Server that uses the PackML Model.</p>
+        <table-wrap id="tbl_76">
+          <label>Table 76</label>
           <caption>
-            <p>Namespaces used in an PackML Server</p>
+            <p>Namespaces used in a Server that uses the PackML Model</p>
           </caption>
           <table>
             <thead>
@@ -6320,10 +6156,9 @@
             </tbody>
           </table>
         </table-wrap>
-        <p>
-          <xref ref-type="table" rid="tbl_75">Table 75</xref> provides a list of namespaces and their indices used for <italic>BrowseNames</italic> in this document. A <italic>BrowseName</italic> written without a prefix is from the default namespace of this document.</p>
-        <table-wrap id="tbl_75">
-          <label>Table 75</label>
+        <p><xref ref-type="table" rid="tbl_77">Table 77</xref> provides a list of namespaces and their indices used for <italic>BrowseNames</italic> in this document. A <italic>BrowseName</italic> written without a prefix is from the default namespace of this document.</p>
+        <table-wrap id="tbl_77">
+          <label>Table 77</label>
           <caption>
             <p>Namespaces used in this document</p>
           </caption>
@@ -6368,18 +6203,37 @@
     </sec>
   </body>
   <back>
-    <sec id="sec_A" sec-type="annex" content-type="informative">
+    <sec id="sec_A" sec-type="annex" content-type="normative">
       <label>Annex A</label>
-      <title>Recommended localized names</title>
+      <title>Namespaces and Mappings</title>
       <sec id="sec_A-1">
         <label>A.1</label>
+        <title>NodeSets and Supplementary Files</title>
+        <p>The OPC UA for PackML <italic>Information Model</italic> is identified by the following URI:</p>
+        <p><ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA/PackML/">http://opcfoundation.org/UA/PackML/</ext-link></p>
+        <p>Documentation for the <italic>NamespaceUri</italic> can be found <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets?u=http://opcfoundation.org/UA/PackML/">here</ext-link>.</p>
+        <p>The NodeSet associated with this version of specification can be found here:</p>
+        <p><ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=1">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=1</ext-link></p>
+        <p>The NodeSet associated with the latest version of the specification can be found here:</p>
+        <p><ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=1">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=1</ext-link></p>
+        <p>Supplementary files for the OPC UA for PackML Information Model can be found here:</p>
+        <p><ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=2">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=2</ext-link></p>
+        <p>The files associated with the latest version of the specification can be found here:</p>
+        <p><ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=2">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=2</ext-link></p>
+      </sec>
+    </sec>
+    <sec id="sec_B" sec-type="annex" content-type="informative">
+      <label>Annex B</label>
+      <title>Recommended localized names</title>
+      <sec id="sec_B-1">
+        <label>B.1</label>
         <title>Recommended state names for <italic>StateMachine</italic> <italic>Variables</italic></title>
-        <sec id="sec_A-1-1">
-          <label>A.1.1</label>
+        <sec id="sec_B-1-1">
+          <label>B.1.1</label>
           <title>LocaleID "en"</title>
           <p>The recommended state display names for the LocaleId "en" and the State values for all <italic>StateMachines</italic> defined in this specification are listed in Table B.1</p>
-          <table-wrap id="tbl_76">
-            <label>Table 76</label>
+          <table-wrap id="tbl_78">
+            <label>Table 78</label>
             <caption>
               <p>Recommended display names for LocaleId "en"</p>
             </caption>
@@ -6511,12 +6365,12 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_A-1-2">
-          <label>A.1.2</label>
+        <sec id="sec_B-1-2">
+          <label>B.1.2</label>
           <title>LocaleID "de"</title>
           <p>The recommended state display names for the LocaleId "de" are listed in Table B.2&lt;break /&gt;&lt;xref ref-type="other" rid="ref_382998185"&gt; &lt;/xref&gt;.</p>
-          <table-wrap id="tbl_77">
-            <label>Table 77</label>
+          <table-wrap id="tbl_79">
+            <label>Table 79</label>
             <caption>
               <p>Recommended display names for LocaleId "de"</p>
             </caption>
@@ -6648,12 +6502,12 @@
             </table>
           </table-wrap>
         </sec>
-        <sec id="sec_A-1-3">
-          <label>A.1.3</label>
+        <sec id="sec_B-1-3">
+          <label>B.1.3</label>
           <title>LocaleID "fr"</title>
           <p>The recommended state display names for the LocaleId "fr" are listed in Table B.3</p>
-          <table-wrap id="tbl_78">
-            <label>Table 78</label>
+          <table-wrap id="tbl_80">
+            <label>Table 80</label>
             <caption>
               <p>Recommended display names for LocaleId "fr"</p>
             </caption>
@@ -6787,15 +6641,15 @@
         </sec>
       </sec>
     </sec>
-    <sec id="sec_B" sec-type="annex" content-type="informative">
-      <label>Annex B</label>
+    <sec id="sec_C" sec-type="annex" content-type="informative">
+      <label>Annex C</label>
       <title>DataType</title>
-      <sec id="sec_B-1">
-        <label>B.1</label>
+      <sec id="sec_C-1">
+        <label>C.1</label>
         <title>Mapping of elementary data types</title>
         <p>The mapping of IEC 61131-3 elementary data types to OPC UA data types is formally defined in <xref ref-type="bibr" rid="ref-opc30000">OPC 30000</xref> (PLCOpen companion specification). &lt;xref ref-type="table" rid="tbl_71_mapping-iec-61131-3-elementary-data-types-to-opc-ua-built-in"&gt;Table 71&lt;/xref&gt; is copied from that specification as a reference, any differences with <xref ref-type="bibr" rid="ref-opc30000">OPC 30000</xref> indicate that this specification is out of date.</p>
-        <table-wrap id="tbl_79">
-          <label>Table 79</label>
+        <table-wrap id="tbl_81">
+          <label>Table 81</label>
           <caption>
             <p>Mapping IEC 61131-3 elementary data types to OPC UA built in data types</p>
           </caption>
@@ -6927,12 +6781,12 @@
           </table>
         </table-wrap>
       </sec>
-      <sec id="sec_B-2">
-        <label>B.2</label>
+      <sec id="sec_C-2">
+        <label>C.2</label>
         <title>Mapping of generic data types</title>
         <p>The mapping of IEC 61131-3 generic data types to OPC UA <italic>DataTypes</italic> is formally defined in <xref ref-type="bibr" rid="ref-opc30000">OPC 30000</xref> (PLCOpen companion specification). &lt;xref ref-type="table" rid="tbl_72_mapping-iec-61131-3-generic-data-types-to-opc-ua-data-types"&gt;Table 72&lt;/xref&gt;. is copied from that specification as a reference, any differences with <xref ref-type="bibr" rid="ref-opc30000">OPC 30000</xref> indicate that this specification is out of date. This mapping definition is defined for completeness but is normally not used in an OPC UA <italic>AddressSpace</italic>.</p>
-        <table-wrap id="tbl_80">
-          <label>Table 80</label>
+        <table-wrap id="tbl_82">
+          <label>Table 82</label>
           <caption>
             <p>Mapping IEC 61131-3 generic data types to OPC UA data types</p>
           </caption>
@@ -6999,11 +6853,11 @@
           </table>
         </table-wrap>
       </sec>
-      <sec id="sec_B-3">
-        <label>B.3</label>
+      <sec id="sec_C-3">
+        <label>C.3</label>
         <title>Mapping of derived data types</title>
-        <sec id="sec_B-3-1">
-          <label>B.3.1</label>
+        <sec id="sec_C-3-1">
+          <label>C.3.1</label>
           <title>Mapping of enumerated data types</title>
           <p>Both OPC UA and IEC 61131-3 allow the definition of enumerations on a data type or on a variable instance.</p>
           <p>In OPC UA the enumerated <italic>DataTypes</italic> are defined as subtypes of <italic>Enumeration</italic>. The data has an <italic>EnumStrings Property</italic> that contains the possible string values. The value is transferred as integer on the wire where the integer defines the index into the <italic>EnumStrings</italic> array. The index is zero based and has no gaps. Another option is to provide the possible string values in the <italic>Property EnumValues</italic>. This option is used if individual integer values are assigned to the string. The used option depends on the way the string enumeration is defined in the <italic>Controller</italic> program. If integer values are assigned to the string values the <italic>Property EnumValues</italic> is used to represent the enumeration values. If the integer value is zero based and has no gaps the <italic>EnumStrings Property</italic> should be used since the processing on the client side is more efficient.</p>
@@ -7017,8 +6871,8 @@ END_TYPE</code>
   Y : (Red, Yellow, Green); 
 END_VAR</code>
         </sec>
-        <sec id="sec_B-3-2">
-          <label>B.3.2</label>
+        <sec id="sec_C-3-2">
+          <label>C.3.2</label>
           <title>Mapping of array data types</title>
           <p>OPC UA provides the information if a value is an array in the <italic>Variable</italic> <italic>Attributes</italic> <italic>ValueRank</italic> and <italic>ArrayDimensions</italic>. Every data type can be exposed as array. Arrays can have multiple dimensions. The dimension is defined through the <italic>Attribute</italic> <italic>ValueRank</italic>. Arrays can have variable or fixed lengths. The length of each dimension is defined by the <italic>Attribute</italic> <italic>ArrayDimensions</italic>. The array index starts with zero.</p>
           <p>IEC 61131-3 allows the declaration of array data types with one or multiple dimensions and an index range instead of a length.</p>
@@ -7032,35 +6886,6 @@ END_TYPE</code>
   MyArray : ARRAY [1..16] OF INT; 
 END_VAR</code>
         </sec>
-      </sec>
-    </sec>
-    <sec id="sec_C" sec-type="annex" content-type="normative">
-      <label>Annex C</label>
-      <title>Namespaces and Mappings</title>
-      <sec id="sec_C-1">
-        <label>C.1</label>
-        <title>NodeSets and Supplementary Files</title>
-        <p>The OPC UA for PackML <italic>Information Model</italic> is identified by the following URI:</p>
-        <p>
-          <ext-link ext-link-type="uri" xlink:href="http://opcfoundation.org/UA/PackML/">http://opcfoundation.org/UA/PackML/</ext-link>
-        </p>
-        <p>Documentation for the <italic>NamespaceUri</italic> can be found <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets?u=http://opcfoundation.org/UA/PackML/">here</ext-link>.</p>
-        <p>The NodeSet associated with this version of specification can be found here:</p>
-        <p>
-          <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=1">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=1</ext-link>
-        </p>
-        <p>The NodeSet associated with the latest version of the specification can be found here:</p>
-        <p>
-          <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=1">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=1</ext-link>
-        </p>
-        <p>Supplementary files for the OPC UA for PackML Information Model can be found here:</p>
-        <p>
-          <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=2">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;v=2.0.0&amp;i=2</ext-link>
-        </p>
-        <p>The files associated with the latest version of the specification can be found here:</p>
-        <p>
-          <ext-link ext-link-type="uri" xlink:href="https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=2">https://reference.opcfoundation.org/nodesets/?u=http://opcfoundation.org/UA/PackML/&amp;i=2</ext-link>
-        </p>
       </sec>
     </sec>
   </back>
