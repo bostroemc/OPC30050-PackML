@@ -6,7 +6,7 @@
     <Uri>http://opcfoundation.org/UA/PackML/</Uri>
   </NamespaceUris>
   <Models>
-    <Model ModelUri="http://opcfoundation.org/UA/PackML/" Version="2.0.10" PublicationDate="2026-10-15T16:27:17.8227713Z" ModelVersion="2.0.10-alpha">
+    <Model ModelUri="http://opcfoundation.org/UA/PackML/" XmlSchemaUri="http://opcfoundation.org/UA/PackML/Types.xsd" Version="2.0.11" PublicationDate="2026-12-04T15:08:14.0668054Z" ModelVersion="2.0.11-alpha">
       <RequiredModel ModelUri="http://opcfoundation.org/UA/" Version="1.05.07" PublicationDate="2026-07-30T00:00:00Z" />
     </Model>
   </Models>
@@ -275,39 +275,6 @@
       <Reference ReferenceType="i=39">ns=1;i=185</Reference>
     </References>
   </UAObject>
-  <UADataType NodeId="ns=1;i=17" BrowseName="1:PackMLIngredientsDataType">
-    <DisplayName>PackMLIngredientsDataType</DisplayName>
-    <Documentation>https://reference.opcfoundation.org/v104/PackML/v101/docs/6.5.5</Documentation>
-    <References>
-      <Reference ReferenceType="i=45" IsForward="false">i=22</Reference>
-      <Reference ReferenceType="i=38">ns=1;i=79</Reference>
-      <Reference ReferenceType="i=38">ns=1;i=80</Reference>
-    </References>
-    <Definition Name="1:PackMLIngredientsDataType">
-      <Field Name="IngredientID" DataType="i=6">
-        <Description>A unique number assigned to the ingredient.</Description>
-      </Field>
-      <Field Name="Parameter" DataType="ns=1;i=16" ValueRank="1" ArrayDimensions="0">
-        <Description>The array of Parameters that correspond to the ingredient</Description>
-      </Field>
-    </Definition>
-  </UADataType>
-  <UAObject NodeId="ns=1;i=79" BrowseName="Default Binary" SymbolicName="DefaultBinary" ParentNodeId="ns=1;i=17">
-    <DisplayName>Default Binary</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=76</Reference>
-      <Reference ReferenceType="i=38" IsForward="false">ns=1;i=17</Reference>
-      <Reference ReferenceType="i=39">ns=1;i=186</Reference>
-    </References>
-  </UAObject>
-  <UAObject NodeId="ns=1;i=80" BrowseName="Default XML" SymbolicName="DefaultXml" ParentNodeId="ns=1;i=17">
-    <DisplayName>Default XML</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=76</Reference>
-      <Reference ReferenceType="i=38" IsForward="false">ns=1;i=17</Reference>
-      <Reference ReferenceType="i=39">ns=1;i=189</Reference>
-    </References>
-  </UAObject>
   <UADataType NodeId="ns=1;i=18" BrowseName="1:PackMLProductDataType">
     <DisplayName>PackMLProductDataType</DisplayName>
     <References>
@@ -371,6 +338,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=405</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=459</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=407" BrowseName="Default XML" ParentNodeId="ns=1;i=405">
@@ -378,6 +346,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=405</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=468</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=408" BrowseName="1:PackMLParameterStringDataType">
@@ -407,6 +376,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=408</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=460</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=410" BrowseName="Default XML" ParentNodeId="ns=1;i=408">
@@ -414,6 +384,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=408</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=469</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=411" BrowseName="1:PackMLParameterLRealDataType">
@@ -443,6 +414,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=411</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=461</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=413" BrowseName="Default XML" ParentNodeId="ns=1;i=411">
@@ -450,6 +422,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=411</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=470</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=414" BrowseName="1:PackMLParameterDIntDataType">
@@ -479,6 +452,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=414</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=462</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=416" BrowseName="Default XML" ParentNodeId="ns=1;i=414">
@@ -486,6 +460,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=414</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=471</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=417" BrowseName="1:PackMLRecipeDataType">
@@ -511,7 +486,7 @@
       <Field Name="ProcessVariables" DataType="ns=1;i=426">
         <Description>Recipe process variables</Description>
       </Field>
-      <Field Name="Ingredients" DataType="ns=1;i=17">
+      <Field Name="Ingredients" DataType="ns=1;i=429">
         <Description>Recipe ingredients</Description>
       </Field>
     </Definition>
@@ -521,6 +496,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=417</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=472</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=418" BrowseName="Default Binary" ParentNodeId="ns=1;i=417">
@@ -528,6 +504,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=417</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=463</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=420" BrowseName="1:PackMLCumulativeTimesDataType">
@@ -551,6 +528,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=420</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=464</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=422" BrowseName="Default XML" ParentNodeId="ns=1;i=420">
@@ -558,6 +536,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=420</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=473</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=423" BrowseName="1:PackMLModeStateTimesDataType">
@@ -581,6 +560,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=423</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=465</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=425" BrowseName="Default XML" ParentNodeId="ns=1;i=423">
@@ -588,6 +568,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=423</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=474</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=426" BrowseName="1:PackMLProcessVariablesDataType">
@@ -617,6 +598,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=426</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=466</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=428" BrowseName="Default XML" ParentNodeId="ns=1;i=426">
@@ -624,6 +606,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=426</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=475</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=429" BrowseName="1:PackMLIngredientsDataType">
@@ -653,6 +636,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=429</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=186</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=431" BrowseName="Default XML" ParentNodeId="ns=1;i=429">
@@ -660,6 +644,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=429</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=189</Reference>
     </References>
   </UAObject>
   <UADataType NodeId="ns=1;i=432" BrowseName="1:PackMLEquipmentInterlockDataType">
@@ -683,6 +668,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=432</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=467</Reference>
     </References>
   </UAObject>
   <UAObject NodeId="ns=1;i=434" BrowseName="Default XML" ParentNodeId="ns=1;i=432">
@@ -690,6 +676,7 @@
     <References>
       <Reference ReferenceType="i=40">i=76</Reference>
       <Reference ReferenceType="i=38" IsForward="false">ns=1;i=432</Reference>
+      <Reference ReferenceType="i=39">ns=1;i=476</Reference>
     </References>
   </UAObject>
   <UAObjectType NodeId="ns=1;i=5" BrowseName="1:PackMLAdminObjectType">
@@ -1295,19 +1282,28 @@
       <Reference ReferenceType="i=47">ns=1;i=186</Reference>
       <Reference ReferenceType="i=47">ns=1;i=190</Reference>
       <Reference ReferenceType="i=46">ns=1;i=196</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=459</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=460</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=461</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=462</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=463</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=464</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=465</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=466</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=467</Reference>
     </References>
     <Value>
-      <uax:ByteString>PG9wYzpUeXBlRGljdGlvbmFyeSB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB4bWxuczp0bnM9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS9QYWNrTUwvIiBEZWZhdWx0Qnl0ZU9yZGVyPSJMaXR0bGVFbmRpYW4iIHhtbG5zOm9wYz0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL0JpbmFyeVNjaGVtYS8iIHhtbG5zOnVhPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvIiBUYXJnZXROYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS9QYWNrTUwvIj4KIDxvcGM6SW1wb3J0IE5hbWVzcGFjZT0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBLyIvPgogPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxBbGFybURhdGFUeXBlIj4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9IklEIi8+CiAgPG9wYzpGaWVsZCBUeXBlTmFtZT0ib3BjOkludDMyIiBOYW1lPSJWYWx1ZSIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpDaGFyQXJyYXkiIE5hbWU9Ik1lc3NhZ2UiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9IkNhdGVnb3J5Ii8+CiAgPG9wYzpGaWVsZCBUeXBlTmFtZT0ib3BjOkRhdGVUaW1lIiBOYW1lPSJEYXRlVGltZSIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpEYXRlVGltZSIgTmFtZT0iQWNrRGF0ZVRpbWUiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6Qm9vbGVhbiIgTmFtZT0iVHJpZ2dlciIvPgogPC9vcGM6U3RydWN0dXJlZFR5cGU+CiA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTENvdW50RGF0YVR5cGUiPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpJbnQzMiIgTmFtZT0iSUQiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiBOYW1lPSJOYW1lIi8+CiAgPG9wYzpGaWVsZCBUeXBlTmFtZT0idWE6RVVJbmZvcm1hdGlvbiIgTmFtZT0iVW5pdCIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpJbnQzMiIgTmFtZT0iQ291bnQiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9IkFjY0NvdW50Ii8+CiA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9IklEIi8+CiAgPG9wYzpGaWVsZCBUeXBlTmFtZT0ib3BjOkNoYXJBcnJheSIgTmFtZT0iTmFtZSIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9InVhOkVVSW5mb3JtYXRpb24iIE5hbWU9IlVuaXQiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6RmxvYXQiIE5hbWU9IlZhbHVlIi8+CiA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSI+CiAgPG9wYzpGaWVsZCBUeXBlTmFtZT0ib3BjOkludDMyIiBOYW1lPSJJbmdyZWRpZW50SUQiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9Ik5vT2ZQYXJhbWV0ZXIiLz4KICA8b3BjOkZpZWxkIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyIiBUeXBlTmFtZT0idG5zOlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgTmFtZT0iUGFyYW1ldGVyIi8+CiA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MUHJvZHVjdERhdGFUeXBlIj4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9IlByb2R1Y3RJRCIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpJbnQzMiIgTmFtZT0iTm9PZlByb2Nlc3NWYXJpYWJsZXMiLz4KICA8b3BjOkZpZWxkIExlbmd0aEZpZWxkPSJOb09mUHJvY2Vzc1ZhcmlhYmxlcyIgVHlwZU5hbWU9InRuczpQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIE5hbWU9IlByb2Nlc3NWYXJpYWJsZXMiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9Ik5vT2ZJbmdyZWRpZW50cyIvPgogIDxvcGM6RmllbGQgTGVuZ3RoRmllbGQ9Ik5vT2ZJbmdyZWRpZW50cyIgVHlwZU5hbWU9InRuczpQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIiBOYW1lPSJJbmdyZWRpZW50cyIvPgogPC9vcGM6U3RydWN0dXJlZFR5cGU+CiA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTFJlbW90ZUludGVyZmFjZURhdGFUeXBlIj4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9Ik51bWJlciIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpJbnQzMiIgTmFtZT0iQ29udHJvbENtZE51bWJlciIvPgogIDxvcGM6RmllbGQgVHlwZU5hbWU9Im9wYzpJbnQzMiIgTmFtZT0iQ21kVmFsdWUiLz4KICA8b3BjOkZpZWxkIFR5cGVOYW1lPSJvcGM6SW50MzIiIE5hbWU9Ik5vT2ZQYXJhbWV0ZXIiLz4KICA8b3BjOkZpZWxkIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyIiBUeXBlTmFtZT0idG5zOlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgTmFtZT0iUGFyYW1ldGVyIi8+CiA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KIDxvcGM6RW51bWVyYXRlZFR5cGUgTGVuZ3RoSW5CaXRzPSIzMiIgTmFtZT0iUHJvZHVjdGlvbk1haW50ZW5hbmNlTW9kZUVudW0iPgogIDxvcGM6RW51bWVyYXRlZFZhbHVlIE5hbWU9IkludmFsaWQiIFZhbHVlPSIwIi8+CiAgPG9wYzpFbnVtZXJhdGVkVmFsdWUgTmFtZT0iUHJvZHVjZSIgVmFsdWU9IjEiLz4KICA8b3BjOkVudW1lcmF0ZWRWYWx1ZSBOYW1lPSJNYWludGVuYW5jZSIgVmFsdWU9IjIiLz4KICA8b3BjOkVudW1lcmF0ZWRWYWx1ZSBOYW1lPSJNYW51YWwiIFZhbHVlPSIzIi8+CiA8L29wYzpFbnVtZXJhdGVkVHlwZT4KPC9vcGM6VHlwZURpY3Rpb25hcnk+Cg==</uax:ByteString>
+      <uax:ByteString>PG9wYzpUeXBlRGljdGlvbmFyeSB4bWxuczp4c2k9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hLWluc3RhbmNlIiB4bWxuczp0bnM9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS9QYWNrTUwvIiBEZWZhdWx0Qnl0ZU9yZGVyPSJMaXR0bGVFbmRpYW4iIHhtbG5zOnVhPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvIiBUYXJnZXROYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS9QYWNrTUwvIiB4bWxuczpvcGM9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9CaW5hcnlTY2hlbWEvIj4KICA8b3BjOkltcG9ydCBOYW1lc3BhY2U9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS8iIC8+CiAgPG9wYzpFbnVtZXJhdGVkVHlwZSBOYW1lPSJQcm9kdWN0aW9uTWFpbnRlbmFuY2VNb2RlRW51bSIgTGVuZ3RoSW5CaXRzPSIzMiI+CiAgICA8b3BjOkVudW1lcmF0ZWRWYWx1ZSBOYW1lPSJJbnZhbGlkIiBWYWx1ZT0iMCIgLz4KICAgIDxvcGM6RW51bWVyYXRlZFZhbHVlIE5hbWU9IlByb2R1Y3Rpb24iIFZhbHVlPSIxIiAvPgogICAgPG9wYzpFbnVtZXJhdGVkVmFsdWUgTmFtZT0iTWFpbnRlbmFuY2UiIFZhbHVlPSIyIiAvPgogICAgPG9wYzpFbnVtZXJhdGVkVmFsdWUgTmFtZT0iTWFudWFsIiBWYWx1ZT0iMyIgLz4KICA8L29wYzpFbnVtZXJhdGVkVHlwZT4KICA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTEV2ZW50RGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJJRCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWUiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik1lc3NhZ2UiIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJDYXRlZ29yeSIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iRGF0ZVRpbWUiIFR5cGVOYW1lPSJvcGM6RGF0ZVRpbWUiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IkFja0RhdGVUaW1lIiBUeXBlTmFtZT0ib3BjOkRhdGVUaW1lIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJUcmlnZ2VyIiBUeXBlTmFtZT0ib3BjOkJvb2xlYW4iIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+CiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxDb3VudERhdGFUeXBlIj4KICAgIDxvcGM6RmllbGQgTmFtZT0iSUQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5hbWUiIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJVbml0IiBUeXBlTmFtZT0idWE6RVVJbmZvcm1hdGlvbiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iQ291bnQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IkFjY0NvdW50IiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPgogIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICAgIDxvcGM6RmllbGQgTmFtZT0iSUQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5hbWUiIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJVbml0IiBUeXBlTmFtZT0idWE6RVVJbmZvcm1hdGlvbiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWUiIFR5cGVOYW1lPSJvcGM6RmxvYXQiIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+CiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxQcm9kdWN0RGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJJRCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTmFtZSIgVHlwZU5hbWU9Im9wYzpDaGFyQXJyYXkiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlVuaXQiIFR5cGVOYW1lPSJ1YTpFVUluZm9ybWF0aW9uIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJQcmltYXJ5UXR5IiBUeXBlTmFtZT0ib3BjOkZsb2F0IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJDb25zdW1lZENvdW50IiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJQcm9jZXNzZWRDb3VudCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iRGVmZWN0aXZlQ291bnQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IkFjY0NvbnN1bWVkQ291bnQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IkFjY1Byb2Nlc3NlZENvdW50IiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJBY2NEZWZlY3RpdmVDb3VudCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KICA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSI+CiAgICA8b3BjOkZpZWxkIE5hbWU9IklEIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOYW1lIiBUeXBlTmFtZT0ib3BjOkNoYXJBcnJheSIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVW5pdCIgVHlwZU5hbWU9InVhOkVVSW5mb3JtYXRpb24iIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlZhbHVlIiBUeXBlTmFtZT0ib3BjOkZsb2F0IiAvPgogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPgogIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJJRCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTmFtZSIgVHlwZU5hbWU9Im9wYzpDaGFyQXJyYXkiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlVuaXQiIFR5cGVOYW1lPSJ1YTpFVUluZm9ybWF0aW9uIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJWYWx1ZSIgVHlwZU5hbWU9Im9wYzpDaGFyQXJyYXkiIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+CiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxQYXJhbWV0ZXJMUmVhbERhdGFUeXBlIj4KICAgIDxvcGM6RmllbGQgTmFtZT0iSUQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5hbWUiIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJVbml0IiBUeXBlTmFtZT0idWE6RVVJbmZvcm1hdGlvbiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWUiIFR5cGVOYW1lPSJvcGM6RG91YmxlIiAvPgogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPgogIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIj4KICAgIDxvcGM6RmllbGQgTmFtZT0iSUQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5hbWUiIFR5cGVOYW1lPSJvcGM6Q2hhckFycmF5IiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJVbml0IiBUeXBlTmFtZT0idWE6RVVJbmZvcm1hdGlvbiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVmFsdWUiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+CiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxSZWNpcGVEYXRhVHlwZSI+CiAgICA8b3BjOkZpZWxkIE5hbWU9IklEIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOYW1lIiBUeXBlTmFtZT0ib3BjOkNoYXJBcnJheSIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iVW5pdCIgVHlwZU5hbWU9InVhOkVVSW5mb3JtYXRpb24iIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlByaW1hcnlRdHkiIFR5cGVOYW1lPSJvcGM6RmxvYXQiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlByb2Nlc3NWYXJpYWJsZXMiIFR5cGVOYW1lPSJ0bnM6UGFja01MUHJvY2Vzc1ZhcmlhYmxlc0RhdGFUeXBlIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJJbmdyZWRpZW50cyIgVHlwZU5hbWU9InRuczpQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIiAvPgogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPgogIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MQ3VtdWxhdGl2ZVRpbWVzRGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJBY2NUaW1lU2luY2VSZXNldCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZk1vZGVTdGF0ZVRpbWVzIiBUeXBlTmFtZT0ib3BjOkludDMyIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJNb2RlU3RhdGVUaW1lcyIgVHlwZU5hbWU9InRuczpQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIiBMZW5ndGhGaWVsZD0iTm9PZk1vZGVTdGF0ZVRpbWVzIiAvPgogIDwvb3BjOlN0cnVjdHVyZWRUeXBlPgogIDxvcGM6U3RydWN0dXJlZFR5cGUgQmFzZVR5cGU9InVhOkV4dGVuc2lvbk9iamVjdCIgTmFtZT0iUGFja01MTW9kZVN0YXRlVGltZXNEYXRhVHlwZSI+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik1vZGUiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9Ik5vT2ZTdGF0ZSIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iU3RhdGUiIFR5cGVOYW1lPSJvcGM6SW50MzIiIExlbmd0aEZpZWxkPSJOb09mU3RhdGUiIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+CiAgPG9wYzpTdHJ1Y3R1cmVkVHlwZSBCYXNlVHlwZT0idWE6RXh0ZW5zaW9uT2JqZWN0IiBOYW1lPSJQYWNrTUxQcm9jZXNzVmFyaWFibGVzRGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mUGFyYW1ldGVyX1JFQUwiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9SRUFMIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSIgTGVuZ3RoRmllbGQ9Ik5vT2ZQYXJhbWV0ZXJfUkVBTCIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZlBhcmFtZXRlcl9TVFJJTkciIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9TVFJJTkciIFR5cGVOYW1lPSJ0bnM6UGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyX1NUUklORyIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZlBhcmFtZXRlcl9MUkVBTCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iUGFyYW1ldGVyX0xSRUFMIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyX0xSRUFMIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mUGFyYW1ldGVyX0RJTlQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9ESU5UIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlckRJbnREYXRhVHlwZSIgTGVuZ3RoRmllbGQ9Ik5vT2ZQYXJhbWV0ZXJfRElOVCIgLz4KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KICA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTEluZ3JlZGllbnRzRGF0YVR5cGUiPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mUGFyYW1ldGVyX1JFQUwiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9SRUFMIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSIgTGVuZ3RoRmllbGQ9Ik5vT2ZQYXJhbWV0ZXJfUkVBTCIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZlBhcmFtZXRlcl9TVFJJTkciIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9TVFJJTkciIFR5cGVOYW1lPSJ0bnM6UGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyX1NUUklORyIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iTm9PZlBhcmFtZXRlcl9MUkVBTCIgVHlwZU5hbWU9Im9wYzpJbnQzMiIgLz4KICAgIDxvcGM6RmllbGQgTmFtZT0iUGFyYW1ldGVyX0xSRUFMIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiIExlbmd0aEZpZWxkPSJOb09mUGFyYW1ldGVyX0xSRUFMIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJOb09mUGFyYW1ldGVyX0RJTlQiIFR5cGVOYW1lPSJvcGM6SW50MzIiIC8+CiAgICA8b3BjOkZpZWxkIE5hbWU9IlBhcmFtZXRlcl9ESU5UIiBUeXBlTmFtZT0idG5zOlBhY2tNTFBhcmFtZXRlckRJbnREYXRhVHlwZSIgTGVuZ3RoRmllbGQ9Ik5vT2ZQYXJhbWV0ZXJfRElOVCIgLz4KICA8L29wYzpTdHJ1Y3R1cmVkVHlwZT4KICA8b3BjOlN0cnVjdHVyZWRUeXBlIEJhc2VUeXBlPSJ1YTpFeHRlbnNpb25PYmplY3QiIE5hbWU9IlBhY2tNTEVxdWlwbWVudEludGVybG9ja0RhdGFUeXBlIj4KICAgIDxvcGM6RmllbGQgTmFtZT0iQmxvY2tlZCIgVHlwZU5hbWU9Im9wYzpCb29sZWFuIiAvPgogICAgPG9wYzpGaWVsZCBOYW1lPSJTdGFydmVkIiBUeXBlTmFtZT0ib3BjOkJvb2xlYW4iIC8+CiAgPC9vcGM6U3RydWN0dXJlZFR5cGU+Cjwvb3BjOlR5cGVEaWN0aW9uYXJ5Pg==</uax:ByteString>
     </Value>
   </UAVariable>
-  <UAVariable NodeId="ns=1;i=182" BrowseName="1:PackMLAlarmDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
-    <DisplayName>PackMLAlarmDataType</DisplayName>
+  <UAVariable NodeId="ns=1;i=182" BrowseName="1:PackMLEventDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLEventDataType</DisplayName>
     <References>
       <Reference ReferenceType="i=40">i=69</Reference>
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
     </References>
     <Value>
-      <uax:String>PackMLAlarmDataType</uax:String>
+      <uax:String>PackMLEventDataType</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=180" BrowseName="1:PackMLCountDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
@@ -1361,6 +1357,96 @@
       <uax:String>http://opcfoundation.org/UA/PackML/</uax:String>
     </Value>
   </UAVariable>
+  <UAVariable NodeId="ns=1;i=459" BrowseName="1:PackMLParameterRealDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLParameterRealDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLParameterRealDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=460" BrowseName="1:PackMLParameterStringDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLParameterStringDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLParameterStringDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=461" BrowseName="1:PackMLParameterLRealDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLParameterLRealDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLParameterLRealDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=462" BrowseName="1:PackMLParameterDIntDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLParameterDIntDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLParameterDIntDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=463" BrowseName="1:PackMLRecipeDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLRecipeDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLRecipeDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=464" BrowseName="1:PackMLCumulativeTimesDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLCumulativeTimesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLCumulativeTimesDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=465" BrowseName="1:PackMLModeStateTimesDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLModeStateTimesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLModeStateTimesDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=466" BrowseName="1:PackMLProcessVariablesDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLProcessVariablesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLProcessVariablesDataType</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=467" BrowseName="1:PackMLEquipmentInterlockDataType" ParentNodeId="ns=1;i=195" DataType="i=12">
+    <DisplayName>PackMLEquipmentInterlockDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=195</Reference>
+    </References>
+    <Value>
+      <uax:String>PackMLEquipmentInterlockDataType</uax:String>
+    </Value>
+  </UAVariable>
   <UAVariable NodeId="ns=1;i=197" BrowseName="1:TypeDictionary" SymbolicName="TypeDictionary_XmlSchema" DataType="i=15">
     <DisplayName>TypeDictionary</DisplayName>
     <Description>Collects the data type descriptions of http://opcfoundation.org/UA/PackML</Description>
@@ -1373,19 +1459,28 @@
       <Reference ReferenceType="i=47">ns=1;i=189</Reference>
       <Reference ReferenceType="i=47">ns=1;i=191</Reference>
       <Reference ReferenceType="i=46">ns=1;i=198</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=474</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=476</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=475</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=468</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=469</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=470</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=471</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=472</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=473</Reference>
     </References>
     <Value>
-      <uax:ByteString>PHhzOnNjaGVtYSBlbGVtZW50Rm9ybURlZmF1bHQ9InF1YWxpZmllZCIgdGFyZ2V0TmFtZXNwYWNlPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvUGFja01ML1R5cGVzLnhzZCIgeG1sbnM6dG5zPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvUGFja01ML1R5cGVzLnhzZCIgeG1sbnM6dWE9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS8yMDA4LzAyL1R5cGVzLnhzZCIgeG1sbnM6eHM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hIj4KIDx4czppbXBvcnQgbmFtZXNwYWNlPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvMjAwOC8wMi9UeXBlcy54c2QiLz4KIDx4czpzaW1wbGVUeXBlIG5hbWU9IlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIj4KICA8eHM6cmVzdHJpY3Rpb24gYmFzZT0ieHM6c3RyaW5nIj4KICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJJbnZhbGlkXzAiLz4KICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJQcm9kdWNlXzEiLz4KICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJNYWludGVuYW5jZV8yIi8+CiAgIDx4czplbnVtZXJhdGlvbiB2YWx1ZT0iTWFudWFsXzMiLz4KICA8L3hzOnJlc3RyaWN0aW9uPgogPC94czpzaW1wbGVUeXBlPgogPHhzOmVsZW1lbnQgdHlwZT0idG5zOlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIiBuYW1lPSJQcm9kdWN0aW9uTWFpbnRlbmFuY2VNb2RlRW51bSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIHR5cGU9InRuczpQcm9kdWN0aW9uTWFpbnRlbmFuY2VNb2RlRW51bSIgbmFtZT0iUHJvZHVjdGlvbk1haW50ZW5hbmNlTW9kZUVudW0iIG5pbGxhYmxlPSJ0cnVlIi8+CiAgPC94czpzZXF1ZW5jZT4KIDwveHM6Y29tcGxleFR5cGU+CiA8eHM6ZWxlbWVudCB0eXBlPSJ0bnM6TGlzdE9mUHJvZHVjdGlvbk1haW50ZW5hbmNlTW9kZUVudW0iIG5hbWU9Ikxpc3RPZlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIiBuaWxsYWJsZT0idHJ1ZSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTEFsYXJtRGF0YVR5cGUiPgogIDx4czpzZXF1ZW5jZT4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iSUQiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iVmFsdWUiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOnN0cmluZyIgbmFtZT0iTWVzc2FnZSIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0ieHM6aW50IiBuYW1lPSJDYXRlZ29yeSIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0ieHM6ZGF0ZVRpbWUiIG5hbWU9IkRhdGVUaW1lIi8+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ4czpkYXRlVGltZSIgbmFtZT0iQWNrRGF0ZVRpbWUiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmJvb2xlYW4iIG5hbWU9IlRyaWdnZXIiLz4KICA8L3hzOnNlcXVlbmNlPgogPC94czpjb21wbGV4VHlwZT4KIDx4czplbGVtZW50IHR5cGU9InRuczpQYWNrTUxBbGFybURhdGFUeXBlIiBuYW1lPSJQYWNrTUxBbGFybURhdGFUeXBlIi8+CiA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MQWxhcm1EYXRhVHlwZSI+CiAgPHhzOnNlcXVlbmNlPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiB0eXBlPSJ0bnM6UGFja01MQWxhcm1EYXRhVHlwZSIgbmFtZT0iUGFja01MQWxhcm1EYXRhVHlwZSIgbmlsbGFibGU9InRydWUiLz4KICA8L3hzOnNlcXVlbmNlPgogPC94czpjb21wbGV4VHlwZT4KIDx4czplbGVtZW50IHR5cGU9InRuczpMaXN0T2ZQYWNrTUxBbGFybURhdGFUeXBlIiBuYW1lPSJMaXN0T2ZQYWNrTUxBbGFybURhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTENvdW50RGF0YVR5cGUiPgogIDx4czpzZXF1ZW5jZT4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iSUQiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOnN0cmluZyIgbmFtZT0iTmFtZSIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0idWE6RVVJbmZvcm1hdGlvbiIgbmFtZT0iVW5pdCIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0ieHM6aW50IiBuYW1lPSJDb3VudCIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0ieHM6aW50IiBuYW1lPSJBY2NDb3VudCIvPgogIDwveHM6c2VxdWVuY2U+CiA8L3hzOmNvbXBsZXhUeXBlPgogPHhzOmVsZW1lbnQgdHlwZT0idG5zOlBhY2tNTENvdW50RGF0YVR5cGUiIG5hbWU9IlBhY2tNTENvdW50RGF0YVR5cGUiLz4KIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxDb3VudERhdGFUeXBlIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIHR5cGU9InRuczpQYWNrTUxDb3VudERhdGFUeXBlIiBuYW1lPSJQYWNrTUxDb3VudERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIvPgogIDwveHM6c2VxdWVuY2U+CiA8L3hzOmNvbXBsZXhUeXBlPgogPHhzOmVsZW1lbnQgdHlwZT0idG5zOkxpc3RPZlBhY2tNTENvdW50RGF0YVR5cGUiIG5hbWU9Ikxpc3RPZlBhY2tNTENvdW50RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIi8+CiA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ4czppbnQiIG5hbWU9IklEIi8+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ4czpzdHJpbmciIG5hbWU9Ik5hbWUiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InVhOkVVSW5mb3JtYXRpb24iIG5hbWU9IlVuaXQiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmZsb2F0IiBuYW1lPSJWYWx1ZSIvPgogIDwveHM6c2VxdWVuY2U+CiA8L3hzOmNvbXBsZXhUeXBlPgogPHhzOmVsZW1lbnQgdHlwZT0idG5zOlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgbmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIi8+CiA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIHR5cGU9InRuczpQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIG5hbWU9IlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiLz4KICA8L3hzOnNlcXVlbmNlPgogPC94czpjb21wbGV4VHlwZT4KIDx4czplbGVtZW50IHR5cGU9InRuczpMaXN0T2ZQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIG5hbWU9Ikxpc3RPZlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiLz4KIDx4czpjb21wbGV4VHlwZSBuYW1lPSJQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ4czppbnQiIG5hbWU9IkluZ3JlZGllbnRJRCIvPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgdHlwZT0idG5zOkxpc3RPZlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgbmFtZT0iUGFyYW1ldGVyIi8+CiAgPC94czpzZXF1ZW5jZT4KIDwveHM6Y29tcGxleFR5cGU+CiA8eHM6ZWxlbWVudCB0eXBlPSJ0bnM6UGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbmFtZT0iUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTEluZ3JlZGllbnRzRGF0YVR5cGUiPgogIDx4czpzZXF1ZW5jZT4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgdHlwZT0idG5zOlBhY2tNTEluZ3JlZGllbnRzRGF0YVR5cGUiIG5hbWU9IlBhY2tNTEluZ3JlZGllbnRzRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIi8+CiAgPC94czpzZXF1ZW5jZT4KIDwveHM6Y29tcGxleFR5cGU+CiA8eHM6ZWxlbWVudCB0eXBlPSJ0bnM6TGlzdE9mUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbmFtZT0iTGlzdE9mUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiLz4KIDx4czpjb21wbGV4VHlwZSBuYW1lPSJQYWNrTUxQcm9kdWN0RGF0YVR5cGUiPgogIDx4czpzZXF1ZW5jZT4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iUHJvZHVjdElEIi8+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIiBuYW1lPSJQcm9jZXNzVmFyaWFibGVzIi8+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbmFtZT0iSW5ncmVkaWVudHMiLz4KICA8L3hzOnNlcXVlbmNlPgogPC94czpjb21wbGV4VHlwZT4KIDx4czplbGVtZW50IHR5cGU9InRuczpQYWNrTUxQcm9kdWN0RGF0YVR5cGUiIG5hbWU9IlBhY2tNTFByb2R1Y3REYXRhVHlwZSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFByb2R1Y3REYXRhVHlwZSI+CiAgPHhzOnNlcXVlbmNlPgogICA8eHM6ZWxlbWVudCBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiB0eXBlPSJ0bnM6UGFja01MUHJvZHVjdERhdGFUeXBlIiBuYW1lPSJQYWNrTUxQcm9kdWN0RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIi8+CiAgPC94czpzZXF1ZW5jZT4KIDwveHM6Y29tcGxleFR5cGU+CiA8eHM6ZWxlbWVudCB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUHJvZHVjdERhdGFUeXBlIiBuYW1lPSJMaXN0T2ZQYWNrTUxQcm9kdWN0RGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIi8+CiA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MUmVtb3RlSW50ZXJmYWNlRGF0YVR5cGUiPgogIDx4czpzZXF1ZW5jZT4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iTnVtYmVyIi8+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiB0eXBlPSJ4czppbnQiIG5hbWU9IkNvbnRyb2xDbWROdW1iZXIiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InhzOmludCIgbmFtZT0iQ21kVmFsdWUiLz4KICAgPHhzOmVsZW1lbnQgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIG5hbWU9IlBhcmFtZXRlciIvPgogIDwveHM6c2VxdWVuY2U+CiA8L3hzOmNvbXBsZXhUeXBlPgogPHhzOmVsZW1lbnQgdHlwZT0idG5zOlBhY2tNTFJlbW90ZUludGVyZmFjZURhdGFUeXBlIiBuYW1lPSJQYWNrTUxSZW1vdGVJbnRlcmZhY2VEYXRhVHlwZSIvPgogPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFJlbW90ZUludGVyZmFjZURhdGFUeXBlIj4KICA8eHM6c2VxdWVuY2U+CiAgIDx4czplbGVtZW50IG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIHR5cGU9InRuczpQYWNrTUxSZW1vdGVJbnRlcmZhY2VEYXRhVHlwZSIgbmFtZT0iUGFja01MUmVtb3RlSW50ZXJmYWNlRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIi8+CiAgPC94czpzZXF1ZW5jZT4KIDwveHM6Y29tcGxleFR5cGU+CiA8eHM6ZWxlbWVudCB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUmVtb3RlSW50ZXJmYWNlRGF0YVR5cGUiIG5hbWU9Ikxpc3RPZlBhY2tNTFJlbW90ZUludGVyZmFjZURhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIvPgo8L3hzOnNjaGVtYT4K</uax:ByteString>
+      <uax:ByteString>PHhzOnNjaGVtYSBlbGVtZW50Rm9ybURlZmF1bHQ9InF1YWxpZmllZCIgdGFyZ2V0TmFtZXNwYWNlPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvUGFja01ML1R5cGVzLnhzZCIgeG1sbnM6dG5zPSJodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvVUEvUGFja01ML1R5cGVzLnhzZCIgeG1sbnM6dWE9Imh0dHA6Ly9vcGNmb3VuZGF0aW9uLm9yZy9VQS8yMDA4LzAyL1R5cGVzLnhzZCIgeG1sbnM6eHM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvWE1MU2NoZW1hIj4KICA8eHM6aW1wb3J0IG5hbWVzcGFjZT0iaHR0cDovL29wY2ZvdW5kYXRpb24ub3JnL1VBLzIwMDgvMDIvVHlwZXMueHNkIiAvPgogIDx4czpzaW1wbGVUeXBlIG5hbWU9IlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIj4KICAgIDx4czpyZXN0cmljdGlvbiBiYXNlPSJ4czpzdHJpbmciPgogICAgICA8eHM6ZW51bWVyYXRpb24gdmFsdWU9IkludmFsaWRfMCIgLz4KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJQcm9kdWN0aW9uXzEiIC8+CiAgICAgIDx4czplbnVtZXJhdGlvbiB2YWx1ZT0iTWFpbnRlbmFuY2VfMiIgLz4KICAgICAgPHhzOmVudW1lcmF0aW9uIHZhbHVlPSJNYW51YWxfMyIgLz4KICAgIDwveHM6cmVzdHJpY3Rpb24+CiAgPC94czpzaW1wbGVUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIiB0eXBlPSJ0bnM6UHJvZHVjdGlvbk1haW50ZW5hbmNlTW9kZUVudW0iIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUHJvZHVjdGlvbk1haW50ZW5hbmNlTW9kZUVudW0iIHR5cGU9InRuczpQcm9kdWN0aW9uTWFpbnRlbmFuY2VNb2RlRW51bSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZQcm9kdWN0aW9uTWFpbnRlbmFuY2VNb2RlRW51bSIgdHlwZT0idG5zOkxpc3RPZlByb2R1Y3Rpb25NYWludGVuYW5jZU1vZGVFbnVtIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MRXZlbnREYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IklEIiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZSIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTWVzc2FnZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iQ2F0ZWdvcnkiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IkRhdGVUaW1lIiB0eXBlPSJ4czpkYXRlVGltZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IkFja0RhdGVUaW1lIiB0eXBlPSJ4czpkYXRlVGltZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlRyaWdnZXIiIHR5cGU9InhzOmJvb2xlYW4iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTEV2ZW50RGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxFdmVudERhdGFUeXBlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxFdmVudERhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MRXZlbnREYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTEV2ZW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlBhY2tNTEV2ZW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxFdmVudERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MQ291bnREYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IklEIiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJOYW1lIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJVbml0IiB0eXBlPSJ1YTpFVUluZm9ybWF0aW9uIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iQ291bnQiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IkFjY0NvdW50IiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTENvdW50RGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxDb3VudERhdGFUeXBlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxDb3VudERhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MQ291bnREYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTENvdW50RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlBhY2tNTENvdW50RGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxDb3VudERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iSUQiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9Ik5hbWUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlVuaXQiIHR5cGU9InVhOkVVSW5mb3JtYXRpb24iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZSIgdHlwZT0ieHM6ZmxvYXQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTERlc2NyaXB0b3JEYXRhVHlwZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MRGVzY3JpcHRvckRhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MRGVzY3JpcHRvckRhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxEZXNjcmlwdG9yRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJQYWNrTUxQcm9kdWN0RGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJJRCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTmFtZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVW5pdCIgdHlwZT0idWE6RVVJbmZvcm1hdGlvbiIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlByaW1hcnlRdHkiIHR5cGU9InhzOmZsb2F0IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iQ29uc3VtZWRDb3VudCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUHJvY2Vzc2VkQ291bnQiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IkRlZmVjdGl2ZUNvdW50IiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJBY2NDb25zdW1lZENvdW50IiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJBY2NQcm9jZXNzZWRDb3VudCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iQWNjRGVmZWN0aXZlQ291bnQiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MUHJvZHVjdERhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MUHJvZHVjdERhdGFUeXBlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxQcm9kdWN0RGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxQcm9kdWN0RGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQcm9kdWN0RGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlBhY2tNTFByb2R1Y3REYXRhVHlwZSIgdHlwZT0idG5zOkxpc3RPZlBhY2tNTFByb2R1Y3REYXRhVHlwZSIgbmlsbGFibGU9InRydWUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IklEIiB0eXBlPSJ4czppbnQiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJOYW1lIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJVbml0IiB0eXBlPSJ1YTpFVUluZm9ybWF0aW9uIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVmFsdWUiIHR5cGU9InhzOmZsb2F0IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxQYXJhbWV0ZXJSZWFsRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQYXJhbWV0ZXJSZWFsRGF0YVR5cGUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTFBhcmFtZXRlclJlYWxEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mUGFja01MUGFyYW1ldGVyUmVhbERhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyUmVhbERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJJRCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTmFtZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVW5pdCIgdHlwZT0idWE6RVVJbmZvcm1hdGlvbiIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlZhbHVlIiB0eXBlPSJ4czpzdHJpbmciIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTFBhcmFtZXRlclN0cmluZ0RhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFBhcmFtZXRlclN0cmluZ0RhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQYXJhbWV0ZXJTdHJpbmdEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mUGFja01MUGFyYW1ldGVyU3RyaW5nRGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxQYXJhbWV0ZXJTdHJpbmdEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJJRCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTmFtZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVW5pdCIgdHlwZT0idWE6RVVJbmZvcm1hdGlvbiIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlZhbHVlIiB0eXBlPSJ4czpkb3VibGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQYXJhbWV0ZXJMUmVhbERhdGFUeXBlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxQYXJhbWV0ZXJMUmVhbERhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MUGFyYW1ldGVyTFJlYWxEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlBhY2tNTFBhcmFtZXRlckxSZWFsRGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxQYXJhbWV0ZXJMUmVhbERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iSUQiIHR5cGU9InhzOmludCIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9Ik5hbWUiIHR5cGU9InhzOnN0cmluZyIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlVuaXQiIHR5cGU9InVhOkVVSW5mb3JtYXRpb24iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJWYWx1ZSIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxQYXJhbWV0ZXJESW50RGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQYXJhbWV0ZXJESW50RGF0YVR5cGUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFBhcmFtZXRlckRJbnREYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTFBhcmFtZXRlckRJbnREYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTFBhcmFtZXRlckRJbnREYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MUmVjaXBlRGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJJRCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTmFtZSIgdHlwZT0ieHM6c3RyaW5nIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iVW5pdCIgdHlwZT0idWE6RVVJbmZvcm1hdGlvbiIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlByaW1hcnlRdHkiIHR5cGU9InhzOmZsb2F0IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUHJvY2Vzc1ZhcmlhYmxlcyIgdHlwZT0idG5zOlBhY2tNTFByb2Nlc3NWYXJpYWJsZXNEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IkluZ3JlZGllbnRzIiB0eXBlPSJ0bnM6UGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MUmVjaXBlRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxSZWNpcGVEYXRhVHlwZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MUmVjaXBlRGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxSZWNpcGVEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTFJlY2lwZURhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZQYWNrTUxSZWNpcGVEYXRhVHlwZSIgdHlwZT0idG5zOkxpc3RPZlBhY2tNTFJlY2lwZURhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MQ3VtdWxhdGl2ZVRpbWVzRGF0YVR5cGUiPgogICAgPHhzOnNlcXVlbmNlPgogICAgICA8eHM6ZWxlbWVudCBuYW1lPSJBY2NUaW1lU2luY2VSZXNldCIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTW9kZVN0YXRlVGltZXMiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxDdW11bGF0aXZlVGltZXNEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTEN1bXVsYXRpdmVUaW1lc0RhdGFUeXBlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJMaXN0T2ZQYWNrTUxDdW11bGF0aXZlVGltZXNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTEN1bXVsYXRpdmVUaW1lc0RhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MQ3VtdWxhdGl2ZVRpbWVzRGF0YVR5cGUiIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiIG5pbGxhYmxlPSJ0cnVlIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9Ikxpc3RPZlBhY2tNTEN1bXVsYXRpdmVUaW1lc0RhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MQ3VtdWxhdGl2ZVRpbWVzRGF0YVR5cGUiIG5pbGxhYmxlPSJ0cnVlIiAvPgogIDx4czpjb21wbGV4VHlwZSBuYW1lPSJQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iTW9kZSIgdHlwZT0ieHM6aW50IiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iU3RhdGUiIHR5cGU9InVhOkxpc3RPZkludDMyIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MTW9kZVN0YXRlVGltZXNEYXRhVHlwZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MTW9kZVN0YXRlVGltZXNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTE1vZGVTdGF0ZVRpbWVzRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZQYWNrTUxNb2RlU3RhdGVUaW1lc0RhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MTW9kZVN0YXRlVGltZXNEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTFByb2Nlc3NWYXJpYWJsZXNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhcmFtZXRlcl9SRUFMIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyUmVhbERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFyYW1ldGVyX1NUUklORyIgdHlwZT0idG5zOkxpc3RPZlBhY2tNTFBhcmFtZXRlclN0cmluZ0RhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFyYW1ldGVyX0xSRUFMIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyTFJlYWxEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhcmFtZXRlcl9ESU5UIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxQcm9jZXNzVmFyaWFibGVzRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxQcm9jZXNzVmFyaWFibGVzRGF0YVR5cGUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTFByb2Nlc3NWYXJpYWJsZXNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTFByb2Nlc3NWYXJpYWJsZXNEYXRhVHlwZSIgdHlwZT0idG5zOlBhY2tNTFByb2Nlc3NWYXJpYWJsZXNEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mUGFja01MUHJvY2Vzc1ZhcmlhYmxlc0RhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUHJvY2Vzc1ZhcmlhYmxlc0RhdGFUeXBlIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhcmFtZXRlcl9SRUFMIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyUmVhbERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFyYW1ldGVyX1NUUklORyIgdHlwZT0idG5zOkxpc3RPZlBhY2tNTFBhcmFtZXRlclN0cmluZ0RhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFyYW1ldGVyX0xSRUFMIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyTFJlYWxEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhcmFtZXRlcl9ESU5UIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MUGFyYW1ldGVyREludERhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0iMSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgLz4KICA8eHM6Y29tcGxleFR5cGUgbmFtZT0iTGlzdE9mUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSI+CiAgICA8eHM6c2VxdWVuY2U+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTEluZ3JlZGllbnRzRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIiBtaW5PY2N1cnM9IjAiIG1heE9jY3Vycz0idW5ib3VuZGVkIiBuaWxsYWJsZT0idHJ1ZSIgLz4KICAgIDwveHM6c2VxdWVuY2U+CiAgPC94czpjb21wbGV4VHlwZT4KICA8eHM6ZWxlbWVudCBuYW1lPSJMaXN0T2ZQYWNrTUxJbmdyZWRpZW50c0RhdGFUeXBlIiB0eXBlPSJ0bnM6TGlzdE9mUGFja01MSW5ncmVkaWVudHNEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9IlBhY2tNTEVxdWlwbWVudEludGVybG9ja0RhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iQmxvY2tlZCIgdHlwZT0ieHM6Ym9vbGVhbiIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9IjEiIC8+CiAgICAgIDx4czplbGVtZW50IG5hbWU9IlN0YXJ2ZWQiIHR5cGU9InhzOmJvb2xlYW4iIG1pbk9jY3Vycz0iMCIgbWF4T2NjdXJzPSIxIiAvPgogICAgPC94czpzZXF1ZW5jZT4KICA8L3hzOmNvbXBsZXhUeXBlPgogIDx4czplbGVtZW50IG5hbWU9IlBhY2tNTEVxdWlwbWVudEludGVybG9ja0RhdGFUeXBlIiB0eXBlPSJ0bnM6UGFja01MRXF1aXBtZW50SW50ZXJsb2NrRGF0YVR5cGUiIC8+CiAgPHhzOmNvbXBsZXhUeXBlIG5hbWU9Ikxpc3RPZlBhY2tNTEVxdWlwbWVudEludGVybG9ja0RhdGFUeXBlIj4KICAgIDx4czpzZXF1ZW5jZT4KICAgICAgPHhzOmVsZW1lbnQgbmFtZT0iUGFja01MRXF1aXBtZW50SW50ZXJsb2NrRGF0YVR5cGUiIHR5cGU9InRuczpQYWNrTUxFcXVpcG1lbnRJbnRlcmxvY2tEYXRhVHlwZSIgbWluT2NjdXJzPSIwIiBtYXhPY2N1cnM9InVuYm91bmRlZCIgbmlsbGFibGU9InRydWUiIC8+CiAgICA8L3hzOnNlcXVlbmNlPgogIDwveHM6Y29tcGxleFR5cGU+CiAgPHhzOmVsZW1lbnQgbmFtZT0iTGlzdE9mUGFja01MRXF1aXBtZW50SW50ZXJsb2NrRGF0YVR5cGUiIHR5cGU9InRuczpMaXN0T2ZQYWNrTUxFcXVpcG1lbnRJbnRlcmxvY2tEYXRhVHlwZSIgbmlsbGFibGU9InRydWUiIC8+CjwveHM6c2NoZW1hPg==</uax:ByteString>
     </Value>
   </UAVariable>
-  <UAVariable NodeId="ns=1;i=183" BrowseName="1:PackMLAlarmDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
-    <DisplayName>PackMLAlarmDataType</DisplayName>
+  <UAVariable NodeId="ns=1;i=183" BrowseName="1:PackMLEventDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLEventDataType</DisplayName>
     <References>
       <Reference ReferenceType="i=40">i=69</Reference>
       <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
     </References>
     <Value>
-      <uax:String>//xs:element[@name='PackMLAlarmDataType']</uax:String>
+      <uax:String>//xs:element[@name='PackMLEventDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=181" BrowseName="1:PackMLCountDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
@@ -1437,6 +1532,96 @@
     </References>
     <Value>
       <uax:String>http://opcfoundation.org/UA/PackML/Types.xsd</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=474" BrowseName="1:PackMLModeStateTimesDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLModeStateTimesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLModeStateTimesDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=476" BrowseName="1:PackMLEquipmentInterlockDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLEquipmentInterlockDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLEquipmentInterlockDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=475" BrowseName="1:PackMLProcessVariablesDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLProcessVariablesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLProcessVariablesDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=468" BrowseName="1:PackMLParameterRealDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLParameterRealDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLParameterRealDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=469" BrowseName="1:PackMLParameterStringDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLParameterStringDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLParameterStringDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=470" BrowseName="1:PackMLParameterLRealDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLParameterLRealDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLParameterLRealDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=471" BrowseName="1:PackMLParameterDIntDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLParameterDIntDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLParameterDIntDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=472" BrowseName="1:PackMLRecipeDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLRecipeDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLRecipeDataType']</uax:String>
+    </Value>
+  </UAVariable>
+  <UAVariable NodeId="ns=1;i=473" BrowseName="1:PackMLCumulativeTimesDataType" ParentNodeId="ns=1;i=197" DataType="i=12">
+    <DisplayName>PackMLCumulativeTimesDataType</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=69</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=197</Reference>
+    </References>
+    <Value>
+      <uax:String>//xs:element[@name='PackMLCumulativeTimesDataType']</uax:String>
     </Value>
   </UAVariable>
   <UAMethod NodeId="ns=1;i=361" BrowseName="1:Reset">
@@ -1790,7 +1975,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:DateTime>2026-10-15T16:27:17.8227713Z</uax:DateTime>
+      <uax:DateTime>2026-12-04T15:08:14.0668054Z</uax:DateTime>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=356" BrowseName="NamespaceUri" ParentNodeId="ns=1;i=117" DataType="i=12">
@@ -1810,7 +1995,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:String>2.0.10</uax:String>
+      <uax:String>2.0.11</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=358" BrowseName="StaticNodeIdTypes" ParentNodeId="ns=1;i=117" DataType="i=256" ValueRank="1" ArrayDimensions="0">
@@ -1834,14 +2019,14 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
   </UAVariable>
-  <UAVariable NodeId="ns=1;s=NamespaceMetadata.ModelVersion" BrowseName="ModelVersion" ParentNodeId="ns=1;i=117" DataType="i=12">
+  <UAVariable NodeId="ns=1;s=NamespaceMetadata.ModelVersion" BrowseName="ModelVersion" ParentNodeId="ns=1;i=117" DataType="i=24263">
     <DisplayName>ModelVersion</DisplayName>
     <References>
       <Reference ReferenceType="i=40">i=68</Reference>
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:String>2.0.10-alpha</uax:String>
+      <uax:String>2.0.11-alpha</uax:String>
     </Value>
   </UAVariable>
   <UAObject NodeId="ns=1;i=27" BrowseName="1:Resetting">
