@@ -1004,7 +1004,7 @@ The *PackMLDescriptorDataType* provides the PackML Parameter structure. The *Pac
 | Value	| Float	| This is the numeric value of the parameter |
 
 
-#### PackMLIngredientsDataType {#sec-packmlingredientsdatatype}
+<!-- #### PackMLIngredientsDataType {#sec-packmlingredientsdatatype}
 
 The *PackMLIngredientsDataType* provides the PackML Parameter structure. The *PackMLIngredientsDataType* is formally defined in [](#tbl-packmlingredientsdatatype-structure).
 
@@ -1015,7 +1015,7 @@ The *PackMLIngredientsDataType* provides the PackML Parameter structure. The *Pa
 | --- | --- | --- |
 | PackMLIngredientsDataType	| Structure	 | |
 | IngredientID	| Int32	| A unique number assigned to the ingredient. |
-| Parameter	| PackMLDescriptorDataType[]	| The array of Parameter that correspond to the ingredient  |
+| Parameter	| PackMLDescriptorDataType[]	| The array of Parameter that correspond to the ingredient  | -->
 
 
 
@@ -1102,7 +1102,7 @@ The *PackMLProductDataType* provides the PackML product information. The *PackML
 | Unit	| EUInformation	| OPC UA engineering unit information |
 | PrimaryQty	| Float	| Primary quantity value of the recipe |
 | ProcessVariables	| PackMLProcessVariablesDataType	| Recipe process variables |
-| Ingredients	| PackMLIngredients	| Recipe ingredients |
+| Ingredients	| PackMLIngredientsDataType	| Recipe ingredients |
 
 #### PackMLCumulativeTimesDataType {#sec-packmlcumulativetimesdatatype}
 
