@@ -5,7 +5,6 @@ PackMLStatusObjectType,4,ObjectType
 PackMLAdminObjectType,5,ObjectType
 PackMLBaseObjectType,6,ObjectType
 ProductionMaintenanceModeEnum,11,DataType
-PackMLCountDataType,14,DataType
 PackMLEventDataType,15,DataType
 PackMLDescriptorDataType,16,DataType
 PackMLProductDataType,18,DataType
@@ -54,8 +53,6 @@ MachineState,64,Object
 AbortedToCleared,65,Object
 AbortingToAborted,66,Object
 ClearedToAborting,67,Object
-PackMLCountDataType_Encoding_DefaultBinary,69,Object
-PackMLCountDataType_Encoding_DefaultXml,70,Object
 PackMLBaseStateMachineType_Cleared,71,Object
 PackMLObjects,72,Object
 Admin,73,Object
@@ -130,8 +127,6 @@ ClearedToAborting_TransitionNumber,176,Variable
 ExecuteState_AvailableStates,177,Variable
 PackMLBaseStateMachineType_Cleared_StateNumber,178,Variable
 StartingToHolding_TransitionNumber,179,Variable
-TypeDictionary_BinarySchema_PackMLCountDataType,180,Variable
-TypeDictionary_XmlSchema_PackMLCountDataType,181,Variable
 TypeDictionary_BinarySchema_PackMLEventDataType,182,Variable
 TypeDictionary_XmlSchema_PackMLEventDataType,183,Variable
 TypeDictionary_BinarySchema_PackMLDescriptorDataType,184,Variable
