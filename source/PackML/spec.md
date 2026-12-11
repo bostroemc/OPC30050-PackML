@@ -841,27 +841,25 @@ The *PackMLExecuteStateMachineType* is defined in [](#tbl-packmlexecutestatemach
 | 0:HasComponent | Method | 4:Start | Defined in [](#sec-start-method). | < | O |
 | 0:HasComponent | Object | 4:Starting |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:StartingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:StartingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Suspend | Defined in [](#sec-suspend-method). | < | O |
 | 0:HasComponent | Object | 4:Suspended |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:SuspendedToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:SuspendedToUnsuspending |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:Suspending |  | 0:StateType |  |
-| 0:HasComponent | Object | 4:SuspendingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:SuspendingToSuspended |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Complete | Defined in [](#sec-complete-method). | < | O |
 | 0:HasComponent | Method | 4:Unhold | Defined in [](#sec-unhold-method). | < | O |
 | 0:HasComponent | Object | 4:Unholding |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:UnholdingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:UnholdingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Unsuspend | Defined in [](#sec-unsuspend-method). | < | O |
 | 0:HasComponent | Object | 4:Unsuspending |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:UnsuspendingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:UnsuspendingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Variable | 0:AvailableTransitions | 0:NodeId[] | 0:BaseDataVariableType | M |
 | 0:HasComponent | Variable | 0:AvailableStates | 0:NodeId[] | 0:BaseDataVariableType | M |
+| 0:HasComponent | Object | 4:SuspendedToCompleting |  | 0:TransitionType |  |
+| 0:HasComponent | Object | 4:HeldToCompleting |  | 0:TransitionType |  |
 				
-This *FiniteStateMachine* supports multiple *Active* states. It also supports 19 *Transitions* and a *Method* for transition between states.
+This *FiniteStateMachine* supports multiple *Active* states. It also supports 17 *Transitions* and 7 *Methods* for transition between states.
             
 *Resetting*: In response to a *Reset* command, the unit/machine will transition to *Resetting* from either *Stopped* or *Completed*. In this state the unit/machine attempts to clear any standing errors or stop causes. If successful, the unit/machine transitions to *Idle*. No hazardous motion should happen in this state. The value of this *StateType* is 15
 
@@ -881,13 +879,13 @@ This *FiniteStateMachine* supports multiple *Active* states. It also supports 19
 
 *Unholding*: After all internal process conditions that caused the unit/machine to hold have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unhold the machine have been completed, the unit/machine will transition automatically to *Execute* state. The value of this *StateType* is 12.
 
-*Execute*: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in *Execute* state. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this *StateType* is 6.
+*Execute*: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in *Execute* state until a state command is received. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this *StateType* is 6.
 
-*Completing*: Once the process associated with the current mode has reached a defined threshold (e.g. the required number of products for the current job have been produced), the unit/machine transitions from *Execute* to *Completing*. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to *Completed* state. The value of this *StateType* is 16.
+*Completing*: In response to a *Complete* command from states *Execute*, *Held* or *Suspended*, the unit/machine transitions to *Completing*. The *Complete* command may be generated internally, e.g. when the required number of products for the current job has been produced, or externally. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to the *Completed* state. The value of this StateType is 16.
 
 *Completed*: *Completed* indicates the process associated with the active mode has come to its defined end. The unit/machine will wait in this state until a *Reset* command is issued (in which case it will transition to *Resetting*), or until the unit/machine is *Stopped* or *Aborted*. The value of this *StateType* is 17.
 
-The *Transitions* are described in [](#tbl-packmlexecutestatemachinetype-additional-references). This *FiniteStateMachine* also supports six *Method*s, for transitioning between states. This *StateMachine* includes transition to Holding from Unholding, *Starting*, *Unsuspending*, *Suspended*, *Suspending*, all of which are extension to the [ISA-TR88.00.02-2022](#ref-tr88) specification.
+The *Transitions* are described in [](#tbl-packmlexecutestatemachinetype-additional-references). This *FiniteStateMachine* also supports seven *Methods*, for transitioning between states. 
 
 *Table - PackMLExecuteStateMachineType Additional References* {#tbl-packmlexecutestatemachinetype-additional-references}
 | Source Path	| Reference Type	| Is Forward	| Target Path |
@@ -912,19 +910,7 @@ The *Transitions* are described in [](#tbl-packmlexecutestatemachinetype-additio
 | ExecuteToHolding	| FromState	| True	| Execute |
 	|| ToState	| True	| Holding |
 	|| HasCause	| True	| Hold |
-| StartingToHolding	| FromState	| True	| Starting |
-	|| ToState	| True	| Holding |
-	|| HasCause	| True	| Hold |
-| SuspendingToHolding	| FromState	| True	| Suspending |
-	|| ToState	| True	| Holding |
-	|| HasCause	| True	| Hold |
 | SuspendedToHolding	| FromState	| True	| Suspended |
-	|| ToState	| True	| Holding |
-	|| HasCause	| True	| Hold |
-| UnsuspendingToHolding	| FromState	| True	| Unsuspending |
-	|| ToState	| True	| Holding |
-	|| HasCause	| True	| Hold |
-| UnholdingToHolding	| FromState	| True	| Unholding |
 	|| ToState	| True	| Holding |
 	|| HasCause	| True	| Hold |
 | HoldingToHeld	| FromState	| True	| Holding |
@@ -942,7 +928,12 @@ The *Transitions* are described in [](#tbl-packmlexecutestatemachinetype-additio
 | CompletedToResetting	| FromState	| True	| Completed |
 	|| ToState	| True	| Resetting |
 	|| HasCause	| True	| Reset |
-			
+| SuspendedToCompleting	| FromState	| True	| Suspended |
+	|| ToState	| True	| Completing |
+	|| HasCause	| True	| Complete |		
+| HeldToCompleting	| FromState	| True	| Held |
+	|| ToState	| True	| Completing |
+	|| HasCause	| True	| Complete |		
 
 
 ### Variables and VariableTypes {#sec-variables-and-variabletypes}
@@ -1515,7 +1506,7 @@ Method result codes are defined in [](#tbl-packmlexecutestatemachinetype-reset-m
 
 #### Complete Method {#sec-complete-method type=PackMLExecuteStateMachineType method=Complete}
 
-This *Method* is used as part of the *PackMLExecuteStateMachineType*. It allows an OPC UA *Client* to change the state of this state machine to the *Completed* state.
+This *Method* is used as part of the *PackMLExecuteStateMachineType*. It allows an OPC UA *Client* to change the state of this state machine to the *Completing* state.
 
 **Signature**
 ```
