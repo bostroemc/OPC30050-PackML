@@ -841,25 +841,23 @@ The *PackMLExecuteStateMachineType* is defined in [](#tbl-packmlexecutestatemach
 | 0:HasComponent | Method | 4:Start | Defined in [](#sec-start-method). | < | O |
 | 0:HasComponent | Object | 4:Starting |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:StartingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:StartingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Suspend | Defined in [](#sec-suspend-method). | < | O |
 | 0:HasComponent | Object | 4:Suspended |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:SuspendedToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:SuspendedToUnsuspending |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:Suspending |  | 0:StateType |  |
-| 0:HasComponent | Object | 4:SuspendingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Object | 4:SuspendingToSuspended |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Complete | Defined in [](#sec-complete-method). | < | O |
 | 0:HasComponent | Method | 4:Unhold | Defined in [](#sec-unhold-method). | < | O |
 | 0:HasComponent | Object | 4:Unholding |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:UnholdingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:UnholdingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Method | 4:Unsuspend | Defined in [](#sec-unsuspend-method). | < | O |
 | 0:HasComponent | Object | 4:Unsuspending |  | 0:StateType |  |
 | 0:HasComponent | Object | 4:UnsuspendingToExecute |  | 0:TransitionType |  |
-| 0:HasComponent | Object | 4:UnsuspendingToHolding |  | 0:TransitionType |  |
 | 0:HasComponent | Variable | 0:AvailableTransitions | 0:NodeId[] | 0:BaseDataVariableType | M |
 | 0:HasComponent | Variable | 0:AvailableStates | 0:NodeId[] | 0:BaseDataVariableType | M |
+| 0:HasComponent | Object | 4:SuspendedToCompleting |  | 0:TransitionType |  |
+| 0:HasComponent | Object | 4:HeldToCompleting |  | 0:TransitionType |  |
 				
 This *FiniteStateMachine* supports multiple *Active* states. It also supports 19 *Transitions* and a *Method* for transition between states.
             
