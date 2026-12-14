@@ -518,7 +518,7 @@ source: figures/fig_12_packmlstatusobjecttype-overview.png
 
 In OPC UA defined *StateMachines*, a mandatory *Variable* *CurrentState* provides the current state of the *StateMachine*, which is the current state of the PackML device. *CurrentState* is defined in [OPC 10000-5](#ref-uapart5).
             
-    *UnitModeRequested* - if TRUE, indicates that a unit mode change was requested. See the definition of *SetUnitMode* in section [](#sec-setunitmode-method).
+    *UnitModeRequested* - if TRUE, indicates that a unit mode change was requested. See method *SetUnitMode* in section [](#sec-setunitmode-method).
             
     *UnitSupportedModes* - provides the *NodeId* of the enumeration *DataType* that describes the available modes for this PackML instance. A *Server* might have more than one of these instances; each instance might expose a different set of available modes and thus have a different enumeration. 
           
