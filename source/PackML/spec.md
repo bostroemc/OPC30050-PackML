@@ -879,7 +879,7 @@ This *FiniteStateMachine* supports multiple *Active* states. It also supports 17
 
 *Unholding*: After all internal process conditions that caused the unit/machine to hold have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unhold the machine have been completed, the unit/machine will transition automatically to *Execute* state. The value of this *StateType* is 12.
 
-*Execute*: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in *Execute* state until a state command is received. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this *StateType* is 6.
+*Execute*: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in *Execute* state until a state change command is received. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this *StateType* is 6.
 
 *Completing*: In response to a *Complete* command from states *Execute*, *Held* or *Suspended*, the unit/machine transitions to *Completing*. The *Complete* command may be generated internally, e.g. when the required number of products for the current job has been produced, or externally. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to the *Completed* state. The value of this StateType is 16.
 
