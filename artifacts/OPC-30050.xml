@@ -2158,14 +2158,6 @@
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
-                  <td>Object</td>
-                  <td>4:StartingToHolding</td>
-                  <td></td>
-                  <td>0:TransitionType</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Suspend</td>
                   <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-13">6.7.13</xref>.</td>
@@ -2201,14 +2193,6 @@
                   <td>4:Suspending</td>
                   <td></td>
                   <td>0:StateType</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>0:HasComponent</td>
-                  <td>Object</td>
-                  <td>4:SuspendingToHolding</td>
-                  <td></td>
-                  <td>0:TransitionType</td>
                   <td></td>
                 </tr>
                 <tr>
@@ -2251,14 +2235,6 @@
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
-                  <td>Object</td>
-                  <td>4:UnholdingToHolding</td>
-                  <td></td>
-                  <td>0:TransitionType</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>0:HasComponent</td>
                   <td>Method</td>
                   <td>4:Unsuspend</td>
                   <td colspan="2">Defined in <xref ref-type="sec" rid="sec_6-7-14">6.7.14</xref>.</td>
@@ -2282,14 +2258,6 @@
                 </tr>
                 <tr>
                   <td>0:HasComponent</td>
-                  <td>Object</td>
-                  <td>4:UnsuspendingToHolding</td>
-                  <td></td>
-                  <td>0:TransitionType</td>
-                  <td></td>
-                </tr>
-                <tr>
-                  <td>0:HasComponent</td>
                   <td>Variable</td>
                   <td>0:AvailableTransitions</td>
                   <td>0:NodeId[]</td>
@@ -2304,10 +2272,26 @@
                   <td>0:BaseDataVariableType</td>
                   <td>M</td>
                 </tr>
+                <tr>
+                  <td>0:HasComponent</td>
+                  <td>Object</td>
+                  <td>4:SuspendedToCompleting</td>
+                  <td></td>
+                  <td>0:TransitionType</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>0:HasComponent</td>
+                  <td>Object</td>
+                  <td>4:HeldToCompleting</td>
+                  <td></td>
+                  <td>0:TransitionType</td>
+                  <td></td>
+                </tr>
               </tbody>
             </table>
           </table-wrap>
-          <p>This <italic>FiniteStateMachine</italic> supports multiple <italic>Active</italic> states. It also supports 19 <italic>Transitions</italic> and a <italic>Method</italic> for transition between states.</p>
+          <p>This <italic>FiniteStateMachine</italic> supports multiple <italic>Active</italic> states. It also supports 17 <italic>Transitions</italic> and 7 <italic>Methods</italic> for transition between states.</p>
           <p><italic>Resetting</italic>: In response to a <italic>Reset</italic> command, the unit/machine will transition to <italic>Resetting</italic> from either <italic>Stopped</italic> or <italic>Completed</italic>. In this state the unit/machine attempts to clear any standing errors or stop causes. If successful, the unit/machine transitions to <italic>Idle</italic>. No hazardous motion should happen in this state. The value of this <italic>StateType</italic> is 15</p>
           <p><italic>Idle</italic>: The unit/machine is in an error-free state, waiting to start. The unit/machine transitions automatically to <italic>Idle</italic> after all steps necessary for <italic>Resetting</italic> have been completed. All conditions achieved during <italic>Resetting</italic> are maintained. A <italic>Start</italic> command will transition the unit/machine from <italic>Idle</italic> to <italic>Starting. *The value of this *StateType</italic> is 4.</p>
           <p><italic>Starting</italic>: The unit/machine completes all steps necessary to begin execution of the active machine mode. A <italic>Start</italic> command will cause the unit/machine to transition from Idle to <italic>Starting</italic>. The unit/machine will transition automatically from <italic>Starting</italic> to <italic>Execute</italic> once all required steps have been completed. The value of this <italic>StateType</italic> is 3.</p>
@@ -2317,10 +2301,10 @@
           <p><italic>Holding</italic>: The unit/machine will transition from <italic>Execute</italic> to <italic>Holding</italic> if conditions internal to the unit/machine require a pause in production. Such conditions would include low levels on materials required for production or other minor issues requiring operator service, for example. The decision to hold may be made automatically by the unit/machine itself or by an operator. After all steps required to hold the machine have been completed, the unit/machine will transition automatically to <italic>Held</italic> state. The value of this <italic>StateType</italic> is 10.</p>
           <p><italic>Held</italic>: The unit/machine is paused, waiting for internal process conditions to clear. In this state, the unit/machine shall not produce product, though it may, if required, dry-cycle. A transition to <italic>Unholding</italic> will occur once internal machine conditions have cleared or if the <italic>Unhold</italic> command is initiated by an operator. The value of this <italic>StateType</italic> is 11.</p>
           <p><italic>Unholding</italic>: After all internal process conditions that caused the unit/machine to hold have cleared, the unit/machine completes all steps required to resume execution of the active machine mode. Once all required actions to unhold the machine have been completed, the unit/machine will transition automatically to <italic>Execute</italic> state. The value of this <italic>StateType</italic> is 12.</p>
-          <p><italic>Execute</italic>: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in <italic>Execute</italic> state. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this <italic>StateType</italic> is 6.</p>
-          <p><italic>Completing</italic>: Once the process associated with the current mode has reached a defined threshold (e.g. the required number of products for the current job have been produced), the unit/machine transitions from <italic>Execute</italic> to <italic>Completing</italic>. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to <italic>Completed</italic> state. The value of this <italic>StateType</italic> is 16.</p>
+          <p><italic>Execute</italic>: If the unit/machine is actively carrying out the behaviour or activity defined by the selected mode, then the machine is in <italic>Execute</italic> state until a state change command is received. If the unit/machine is in production mode, for example, this means that the machine is producing product. The value of this <italic>StateType</italic> is 6.</p>
+          <p><italic>Completing</italic>: In response to a <italic>Complete</italic> command from states <italic>Execute</italic>, <italic>Held</italic> or <italic>Suspended</italic>, the unit/machine transitions to <italic>Completing</italic>. The <italic>Complete</italic> command may be generated internally, e.g. when the required number of products for the current job has been produced, or externally. In this state all steps necessary to shut down the current process are carried out. The machine then transitions automatically to the <italic>Completed</italic> state. The value of this StateType is 16.</p>
           <p><italic>Completed</italic>: <italic>Completed</italic> indicates the process associated with the active mode has come to its defined end. The unit/machine will wait in this state until a <italic>Reset</italic> command is issued (in which case it will transition to <italic>Resetting</italic>), or until the unit/machine is <italic>Stopped</italic> or <italic>Aborted</italic>. The value of this <italic>StateType</italic> is 17.</p>
-          <p>The <italic>Transitions</italic> are described in <xref ref-type="table" rid="tbl_11">Table 11</xref>. This <italic>FiniteStateMachine</italic> also supports six <italic>Method</italic>s, for transitioning between states. This <italic>StateMachine</italic> includes transition to Holding from Unholding, <italic>Starting</italic>, <italic>Unsuspending</italic>, <italic>Suspended</italic>, <italic>Suspending</italic>, all of which are extension to the <xref ref-type="bibr" rid="ref-tr88">ISA-TR88.00.02-2022</xref> specification.</p>
+          <p>The <italic>Transitions</italic> are described in <xref ref-type="table" rid="tbl_11">Table 11</xref>. This <italic>FiniteStateMachine</italic> also supports seven <italic>Methods</italic>, for transitioning between states.</p>
           <table-wrap id="tbl_11">
             <label>Table 11</label>
             <caption>
@@ -2457,82 +2441,10 @@
                   <td>Hold</td>
                 </tr>
                 <tr>
-                  <td>StartingToHolding</td>
-                  <td>FromState</td>
-                  <td>True</td>
-                  <td>Starting</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>ToState</td>
-                  <td>True</td>
-                  <td>Holding</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>HasCause</td>
-                  <td>True</td>
-                  <td>Hold</td>
-                </tr>
-                <tr>
-                  <td>SuspendingToHolding</td>
-                  <td>FromState</td>
-                  <td>True</td>
-                  <td>Suspending</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>ToState</td>
-                  <td>True</td>
-                  <td>Holding</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>HasCause</td>
-                  <td>True</td>
-                  <td>Hold</td>
-                </tr>
-                <tr>
                   <td>SuspendedToHolding</td>
                   <td>FromState</td>
                   <td>True</td>
                   <td>Suspended</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>ToState</td>
-                  <td>True</td>
-                  <td>Holding</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>HasCause</td>
-                  <td>True</td>
-                  <td>Hold</td>
-                </tr>
-                <tr>
-                  <td>UnsuspendingToHolding</td>
-                  <td>FromState</td>
-                  <td>True</td>
-                  <td>Unsuspending</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>ToState</td>
-                  <td>True</td>
-                  <td>Holding</td>
-                </tr>
-                <tr>
-                  <td></td>
-                  <td>HasCause</td>
-                  <td>True</td>
-                  <td>Hold</td>
-                </tr>
-                <tr>
-                  <td>UnholdingToHolding</td>
-                  <td>FromState</td>
-                  <td>True</td>
-                  <td>Unholding</td>
                 </tr>
                 <tr>
                   <td></td>
@@ -2635,6 +2547,42 @@
                   <td>HasCause</td>
                   <td>True</td>
                   <td>Reset</td>
+                </tr>
+                <tr>
+                  <td>SuspendedToCompleting</td>
+                  <td>FromState</td>
+                  <td>True</td>
+                  <td>Suspended</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>ToState</td>
+                  <td>True</td>
+                  <td>Completing</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>HasCause</td>
+                  <td>True</td>
+                  <td>Complete</td>
+                </tr>
+                <tr>
+                  <td>HeldToCompleting</td>
+                  <td>FromState</td>
+                  <td>True</td>
+                  <td>Held</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>ToState</td>
+                  <td>True</td>
+                  <td>Completing</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td>HasCause</td>
+                  <td>True</td>
+                  <td>Complete</td>
                 </tr>
               </tbody>
             </table>
@@ -4253,7 +4201,7 @@
         <sec id="sec_6-7-10">
           <label>6.7.10</label>
           <title>Complete Method</title>
-          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Completed</italic> state.</p>
+          <p>This <italic>Method</italic> is used as part of the <italic>PackMLExecuteStateMachineType</italic>. It allows an OPC UA <italic>Client</italic> to change the state of this state machine to the <italic>Completing</italic> state.</p>
           <p><bold>Signature</bold></p>
           <code preserve-space="preserve">Complete ();</code>
           <p>Method result codes are defined in <xref ref-type="table" rid="tbl_49">Table 49</xref>.</p>
@@ -5994,12 +5942,12 @@
               <tr>
                 <td>NamespaceVersion</td>
                 <td>String</td>
-                <td>2.0.12</td>
+                <td>2.0.13</td>
               </tr>
               <tr>
                 <td>NamespacePublicationDate</td>
                 <td>DateTime</td>
-                <td>2026-12-04</td>
+                <td>2026-12-11</td>
               </tr>
               <tr>
                 <td>IsNamespaceSubset</td>
