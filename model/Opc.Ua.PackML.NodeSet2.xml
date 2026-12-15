@@ -6,7 +6,7 @@
     <Uri>http://opcfoundation.org/UA/PackML/</Uri>
   </NamespaceUris>
   <Models>
-    <Model ModelUri="http://opcfoundation.org/UA/PackML/" XmlSchemaUri="http://opcfoundation.org/UA/PackML/Types.xsd" Version="2.0.12" PublicationDate="2026-12-04T16:53:12.1849067Z" ModelVersion="2.0.12-alpha">
+    <Model ModelUri="http://opcfoundation.org/UA/PackML/" XmlSchemaUri="http://opcfoundation.org/UA/PackML/Types.xsd" Version="2.0.13" PublicationDate="2026-12-11T18:51:07.5654208Z" ModelVersion="2.0.13-alpha">
       <RequiredModel ModelUri="http://opcfoundation.org/UA/" Version="1.05.07" PublicationDate="2026-07-30T00:00:00Z" />
     </Model>
   </Models>
@@ -1155,27 +1155,63 @@
       <Reference ReferenceType="i=47">ns=1;i=369</Reference>
       <Reference ReferenceType="i=47">ns=1;i=29</Reference>
       <Reference ReferenceType="i=47">ns=1;i=41</Reference>
-      <Reference ReferenceType="i=47">ns=1;i=99</Reference>
       <Reference ReferenceType="i=47">ns=1;i=367</Reference>
       <Reference ReferenceType="i=47">ns=1;i=31</Reference>
       <Reference ReferenceType="i=47">ns=1;i=101</Reference>
       <Reference ReferenceType="i=47">ns=1;i=52</Reference>
       <Reference ReferenceType="i=47">ns=1;i=30</Reference>
-      <Reference ReferenceType="i=47">ns=1;i=102</Reference>
       <Reference ReferenceType="i=47">ns=1;i=43</Reference>
       <Reference ReferenceType="i=47">ns=1;i=365</Reference>
       <Reference ReferenceType="i=47">ns=1;i=368</Reference>
       <Reference ReferenceType="i=47">ns=1;i=35</Reference>
       <Reference ReferenceType="i=47">ns=1;i=48</Reference>
-      <Reference ReferenceType="i=47">ns=1;i=103</Reference>
       <Reference ReferenceType="i=47">ns=1;i=372</Reference>
       <Reference ReferenceType="i=47">ns=1;i=32</Reference>
       <Reference ReferenceType="i=47">ns=1;i=44</Reference>
-      <Reference ReferenceType="i=47">ns=1;i=100</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=477</Reference>
+      <Reference ReferenceType="i=47">ns=1;i=479</Reference>
       <Reference ReferenceType="i=47">ns=1;i=125</Reference>
       <Reference ReferenceType="i=47">ns=1;i=126</Reference>
     </References>
   </UAObjectType>
+  <UAObject NodeId="ns=1;i=477" BrowseName="1:SuspendedToCompleting" ParentNodeId="ns=1;i=1">
+    <DisplayName>SuspendedToCompleting</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=2310</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=1</Reference>
+      <Reference ReferenceType="i=52">ns=1;i=37</Reference>
+      <Reference ReferenceType="i=51">ns=1;i=31</Reference>
+      <Reference ReferenceType="i=53">ns=1;i=365</Reference>
+      <Reference ReferenceType="i=46">ns=1;i=478</Reference>
+    </References>
+  </UAObject>
+  <UAVariable NodeId="ns=1;i=478" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=477" DataType="i=7">
+    <DisplayName>TransitionNumber</DisplayName>
+    <References>
+      <Reference ReferenceType="i=37">i=78</Reference>
+      <Reference ReferenceType="i=40">i=68</Reference>
+      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=477</Reference>
+    </References>
+  </UAVariable>
+  <UAObject NodeId="ns=1;i=479" BrowseName="1:HeldToCompleting" ParentNodeId="ns=1;i=1">
+    <DisplayName>HeldToCompleting</DisplayName>
+    <References>
+      <Reference ReferenceType="i=40">i=2310</Reference>
+      <Reference ReferenceType="i=47" IsForward="false">ns=1;i=1</Reference>
+      <Reference ReferenceType="i=52">ns=1;i=37</Reference>
+      <Reference ReferenceType="i=51">ns=1;i=34</Reference>
+      <Reference ReferenceType="i=53">ns=1;i=365</Reference>
+      <Reference ReferenceType="i=46">ns=1;i=480</Reference>
+    </References>
+  </UAObject>
+  <UAVariable NodeId="ns=1;i=480" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=479" DataType="i=7">
+    <DisplayName>TransitionNumber</DisplayName>
+    <References>
+      <Reference ReferenceType="i=37">i=78</Reference>
+      <Reference ReferenceType="i=40">i=68</Reference>
+      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=479</Reference>
+    </References>
+  </UAVariable>
   <UAVariable NodeId="ns=1;i=125" BrowseName="AvailableStates" ParentNodeId="ns=1;i=1" DataType="i=17" ValueRank="1" ArrayDimensions="0">
     <DisplayName>AvailableStates</DisplayName>
     <References>
@@ -1911,7 +1947,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:DateTime>2026-12-04T16:53:12.1849067Z</uax:DateTime>
+      <uax:DateTime>2026-12-11T18:51:07.5654208Z</uax:DateTime>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=356" BrowseName="NamespaceUri" ParentNodeId="ns=1;i=117" DataType="i=12">
@@ -1931,7 +1967,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:String>2.0.12</uax:String>
+      <uax:String>2.0.13</uax:String>
     </Value>
   </UAVariable>
   <UAVariable NodeId="ns=1;i=358" BrowseName="StaticNodeIdTypes" ParentNodeId="ns=1;i=117" DataType="i=256" ValueRank="1" ArrayDimensions="0">
@@ -1962,7 +1998,7 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=117</Reference>
     </References>
     <Value>
-      <uax:String>2.0.12-alpha</uax:String>
+      <uax:String>2.0.13-alpha</uax:String>
     </Value>
   </UAVariable>
   <UAObject NodeId="ns=1;i=27" BrowseName="1:Resetting">
@@ -2978,42 +3014,6 @@
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=266</Reference>
     </References>
   </UAVariable>
-  <UAObject NodeId="ns=1;i=99" BrowseName="1:StartingToHolding">
-    <DisplayName>StartingToHolding</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=2310</Reference>
-      <Reference ReferenceType="i=53">ns=1;i=366</Reference>
-      <Reference ReferenceType="i=52">ns=1;i=33</Reference>
-      <Reference ReferenceType="i=51">ns=1;i=29</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=179</Reference>
-    </References>
-  </UAObject>
-  <UAVariable NodeId="ns=1;i=179" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=99" DataType="i=7">
-    <DisplayName>TransitionNumber</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=99</Reference>
-    </References>
-  </UAVariable>
-  <UAObject NodeId="ns=1;i=100" BrowseName="1:UnsuspendingToHolding">
-    <DisplayName>UnsuspendingToHolding</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=2310</Reference>
-      <Reference ReferenceType="i=53">ns=1;i=366</Reference>
-      <Reference ReferenceType="i=52">ns=1;i=33</Reference>
-      <Reference ReferenceType="i=51">ns=1;i=32</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=208</Reference>
-    </References>
-  </UAObject>
-  <UAVariable NodeId="ns=1;i=208" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=100" DataType="i=7">
-    <DisplayName>TransitionNumber</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=100</Reference>
-    </References>
-  </UAVariable>
   <UAObject NodeId="ns=1;i=101" BrowseName="1:SuspendedToHolding">
     <DisplayName>SuspendedToHolding</DisplayName>
     <References>
@@ -3030,42 +3030,6 @@
       <Reference ReferenceType="i=37">i=78</Reference>
       <Reference ReferenceType="i=40">i=68</Reference>
       <Reference ReferenceType="i=46" IsForward="false">ns=1;i=101</Reference>
-    </References>
-  </UAVariable>
-  <UAObject NodeId="ns=1;i=102" BrowseName="1:SuspendingToHolding">
-    <DisplayName>SuspendingToHolding</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=2310</Reference>
-      <Reference ReferenceType="i=53">ns=1;i=366</Reference>
-      <Reference ReferenceType="i=52">ns=1;i=33</Reference>
-      <Reference ReferenceType="i=51">ns=1;i=30</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=216</Reference>
-    </References>
-  </UAObject>
-  <UAVariable NodeId="ns=1;i=216" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=102" DataType="i=7">
-    <DisplayName>TransitionNumber</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=102</Reference>
-    </References>
-  </UAVariable>
-  <UAObject NodeId="ns=1;i=103" BrowseName="1:UnholdingToHolding">
-    <DisplayName>UnholdingToHolding</DisplayName>
-    <References>
-      <Reference ReferenceType="i=40">i=2310</Reference>
-      <Reference ReferenceType="i=53">ns=1;i=366</Reference>
-      <Reference ReferenceType="i=52">ns=1;i=33</Reference>
-      <Reference ReferenceType="i=51">ns=1;i=35</Reference>
-      <Reference ReferenceType="i=46">ns=1;i=217</Reference>
-    </References>
-  </UAObject>
-  <UAVariable NodeId="ns=1;i=217" BrowseName="TransitionNumber" ParentNodeId="ns=1;i=103" DataType="i=7">
-    <DisplayName>TransitionNumber</DisplayName>
-    <References>
-      <Reference ReferenceType="i=37">i=78</Reference>
-      <Reference ReferenceType="i=40">i=68</Reference>
-      <Reference ReferenceType="i=46" IsForward="false">ns=1;i=103</Reference>
     </References>
   </UAVariable>
 </UANodeSet>
