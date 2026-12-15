@@ -782,7 +782,7 @@
 </table>
 </figure>
 <p>In OPC UA defined <em>StateMachines</em>, a mandatory <em>Variable</em> <em>CurrentState</em> provides the current state of the <em>StateMachine</em>, which is the current state of the PackML device. <em>CurrentState</em> is defined in <a class="xref" href="#ref-uapart5" data-ref-type="bibr">OPC 10000-5</a>.</p>
-<p><em>UnitModeRequested</em> - if TRUE, indicates that a unit mode change was requested, reflects the status of the Command UnitModeRequested.</p>
+<p><em>UnitModeRequested</em> - if TRUE, indicates that a unit mode change was requested. See method <em>SetUnitMode</em> in section <a class="xref" href="#sec_6-7-2" data-ref-type="sec">6.7.2</a>.</p>
 <p><em>UnitSupportedModes</em> - provides the <em>NodeId</em> of the enumeration <em>DataType</em> that describes the available modes for this PackML instance. A <em>Server</em> might have more than one of these instances; each instance might expose a different set of available modes and thus have a different enumeration.</p>
 <p><em>UnitModeCurrent</em> - is used to display the current mode of the instance of this type. The <em>DataType</em> is <em>Enumeration</em> which is abstract, but an instance shall be assigned a concrete enumeration, which corresponds to the enumeration listed in <em>UnitSupportedModes</em>.</p>
 <p><em>UnitModeChangeInProcess</em> - a flag that indicates a unit change has been requested and is in progress</p>
@@ -2926,7 +2926,7 @@ END_VAR</code></pre>
 </section>
 </section>
 </main>
-<script>window.__specSource={"root":"../..","origin":"https://github.com/bostroemc/OPC30050-PackML","ref":"76203df0a07d582be5ff6d987c3c349d4253e841","editor":"vscode"};</script>
+<script>window.__specSource={"root":"../..","origin":"https://github.com/bostroemc/OPC30050-PackML","ref":"088b9e6206a86faa65cd0de293f149043c284082","editor":"vscode"};</script>
 <script>
 (function () {
   var cfg = window.__specSource;

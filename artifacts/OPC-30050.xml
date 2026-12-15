@@ -1198,7 +1198,7 @@
             </table>
           </table-wrap>
           <p>In OPC UA defined <italic>StateMachines</italic>, a mandatory <italic>Variable</italic> <italic>CurrentState</italic> provides the current state of the <italic>StateMachine</italic>, which is the current state of the PackML device. <italic>CurrentState</italic> is defined in <xref ref-type="bibr" rid="ref-uapart5">OPC 10000-5</xref>.</p>
-          <p><italic>UnitModeRequested</italic> - if TRUE, indicates that a unit mode change was requested, reflects the status of the Command UnitModeRequested.</p>
+          <p><italic>UnitModeRequested</italic> - if TRUE, indicates that a unit mode change was requested. See method <italic>SetUnitMode</italic> in section <xref ref-type="sec" rid="sec_6-7-2">6.7.2</xref>.</p>
           <p><italic>UnitSupportedModes</italic> - provides the <italic>NodeId</italic> of the enumeration <italic>DataType</italic> that describes the available modes for this PackML instance. A <italic>Server</italic> might have more than one of these instances; each instance might expose a different set of available modes and thus have a different enumeration.</p>
           <p><italic>UnitModeCurrent</italic> - is used to display the current mode of the instance of this type. The <italic>DataType</italic> is <italic>Enumeration</italic> which is abstract, but an instance shall be assigned a concrete enumeration, which corresponds to the enumeration listed in <italic>UnitSupportedModes</italic>.</p>
           <p><italic>UnitModeChangeInProcess</italic> - a flag that indicates a unit change has been requested and is in progress</p>
