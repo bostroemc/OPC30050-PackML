@@ -617,7 +617,7 @@
 </section>
 <section id="sec_6" class="clause">
 <span class="anchor" id="sec-packml-data-representation-model"></span>
-<h2><span class="label">6</span> PackML Data Representation Model<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="368-1831" title="Open the source of this clause">&#128221;</a></h2>
+<h2><span class="label">6</span> PackML Data Representation Model<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="368-1829" title="Open the source of this clause">&#128221;</a></h2>
 <section id="sec_6-1" class="clause">
 <span class="anchor" id="sec-general"></span>
 <h3><span class="label">6.1</span> General<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="370-391" title="Open the source of this clause">&#128221;</a></h3>
@@ -872,9 +872,9 @@
 <p><em>ModeTimeCurrent</em> - <em>ModeTimeCurrent</em> represents the current amount of time in seconds spent in the current Mode as indicated by Status.UnitModeCurrent. The value will start from 0 every time the Mode is changed. The values roll over to 0 after 2,147,483,647.</p>
 <p><em>StateTimeCurrent</em> - <em>StateTimeCurrent</em> represents the current amount of time in seconds spent in the current State as indicated by Status.StateCurrent. The value will start from 0 every time the State is changed. The values roll over to 0 after 2,147,483,647.</p>
 <p><em>CumulativeTimes</em> - <em>CumulativeTimes</em> represents a collection of accumulated time in seconds spent in any defined state of any defined mode. The user may define a variable number of time-tracking collections indicated by the array index and may also define when the time values in each collection are reset. The minimum array extent is 1.</p>
-<p><em>ProductData</em> - <em>ProductData</em> represents a collection of information about each unique input or output product stream of the machine unit. The extent of the array is typically limited to the maximum number of input and output product streams. The array index of # = 0 can typically be reserved for data regarding the primary product stream (i.e., cans, bottles) flowing through the machine unit. In such a case, Admin.RecipeData[0].PrimaryQty would equal 1.0.</p>
+<p><em>ProductData</em> - <em>ProductData</em> represents a collection of information about each unique input or output product stream of the machine unit. The extent of the array is typically limited to the maximum number of input and output product streams. Array index 0 is typically reserved for the primary product stream (i.e., cans, bottles) flowing through the machine unit. In this case, Admin.ProductData[0].PrimaryQty is identically 1.0.</p>
 <p><em>MachDesignSpeed</em> - <em>MachDesignSpeed</em> represents the maximum design speed of the machine in primary packages per minute for the package configuration being run. This speed is NOT the maximum speed as specified by the manufacturer, but rather the speed of the machine is designed to run in its installed environment. Note that in practice the maximum speed of the machine as used for efficiency calculations will be a function of how it is set up and what products it is producing.</p>
-<p><em>DisabledStatesCfg</em> -  An array reflecting the Disabled States Configuration for all defined Modes. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDED, SUSPENDING and UNSUSPENDING states were to be disabled for Mode 2, a 1 would be placed in bit locations 13, 5 and 14 of array element 2. Admin.DisabledStatesCfg[2] = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). See section 4.3 for Minimum Required States that should not be disabled. Note that some state transition rules may over-ride the disable bits. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
+<p><em>DisabledStatesCfg</em> -  An array reflecting the Disabled States Configuration for all defined Modes. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDED, SUSPENDING and UNSUSPENDING states were to be disabled for Mode 2, a 1 would be placed in bit locations 13, 5 and 14 of array element 2. Admin.DisabledStatesCfg[2] = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). See <a class="xref" href="#ref-tr88" data-ref-type="bibr">ISA-TR88.00.02-2022</a>, section 4.3 for Minimum Required States that should not be disabled. Note that some state transition rules may over-ride the disable bits. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
 <p><em>CurDisabledStates</em> - Reflects the disabled states for the current Mode (Status.UnitModeCurrent). State numbers are represented by bit location. A value of 1 in a certain bit location indicates that the corresponding state number is disabled. State 0 is an Undefined State, therefore bit 0 is unused. Ex: If the SUSPENDING, SUSPENDED and UNSUSPENDING states were disabled for the current mode, a 1 would be placed in bit locations 13, 5 and 14. Admin.CurDisabledStates = 0110_0000_0010_0000 (binary), = 6020 (hex), = 24608 (decimal). Note that some state transition rules may over-ride the disable bits set in Admin.DisabledStatesCfg[#]. For example, if HOLDING is not disabled, then HELD cannot be disabled.</p>
 <p><em>EnabledModesCfg</em> - An element reflecting the Enabled Modes Configuration for the unit/machine. Bit locations within the DWORD represent Mode numbers. A value of 1 in a bit location [0-31] indicates that the corresponding Mode number is enabled. Mode 0 is an Invalid Mode, therefore bit 0 is unused. Ex: If Modes 1, 2 and 3 are used in the Unit/machine, a 1 would be placed in bit locations 1, 2 and 3. Admin.EnabledModesCfg = 0000_0000_0000_1110 (binary), = 000E (hex), = 14 (decimal).</p>
 <p><em>ModeTransitionCfg</em> - An array reflecting the Mode Transition Configuration for all modes of the unit/machine. The array index represents the Mode number. Bit locations within the DWORD value represent State numbers. A value of 1 in a bit location indicates that a mode transition from the corresponding state number is allowed. Ex: For Mode 2, if transitions are to be allowed while in the Stopped, Aborted or Idle states, a 1 would be placed in bit locations 2, 9 and 4. Admin.ModeTransitionCfg[2] = 2# 0000 0010 0001 0100, = 16#214, = DINT#532. Both modes involved in a mode transition attempt from a particular state must be configured to allow a transition to/from that state.</p>
@@ -1597,7 +1597,7 @@
 </section>
 <section id="sec_6-7" class="clause">
 <span class="anchor" id="sec-methods"></span>
-<h3><span class="label">6.7</span> Methods<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1226-1775" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">6.7</span> Methods<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1226-1773" title="Open the source of this clause">&#128221;</a></h3>
 <section id="sec_6-7-1" class="clause">
 <h4><span class="label">6.7.1</span> Overview<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1228-1230" title="Open the source of this clause">&#128221;</a></h4>
 <p>This section provides definition of the method used in this specification. These methods are referenced from more than one location or are part of more than one object in some cases. The functionality for the method is the same for all objects</p>
@@ -2216,7 +2216,7 @@
 </section>
 <section id="sec_6-7-16" class="clause">
 <span class="anchor" id="sec-setinterlock-method"></span>
-<h4><span class="label">6.7.16</span> SetInterlock Method<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1697-1738" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">6.7.16</span> SetInterlock Method<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1697-1737" title="Open the source of this clause">&#128221;</a></h4>
 <p>This <em>Method</em> allows an OPC UA <em>Client</em> to set an interlock associated with this PackML system parameter. The parameters for the <em>SetInterlock</em> <em>Method</em> are defined in <a class="xref" href="#tbl_62" data-ref-type="table">Table 62</a>.</p>
 <p><strong>Signature</strong></p>
 <pre><code>SetInterlock (
@@ -2238,7 +2238,7 @@
 <p><em>Method</em> result codes are defined in <a class="xref" href="#tbl_63" data-ref-type="table">Table 63</a></p>
 <figure class="table-wrap" id="tbl_63">
 <span class="anchor" id="tbl-packmlbaseobjecttype-setinterlock-method-result-codes"></span>
-<figcaption><span class="label">Table 63</span> SetInterlock Method Result Codes<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1717-1728" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 63</span> SetInterlock Method Result Codes<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1717-1727" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Result Code</th><th class="nowrap">Description</th></tr>
@@ -2248,7 +2248,6 @@
 <tr><td class="nowrap">Bad_NotImplemented</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (Requested operation is not implemented.)</td></tr>
 <tr><td class="nowrap">Bad_NodeIdUnknown</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (Used to indicate that the specified Object is not valid)</td></tr>
 <tr><td class="nowrap">Bad_InvalidState</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (The operation cannot be completed because the Object is closed, uninitialized or in some other invalid state.)</td></tr>
-<tr><td class="nowrap">Bad_MethodInvalid</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (The Method id does not refer to a Method for the specified Object.)</td></tr>
 <tr><td class="nowrap">Bad_ArgumentsMissing</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code (The Client did not specify all of the input arguments for the Method.)</td></tr>
 <tr><td class="nowrap">Bad_TooManyArguments</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code (The Client specified more input arguments than defined for the Method.)</td></tr>
 <tr><td class="nowrap">Bad_InvalidArgument</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (Used to indicate in the operation level results that one or more of the input arguments are invalid. The inputArgumentResults contain the specific status code for each invalid argument.)</td></tr>
@@ -2259,7 +2258,7 @@
 <p><a class="xref" href="#tbl_64" data-ref-type="table">Table 64</a> specifies the <em>AddressSpace</em> representation for the <em>SetInterlock Method</em>. <em>SetInterlock</em> includes an array of <em>InputArguments</em>, where the input argument details are provided in <a class="xref" href="#tbl_62" data-ref-type="table">Table 62</a>.</p>
 <figure class="table-wrap" id="tbl_64">
 <span class="anchor" id="tbl-packmlbaseobjecttype-setinterlock-method-addressspace-definition"></span>
-<figcaption><span class="label">Table 64</span> SetInterlock Method AddressSpace Definition<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1733-1738" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 64</span> SetInterlock Method AddressSpace Definition<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1732-1737" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Attribute</th><th colspan="5">Value</th></tr>
@@ -2274,14 +2273,14 @@
 </section>
 <section id="sec_6-7-17" class="clause">
 <span class="anchor" id="sec-setparameter-method"></span>
-<h4><span class="label">6.7.17</span> SetParameter Method<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1740-1775" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">6.7.17</span> SetParameter Method<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1739-1773" title="Open the source of this clause">&#128221;</a></h4>
 <p>This <em>Method</em> allows an OPC UA <em>Client</em> to set the parameters that are by the machine.</p>
 <p><strong>Signature</strong></p>
 <pre><code>SetParameter (
   [in]  4:PackMLDescriptorDataType[] Parameter);</code></pre>
 <figure class="table-wrap" id="tbl_65">
 <span class="anchor" id="tbl-packmlbaseobjecttype-setparameter-method-parameters"></span>
-<figcaption><span class="label">Table 65</span> SetParameter Method Parameters<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1750-1753" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 65</span> SetParameter Method Parameters<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1749-1752" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Argument</th><th class="nowrap">Description</th></tr>
@@ -2294,7 +2293,7 @@
 <p><em>Method</em> result codes are defined in <a class="xref" href="#tbl_66" data-ref-type="table">Table 66</a></p>
 <figure class="table-wrap" id="tbl_66">
 <span class="anchor" id="tbl-packmlbaseobjecttype-setparameter-method-result-codes"></span>
-<figcaption><span class="label">Table 66</span> SetParameter Method Result Codes<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1757-1764" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 66</span> SetParameter Method Result Codes<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1756-1762" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Result Code</th><th class="nowrap">Description</th></tr>
@@ -2304,14 +2303,13 @@
 <tr><td class="nowrap">Bad_NotImplemented</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (Requested operation is not implemented.)</td></tr>
 <tr><td class="nowrap">Bad_NodeIdUnknown</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (Used to indicate that the specified Object is not valid)</td></tr>
 <tr><td class="nowrap">Bad_InvalidState</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (The operation cannot be completed because the Object is closed, uninitialized or in some other invalid state.). If a machine determines that it is not in a state that allows parameter changes this error is returned.</td></tr>
-<tr><td class="nowrap">Bad_MethodInvalid</td><td>See <a class="xref" href="#ref-uapart4" data-ref-type="bibr">OPC 10000-4</a> - Services for the description of this result code. (The Method id does not refer to a Method for the specified Object.)</td></tr>
 </tbody>
 </table>
 </figure>
 <p><a class="xref" href="#tbl_67" data-ref-type="table">Table 67</a> specifies the <em>AddressSpace</em> representation for the <em>SetParameter Method</em>. <em>SetParameter</em> includes an array of <em>InputArguments</em>, where the input argument details are provided in <a class="xref" href="#tbl_65" data-ref-type="table">Table 65</a>.</p>
 <figure class="table-wrap" id="tbl_67">
 <span class="anchor" id="tbl-packmlbaseobjecttype-setparameter-method-addressspace-definition"></span>
-<figcaption><span class="label">Table 67</span> SetParameter Method AddressSpace Definition<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1770-1775" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 67</span> SetParameter Method AddressSpace Definition<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1768-1773" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Attribute</th><th colspan="5">Value</th></tr>
@@ -2327,25 +2325,25 @@
 </section>
 <section id="sec_6-8" class="clause">
 <span class="anchor" id="sec-alarms"></span>
-<h3><span class="label">6.8</span> Alarms<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1778-1831" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">6.8</span> Alarms<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1776-1829" title="Open the source of this clause">&#128221;</a></h3>
 <section id="sec_6-8-1" class="clause">
-<h4><span class="label">6.8.1</span> Overview<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1780-1782" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">6.8.1</span> Overview<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1778-1780" title="Open the source of this clause">&#128221;</a></h4>
 <p>The section defines alarms. Alarms in PackML are provided via a set of tags. Alarms in OPC UA are provided via events and a full alarming system. This is a preferred method for providing alarms, but it does require some additional overhead. To allow the PackML information model to be implemented in smaller devices it was decided to initially support the existing Tag based representation of Alarm information, and to add the OPC UA <em>Event</em> based definition of alarms in the next release. <em>Servers</em> shall be able to report alarms in both manners, and <em>Clients</em> can use the manner that is most appropriate for them. Some smaller device might find it easier to just access the tags for Alarm information, but display system or other HMIs would probably make use of the OPC UA <em>Event</em> based system for alarming.</p>
 </section>
 <section id="sec_6-8-2" class="clause">
 <span class="anchor" id="sec-alarm-tags"></span>
-<h4><span class="label">6.8.2</span> Alarm Tags<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1784-1805" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">6.8.2</span> Alarm Tags<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1782-1803" title="Open the source of this clause">&#128221;</a></h4>
 <section id="sec_6-8-2-1" class="clause">
-<h5><span class="label">6.8.2.1</span> Overview<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1786-1788" title="Open the source of this clause">&#128221;</a></h5>
+<h5><span class="label">6.8.2.1</span> Overview<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1784-1786" title="Open the source of this clause">&#128221;</a></h5>
 <p>The following <em>VariableType</em> is used to report alarms in the PackML unit. In addition, the data is also available as a structured datatype, which is much like an event.</p>
 </section>
 <section id="sec_6-8-2-2" class="clause">
 <span class="anchor" id="sec-packmleventdatatype"></span>
-<h5><span class="label">6.8.2.2</span> PackMLEventDataType<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1790-1805" title="Open the source of this clause">&#128221;</a></h5>
+<h5><span class="label">6.8.2.2</span> PackMLEventDataType<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1788-1803" title="Open the source of this clause">&#128221;</a></h5>
 <p>The PackMLEventDataType provides the PackML tag alarm structure. It is formally defined in <a class="xref" href="#tbl_68" data-ref-type="table">Table 68</a>.</p>
 <figure class="table-wrap" id="tbl_68">
 <span class="anchor" id="tbl-packmleventdatatype-structure"></span>
-<figcaption><span class="label">Table 68</span> PackMLEventDataType Structure<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1795-1805" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 68</span> PackMLEventDataType Structure<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1793-1803" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">Name</th><th class="nowrap">Type</th><th class="nowrap">Description</th></tr>
@@ -2366,14 +2364,14 @@
 </section>
 <section id="sec_6-8-3" class="clause">
 <span class="anchor" id="sec-alarm-events"></span>
-<h4><span class="label">6.8.3</span> Alarm Events<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1808-1831" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">6.8.3</span> Alarm Events<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1806-1829" title="Open the source of this clause">&#128221;</a></h4>
 <p>[note: This section will be defined in a future release]</p>
 </section>
 </section>
 </section>
 <section id="sec_7" class="clause">
 <span class="anchor" id="sec-profiles-and-conformance-units"></span>
-<h2><span class="label">7</span> Profiles and Conformance Units<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1821-1823" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
+<h2><span class="label">7</span> Profiles and Conformance Units<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1819-1821" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
 <section id="sec_7-1" class="clause">
 <span class="anchor" id="sec-conformance-units"></span>
 <h3><span class="label">7.1</span> Conformance Units<a class="src" href="../../source/PackML/profiles-packml.json" data-src="source/PackML/profiles-packml.json" data-line="20" title="Generated - open source/PackML/profiles-packml.json, which decides what this clause says">&#128221;</a></h3>
@@ -2619,7 +2617,7 @@
 </section>
 </section>
 <section id="sec_8" class="clause">
-<h2><span class="label">8</span> Namespaces<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1825-1827" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
+<h2><span class="label">8</span> Namespaces<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1823-1825" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
 <section id="sec_8-1" class="clause">
 <h3><span class="label">8.1</span> Namespace Metadata</h3>
 <p><a class="xref" href="#tbl_73" data-ref-type="table">Table 73</a> defines the namespace metadata for this document. The <em>Object</em> is used to provide version information for the namespace and an indication about static <em>Nodes</em>. Static <em>Nodes</em> are identical for all <em>Attributes</em> in all <em>Servers</em>, including the <em>Value</em> <em>Attribute</em>.</p>
@@ -2690,7 +2688,7 @@
 </section>
 </section>
 <section id="sec_A" class="annex">
-<h2><span class="label">Annex A</span> Namespaces and Mappings<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1829-1831" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
+<h2><span class="label">Annex A</span> Namespaces and Mappings<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1827-1829" title="Generated - open source/PackML/spec.md, which decides what this clause says">&#128221;</a></h2>
 <p class="annex-status">(normative)</p>
 <section id="sec_A-1" class="clause">
 <h3><span class="label">A.1</span> NodeSets and Supplementary Files</h3>
@@ -2709,18 +2707,18 @@
 </section>
 <section id="sec_B" class="annex">
 <span class="anchor" id="anx-informative-recommended-localized-names"></span>
-<h2><span class="label">Annex B</span> Recommended localized names<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1833-1923" title="Open the source of this clause">&#128221;</a></h2>
+<h2><span class="label">Annex B</span> Recommended localized names<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1831-1921" title="Open the source of this clause">&#128221;</a></h2>
 <p class="annex-status">(informative)</p>
 <section id="sec_B-1" class="clause">
 <span class="anchor" id="anx-recommended-state-names-for-statemachine-variables"></span>
-<h3><span class="label">B.1</span> Recommended state names for <em>StateMachine</em> <em>Variables</em><a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1835-1923" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">B.1</span> Recommended state names for <em>StateMachine</em> <em>Variables</em><a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1833-1921" title="Open the source of this clause">&#128221;</a></h3>
 <section id="sec_B-1-1" class="clause">
 <span class="anchor" id="anx-recommended-display-names-for-localeid-en"></span>
-<h4><span class="label">B.1.1</span> LocaleID "en"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1838-1864" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">B.1.1</span> LocaleID "en"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1836-1862" title="Open the source of this clause">&#128221;</a></h4>
 <p>The recommended state display names for the LocaleId "en" and the State values for all <em>StateMachines</em> defined in this specification are listed in Table B.1</p>
 <figure class="table-wrap" id="tbl_76">
 <span class="anchor" id="tbl-recommended-display-names-for-localeid-en"></span>
-<figcaption><span class="label">Table 76</span> Recommended display names for LocaleId "en"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1843-1864" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 76</span> Recommended display names for LocaleId "en"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1841-1862" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">StateMachine</th><th class="nowrap">Browse Name</th><th class="nowrap">display name</th><th class="nowrap">State Value</th></tr>
@@ -2751,11 +2749,11 @@
 </section>
 <section id="sec_B-1-2" class="clause">
 <span class="anchor" id="anx-recommended-display-names-for-localeid-de"></span>
-<h4><span class="label">B.1.2</span> LocaleID "de"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1868-1894" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">B.1.2</span> LocaleID "de"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1866-1892" title="Open the source of this clause">&#128221;</a></h4>
 <p>The recommended state display names for the LocaleId "de" are listed in Table B.2&lt;break /&gt;&lt;xref ref-type="other" rid="ref_382998185"&gt; &lt;/xref&gt;.</p>
 <figure class="table-wrap" id="tbl_77">
 <span class="anchor" id="tbl-recommended-display-names-for-localeid-de"></span>
-<figcaption><span class="label">Table 77</span> Recommended display names for LocaleId "de"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1873-1894" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 77</span> Recommended display names for LocaleId "de"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1871-1892" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">StateMachine</th><th class="nowrap">Browse Name</th><th class="nowrap">display name</th><th class="nowrap">State Value</th></tr>
@@ -2786,11 +2784,11 @@
 </section>
 <section id="sec_B-1-3" class="clause">
 <span class="anchor" id="anx-recommended-display-names-for-localeid-fr"></span>
-<h4><span class="label">B.1.3</span> LocaleID "fr"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1897-1923" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">B.1.3</span> LocaleID "fr"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1895-1921" title="Open the source of this clause">&#128221;</a></h4>
 <p>The recommended state display names for the LocaleId "fr" are listed in Table B.3</p>
 <figure class="table-wrap" id="tbl_78">
 <span class="anchor" id="tbl-recommended-display-names-for-localeid-fr"></span>
-<figcaption><span class="label">Table 78</span> Recommended display names for LocaleId "fr"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1902-1923" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 78</span> Recommended display names for LocaleId "fr"<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1900-1921" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">StateMachine</th><th class="nowrap">Browse Name</th><th class="nowrap">display name</th><th class="nowrap">State Value</th></tr>
@@ -2823,15 +2821,15 @@
 </section>
 <section id="sec_C" class="annex">
 <span class="anchor" id="anx-informative-datatype"></span>
-<h2><span class="label">Annex C</span> DataType<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1925-2024" title="Open the source of this clause">&#128221;</a></h2>
+<h2><span class="label">Annex C</span> DataType<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1923-2022" title="Open the source of this clause">&#128221;</a></h2>
 <p class="annex-status">(informative)</p>
 <section id="sec_C-1" class="clause">
 <span class="anchor" id="anx-mapping-of-elementary-data-types"></span>
-<h3><span class="label">C.1</span> Mapping of elementary data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1928-1958" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">C.1</span> Mapping of elementary data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1926-1956" title="Open the source of this clause">&#128221;</a></h3>
 <p>The mapping of IEC 61131-3 elementary data types to OPC UA data types is formally defined in <a class="xref" href="#ref-opc30000" data-ref-type="bibr">OPC 30000</a> (PLCOpen companion specification). &lt;xref ref-type="table" rid="tbl_71_mapping-iec-61131-3-elementary-data-types-to-opc-ua-built-in"&gt;Table 71&lt;/xref&gt; is copied from that specification as a reference, any differences with <a class="xref" href="#ref-opc30000" data-ref-type="bibr">OPC 30000</a> indicate that this specification is out of date.</p>
 <figure class="table-wrap" id="tbl_79">
 <span class="anchor" id="tbl-mapping-iec-61131-3-elementary-data-types-to-opc-ua-built-in-data-types"></span>
-<figcaption><span class="label">Table 79</span> Mapping IEC 61131-3 elementary data types to OPC UA built in data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1933-1958" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 79</span> Mapping IEC 61131-3 elementary data types to OPC UA built in data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1931-1956" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">IEC 61131-3 elementary data types</th><th class="nowrap">OPC UA built in data types</th><th class="nowrap">Comment</th></tr>
@@ -2866,11 +2864,11 @@
 </section>
 <section id="sec_C-2" class="clause">
 <span class="anchor" id="anx-mapping-of-generic-data-types"></span>
-<h3><span class="label">C.2</span> Mapping of generic data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1962-1978" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">C.2</span> Mapping of generic data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1960-1976" title="Open the source of this clause">&#128221;</a></h3>
 <p>The mapping of IEC 61131-3 generic data types to OPC UA <em>DataTypes</em> is formally defined in <a class="xref" href="#ref-opc30000" data-ref-type="bibr">OPC 30000</a> (PLCOpen companion specification). &lt;xref ref-type="table" rid="tbl_72_mapping-iec-61131-3-generic-data-types-to-opc-ua-data-types"&gt;Table 72&lt;/xref&gt;. is copied from that specification as a reference, any differences with <a class="xref" href="#ref-opc30000" data-ref-type="bibr">OPC 30000</a> indicate that this specification is out of date. This mapping definition is defined for completeness but is normally not used in an OPC UA <em>AddressSpace</em>.</p>
 <figure class="table-wrap" id="tbl_80">
 <span class="anchor" id="tbl-mapping-iec-61131-3-generic-data-types-to-opc-ua-data-types"></span>
-<figcaption><span class="label">Table 80</span> Mapping IEC 61131-3 generic data types to OPC UA data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1966-1978" title="Open the source of this clause">&#128221;</a></figcaption>
+<figcaption><span class="label">Table 80</span> Mapping IEC 61131-3 generic data types to OPC UA data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1964-1976" title="Open the source of this clause">&#128221;</a></figcaption>
 <table>
 <thead>
 <tr><th class="nowrap">IEC 61131-3 generic data types</th><th class="nowrap">OPC UA data types</th><th class="nowrap">Description</th></tr>
@@ -2892,10 +2890,10 @@
 </section>
 <section id="sec_C-3" class="clause">
 <span class="anchor" id="anx-mapping-of-derived-data-types"></span>
-<h3><span class="label">C.3</span> Mapping of derived data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1980-2024" title="Open the source of this clause">&#128221;</a></h3>
+<h3><span class="label">C.3</span> Mapping of derived data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1978-2022" title="Open the source of this clause">&#128221;</a></h3>
 <section id="sec_C-3-1" class="clause">
 <span class="anchor" id="anx-mapping-of-enumerated-data-types"></span>
-<h4><span class="label">C.3.1</span> Mapping of enumerated data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1982-2002" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">C.3.1</span> Mapping of enumerated data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="1980-2000" title="Open the source of this clause">&#128221;</a></h4>
 <p>Both OPC UA and IEC 61131-3 allow the definition of enumerations on a data type or on a variable instance.</p>
 <p>In OPC UA the enumerated <em>DataTypes</em> are defined as subtypes of <em>Enumeration</em>. The data has an <em>EnumStrings Property</em> that contains the possible string values. The value is transferred as integer on the wire where the integer defines the index into the <em>EnumStrings</em> array. The index is zero based and has no gaps. Another option is to provide the possible string values in the <em>Property EnumValues</em>. This option is used if individual integer values are assigned to the string. The used option depends on the way the string enumeration is defined in the <em>Controller</em> program. If integer values are assigned to the string values the <em>Property EnumValues</em> is used to represent the enumeration values. If the integer value is zero based and has no gaps the <em>EnumStrings Property</em> should be used since the processing on the client side is more efficient.</p>
 <p>The definition on a variable instance is using the MultiStateDiscreteType Variable Type which defines also the <em>EnumStrings</em> or the <em>EnumValues Property</em> containing the enumeration values as string array.</p>
@@ -2910,7 +2908,7 @@ END_VAR</code></pre>
 </section>
 <section id="sec_C-3-2" class="clause">
 <span class="anchor" id="anx-mapping-of-array-data-types"></span>
-<h4><span class="label">C.3.2</span> Mapping of array data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="2004-2024" title="Open the source of this clause">&#128221;</a></h4>
+<h4><span class="label">C.3.2</span> Mapping of array data types<a class="src" href="../../source/PackML/spec.md" data-src="source/PackML/spec.md" data-line="2002-2022" title="Open the source of this clause">&#128221;</a></h4>
 <p>OPC UA provides the information if a value is an array in the <em>Variable</em> <em>Attributes</em> <em>ValueRank</em> and <em>ArrayDimensions</em>. Every data type can be exposed as array. Arrays can have multiple dimensions. The dimension is defined through the <em>Attribute</em> <em>ValueRank</em>. Arrays can have variable or fixed lengths. The length of each dimension is defined by the <em>Attribute</em> <em>ArrayDimensions</em>. The array index starts with zero.</p>
 <p>IEC 61131-3 allows the declaration of array data types with one or multiple dimensions and an index range instead of a length.</p>
 <p>OPC UA has no standard concept for defining special array data types or exposing index ranges.</p>
@@ -2926,7 +2924,7 @@ END_VAR</code></pre>
 </section>
 </section>
 </main>
-<script>window.__specSource={"root":"../..","origin":"https://github.com/bostroemc/OPC30050-PackML","ref":"088b9e6206a86faa65cd0de293f149043c284082","editor":"vscode"};</script>
+<script>window.__specSource={"root":"../..","origin":"https://github.com/bostroemc/OPC30050-PackML","ref":"afa193ac6e15cd34f4e352ab595abb7a413be31f","editor":"vscode"};</script>
 <script>
 (function () {
   var cfg = window.__specSource;
